@@ -40,6 +40,7 @@ const popularProducts = [
   "benzyl-alcohol",
   "sodium-benzoate",
   "denatonium-benzoate",
+  "activated-carbon",
   "benzyl-triethyl-ammonium-chloride",
   "tetrabutyl-ammonium-bromide",
   "sorbitol-70-solution",

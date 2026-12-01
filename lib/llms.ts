@@ -130,6 +130,15 @@ function productDetail(p: Product): string[] {
     "",
     ...rows.filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`),
     "",
+    ...(p.technicalNote ? [p.technicalNote, ""] : []),
+    ...(p.comparisons ?? []).flatMap((t) => [
+      `${t.caption}:`,
+      "",
+      `| ${t.columns.join(" | ")} |`,
+      `| ${t.columns.map(() => "---").join(" | ")} |`,
+      ...t.rows.map((row) => `| ${row.join(" | ")} |`),
+      "",
+    ]),
     ...productQuestions.flatMap((f) => [`**${f.question}**`, "", f.answer, ""]),
   ]
 }

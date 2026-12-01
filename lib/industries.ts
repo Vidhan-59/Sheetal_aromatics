@@ -46,7 +46,7 @@ export const industries: Industry[] = [
       "Pack size and whether a pre-shipment sample is needed",
     ],
     categories: ["pharma-intermediates", "phase-transfer-catalysts"],
-    slugs: ["sorbitol-70-solution", "sodium-benzoate", "benzyl-alcohol", "menthol", "iodine", "sodium-metal", "methyl-salicylate"],
+    slugs: ["sorbitol-70-solution", "sodium-benzoate", "benzyl-alcohol", "menthol", "iodine", "sodium-metal", "methyl-salicylate", "activated-carbon"],
     guides: ["phase-transfer-catalysts-selection-guide", "chemical-quotation-checklist"],
     seo: {
       title: "Raw Materials for Pharmaceutical Manufacturing",
@@ -70,7 +70,7 @@ export const industries: Industry[] = [
       "Monthly volume and pack size",
     ],
     categories: ["food-pharma-ingredients"],
-    slugs: ["isoamyl-acetate", "isoamyl-butyrate", "benzyl-butyrate", "menthol", "peppermint-oil", "clove-oil", "lemongrass-oil", "cinnamon-oil"],
+    slugs: ["isoamyl-acetate", "isoamyl-butyrate", "benzyl-butyrate", "menthol", "peppermint-oil", "clove-oil", "lemongrass-oil", "cinnamon-oil", "activated-carbon"],
     applicationMatch: /food|beverage|confection|flavour/i,
     guides: ["food-preservatives-guide", "chemical-quotation-checklist"],
     seo: {
@@ -178,7 +178,7 @@ export const industries: Industry[] = [
       "Quantity and destination, for packing and transport",
     ],
     categories: ["phase-transfer-catalysts", "pharma-intermediates"],
-    slugs: ["sodium-metal", "iodine"],
+    slugs: ["sodium-metal", "iodine", "activated-carbon"],
     guides: ["phase-transfer-catalysts-selection-guide", "importing-chemicals-from-india"],
     seo: {
       title: "Raw Materials for Agrochemical & API Synthesis",
@@ -193,6 +193,7 @@ export const industries: Industry[] = [
     summary: "High-purity metals, solvents, electrolytes, curing accelerators and corrosion inhibitors.",
     intro: [
       "Industrial buyers use selenium in glass decolourising and electronics, benzyl alcohol as a solvent for inks and coatings, quaternary salts such as TEABF4 as electrolytes and phosphonium salts as curing accelerators in polymer chemistry, and sodium benzoate as a corrosion inhibitor.",
+      "Water-treatment, food and chemical processors use activated carbon, in powdered, granular or pelletised form, to remove organic impurities, colour and odour from water, liquids and gases.",
       "Industrial grades are quoted against the purity, particle size and packing you specify. Tell us the end use and destination with the enquiry so handling and documentation can be confirmed.",
     ],
     specify: [

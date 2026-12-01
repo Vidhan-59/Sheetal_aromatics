@@ -486,6 +486,43 @@ export default async function ProductPage({ params }: { params: Params }) {
               )}
             </div>
           </div>
+
+          {/* Qualitative comparison tables (general facts, never grade figures) */}
+          {product.comparisons?.map((table) => (
+            <div key={table.caption} className="mt-12">
+              <h2 className="text-xl font-semibold tracking-tight">{table.caption}</h2>
+              <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-card">
+                <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+                  <thead>
+                    <tr>
+                      {table.columns.map((column, c) => (
+                        <th key={c} scope="col" className="border-b border-border bg-muted px-4 py-3 font-semibold">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row, r) => (
+                      <tr key={r} className="even:bg-muted/40">
+                        {row.map((cell, c) =>
+                          c === 0 ? (
+                            <th key={c} scope="row" className="border-t border-border px-4 py-3 align-top font-medium">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={c} className="border-t border-border px-4 py-3 align-top text-muted-foreground">
+                              {cell}
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
         </Container>
       </Section>
 

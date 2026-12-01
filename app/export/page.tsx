@@ -10,7 +10,7 @@ import { Reveal } from "@/components/reveal"
 import { CtaBand } from "@/components/cta-band"
 import { JsonLd } from "@/components/json-ld"
 import { exportServiceSchema, faqSchema, pageMetadata } from "@/lib/seo"
-import { siteConfig, yearsOfExperience } from "@/lib/site-config"
+import { siteConfig, yearsOfExperience, iecNumber } from "@/lib/site-config"
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Exporter from India",
@@ -55,7 +55,7 @@ const stages = [
   },
 ]
 
-const iec = siteConfig.registrations.find((r) => r.label.startsWith("Importer"))?.value ?? ""
+const iec = iecNumber ?? ""
 
 /** One answer-first sentence: who we are, what we export, from where, on which terms. */
 const exportSummary = `Sheetal Aromatics supplies aromatic chemicals, phase transfer catalysts, pharma intermediates, essential oils, Ayurvedic raw materials and food & pharma ingredients from Ahmedabad, India to B2B buyers in ${siteConfig.exportCountries} countries, shipping from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms.`

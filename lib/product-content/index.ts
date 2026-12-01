@@ -1,5 +1,5 @@
 import type { Product } from "@/lib/products-data"
-import { siteConfig } from "@/lib/site-config"
+import { iecNumber, siteConfig } from "@/lib/site-config"
 import type { ProductContentMap } from "./types"
 import { aromaticChemicalsContent } from "./aromatic-chemicals"
 import { essentialOilsContent } from "./essential-oils"
@@ -31,7 +31,7 @@ export function productOverview(product: Product): string | undefined {
  * "who supplies {product} (CAS …) from India?".
  */
 export function productSupplyAnswer(product: Product): { question: string; answer: string } {
-  const iec = siteConfig.registrations.find((r) => r.label.startsWith("Importer"))?.value
+  const iec = iecNumber
   const id = product.casNumber ? ` (CAS ${product.casNumber})` : ""
   const hazardous = product.unNumber
     ? ` As a dangerous good (${product.unNumber}), its packing, labelling and route are agreed before despatch.`

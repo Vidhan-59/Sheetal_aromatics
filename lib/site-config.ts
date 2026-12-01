@@ -35,7 +35,7 @@ export const siteConfig = {
   exportCountries: "5+",
 
   /** Last substantive content update — used as the sitemap lastmod. Update when pages change. */
-  contentUpdated: "2026-11-18",
+  contentUpdated: "2026-12-01",
 
   tagline: "Supplier & Exporter of Aromatic & Specialty Chemicals",
   shortDescription:
@@ -123,6 +123,9 @@ export const streetAddress = [
 ].join(", ")
 
 export const yearsOfExperience = new Date().getFullYear() - siteConfig.establishedYear
+
+/** Importer Exporter Code, looked up by its label ("IEC No."). */
+export const iecNumber = siteConfig.registrations.find((r) => /^(IEC|Importer)/i.test(r.label))?.value
 
 /* -------------------------------------------------------------------------- */
 /* Location                                                                    */

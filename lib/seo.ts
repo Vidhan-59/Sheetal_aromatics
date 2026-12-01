@@ -393,7 +393,9 @@ export function productSchema(product: Product) {
     product.casNumber && { "@type": "PropertyValue", propertyID: "CAS", value: product.casNumber },
     product.hsCode && { "@type": "PropertyValue", propertyID: "HS code", value: product.hsCode },
     product.unNumber && { "@type": "PropertyValue", propertyID: "UN number", value: product.unNumber },
+    ...(product.altIdentifiers ?? []).map((id) => ({ "@type": "PropertyValue", ...id })),
   ].filter(Boolean)
+  const entityLinks = [...(pubchemUrl ? [pubchemUrl] : []), ...(product.sameAs ?? [])]
 
   const substance = {
     "@type": botanical ? "Thing" : "ChemicalSubstance",
@@ -422,7 +424,7 @@ export function productSchema(product: Product) {
     ...(!botanical && product.applications.length
       ? { potentialUse: product.applications.map((use) => ({ "@type": "DefinedTerm", name: use })) }
       : {}),
-    ...(pubchemUrl ? { sameAs: [pubchemUrl] } : {}),
+    ...(entityLinks.length ? { sameAs: entityLinks } : {}),
     subjectOf: { "@id": `${url}#webpage` },
   }
 

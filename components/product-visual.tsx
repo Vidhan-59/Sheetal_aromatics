@@ -49,19 +49,18 @@ function hash(input: string): number {
 export function MolecularFormula({ formula, className }: { formula: string; className?: string }) {
   const parts = formula.match(/[A-Za-z()]+|\d+/g) ?? [formula]
   return (
+    // A single copy of the text (subscripted digits), so screen readers and text
+    // extractors both read "C6H7KO2" instead of the formula twice.
     <span className={cn("font-mono tabular-nums", className)}>
-      <span className="sr-only">{formula}</span>
-      <span aria-hidden="true">
-        {parts.map((part, i) =>
-          /^\d+$/.test(part) ? (
-            <sub key={i} className="text-[0.72em]">
-              {part}
-            </sub>
-          ) : (
-            <span key={i}>{part}</span>
-          ),
-        )}
-      </span>
+      {parts.map((part, i) =>
+        /^\d+$/.test(part) ? (
+          <sub key={i} className="text-[0.72em]">
+            {part}
+          </sub>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
     </span>
   )
 }
