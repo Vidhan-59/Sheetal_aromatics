@@ -973,6 +973,14 @@ export const productImages: Record<string, ProductImage> = {
     alt: "White crystalline powder in a glass petri dish, granules on a watch glass and a clear solution in a glass bottle",
     generator: "Figma AI",
   },
+  "activated-carbon": {
+    kind: "generated",
+    src: "/images/products/activated-carbon.webp",
+    srcSmall: "/images/products/activated-carbon-600.webp",
+    og: "/images/products/og/activated-carbon.jpg",
+    alt: "Black granular activated carbon in a glass petri dish beside fine black activated carbon powder on a white watch glass",
+    generator: "Figma AI",
+  },
 }
 
 /** 2D structures for every chemical, shown on product pages next to the primary image. */

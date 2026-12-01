@@ -241,15 +241,15 @@ export const productCategories: ProductCategory[] = [
     slug: "specialty-chemicals",
     name: "Specialty Chemicals",
     cover: "denatonium-benzoate",
-    tagline: "Bittering agents and performance additives",
+    tagline: "Bittering agents, adsorbents and performance additives",
     description:
-      "Specialty additives for industrial and consumer formulations, starting with denatonium benzoate, the bittering agent used to discourage accidental ingestion.",
+      "Specialty materials that do one job well: denatonium benzoate, the bittering agent that discourages accidental ingestion, and activated carbon for purification and decolourisation.",
     intro:
-      "Our specialty chemicals range covers additives that do one specific job in a formulation. It starts with denatonium benzoate, the bittering agent added to antifreeze, solvent-based household products, denatured alcohol and nail-biting deterrents to discourage accidental ingestion. We supply it as powder, granules and ready-to-use solutions, with custom pack sizes and private labelling on request. Tell us the form, concentration, base and documents you need, and we will confirm availability and quote.",
+      "Our specialty chemicals range covers materials that do one specific job in a process or formulation. Denatonium benzoate is the bittering agent added to antifreeze, solvent-based household products, denatured alcohol and nail-biting deterrents to discourage accidental ingestion; we supply it as powder, granules and ready-to-use solutions. Activated carbon is the porous adsorbent used to purify water, decolourise liquids and clean gases, traded in powdered, granular and pelletised grades. Tell us the grade, form, specification and documents you need, and we will confirm availability and quote.",
     seo: {
       title: "Specialty Chemicals Supplier & Exporter, India",
       description:
-        "Denatonium benzoate and other specialty additives for industrial and consumer formulations. Powder, granules and solutions from Ahmedabad, India.",
+        "Denatonium benzoate and activated carbon (powdered, granular, pellet) for industrial and consumer use. Supplier and exporter from Ahmedabad, India.",
     },
   },
 ]
@@ -1929,6 +1929,94 @@ export const productsDatabase: Product[] = [
       title: "Denatonium Benzoate CAS 3734-33-6 Supplier & Exporter",
       description:
         "Denatonium benzoate (CAS 3734-33-6) as powder, granules or solution in PEG, ethanol or methanol; 1–25 kg and 25–200 L packs. Supplier & exporter, India.",
+    },
+  },
+  {
+    slug: "activated-carbon",
+    name: "Activated Carbon",
+    category: "specialty-chemicals",
+    visual: "powder",
+    tone: "#1F1F1F",
+    summary:
+      "Highly porous carbon adsorbent for water treatment, decolourisation and gas purification, in powdered, granular and pelletised grades.",
+    overview:
+      "Activated carbon is carbon that has been processed, by steam or chemical activation of a raw material such as coconut shell, coal or wood, to create a very large internal surface area. That network of pores adsorbs organic impurities, colour, odour, taste compounds and chlorine from liquids and gases. It is traded as powdered activated carbon (PAC), granular activated carbon (GAC) and extruded pellets, each suited to a different process. Grades are defined by raw material, particle size and adsorption measures such as iodine value and methylene blue value, so tell us your application and specification when you request a quote.",
+    casNumber: "7440-44-0",
+    molecularFormula: "C",
+    physicalForm: "Powder, granules or pellets (grade dependent)",
+    appearance: "Black, odourless powder or granules",
+    odor: "Odourless",
+    solubility: "Insoluble in water and organic solvents",
+    storage:
+      "Keep in closed bags or drums in a dry, well-ventilated area, away from moisture, strong oxidisers and sources of ignition. Activated carbon adsorbs vapours from the surrounding air, so store it away from solvents and odorous materials.",
+    synonyms: [
+      "Activated charcoal",
+      "Active carbon",
+      "Powdered activated carbon (PAC)",
+      "Granular activated carbon (GAC)",
+    ],
+    applications: [
+      "Water & Wastewater Treatment",
+      "Decolourisation & Purification",
+      "Air & Gas Purification",
+      "Food & Beverage Processing",
+      "Pharmaceutical & Chemical Processing",
+      "Gold Recovery",
+    ],
+    keywords: [
+      "activated carbon",
+      "activated charcoal",
+      "activated carbon supplier india",
+      "powdered activated carbon",
+      "granular activated carbon",
+      "coconut shell activated carbon",
+      "pac",
+      "gac",
+      "7440-44-0",
+    ],
+    technicalNote:
+      "General information: iodine value (mg/g) indicates the volume of small pores and the capacity for small molecules, while methylene blue value indicates larger pores used for colour bodies and bigger molecules. Coconut-shell carbons are mainly microporous and hard; coal- and wood-based carbons have a wider pore range that suits decolourisation. This is general context about the material, not a statement about a specific grade supplied by Sheetal Aromatics.",
+    faqs: [
+      {
+        question: "What is activated carbon?",
+        answer:
+          "Activated carbon is a form of carbon processed to have a very large internal surface area made of fine pores. Those pores adsorb organic impurities, colour, odour and chlorine from water, liquids and gases, which is why it is used in water treatment, decolourisation, purification and air filtration.",
+      },
+      {
+        question: "What is the CAS number of activated carbon?",
+        answer:
+          "Activated carbon is usually listed under CAS 7440-44-0 (carbon), and some safety data sheets use CAS 64365-11-3 (activated charcoal). If your documentation or import paperwork needs a specific number, mention it in your enquiry and we will confirm it on the COA and SDS.",
+      },
+      {
+        question: "What is the difference between powdered, granular and pelletised activated carbon?",
+        answer:
+          "Powdered activated carbon (PAC) is a fine powder dosed into a liquid and then filtered out, common in batch decolourisation and water treatment. Granular activated carbon (GAC) fills fixed-bed filters and columns. Extruded pellets give low pressure drop and are widely used for gas and vapour purification.",
+      },
+      {
+        question: "What do iodine value and methylene blue value mean?",
+        answer:
+          "Iodine value, in mg/g, reflects the small pores that capture small molecules and is the most common activity measure. Methylene blue value reflects larger pores that adsorb colour bodies and bigger molecules, so it matters most for decolourisation. Buyers usually specify a minimum for one or both.",
+      },
+      {
+        question: "Coconut shell or coal-based activated carbon: which should I choose?",
+        answer:
+          "Coconut-shell activated carbon is mainly microporous, hard and low in dust, which suits drinking water, gas purification and gold recovery. Coal- and wood-based carbons have a wider pore range that often suits decolourisation of syrups, oils and chemicals. Tell us your application and we will suggest suitable grades.",
+      },
+      {
+        question: "What should I specify when requesting a quote for activated carbon?",
+        answer:
+          "State the raw material, the form and particle size (for example a mesh range such as 8x30 or 12x40 for granules, or a fineness for powder), the minimum iodine or methylene blue value, and limits for moisture, ash and pH. Add the quantity, packing and destination port.",
+      },
+      {
+        question: "Is activated carbon shipped as a dangerous good?",
+        answer:
+          "It depends on the grade. Some activated carbons are classed for transport as UN 1362 (Class 4.2, self-heating), while grades that pass the self-heating test are not regulated. The classification for your grade is confirmed on the safety data sheet, which is available on request with the quotation.",
+      },
+    ],
+    seo: {
+      title: "Activated Carbon Supplier & Exporter India | PAC, GAC",
+      description:
+        "Activated carbon (CAS 7440-44-0) in powdered, granular and pellet grades for water treatment, decolourisation and gas purification. Supplier, India.",
     },
   },
 ]
