@@ -173,6 +173,14 @@ const guide: Guide = {
         "Then check the specification behind each price. Assay can be stated \"as is\" or on a dried basis, and a 99% grade is a different product from a 98% one. Confirm whether packing, palletisation, the COA, the SDS and a certificate of origin are included or charged separately, and note each offer's validity period. A lower price for a different grade or delivery term is not a saving.",
       ],
     },
+    {
+      heading: "Requesting a quotation from Sheetal Aromatics",
+      paragraphs: [
+        "Sheetal Aromatics, a supplier and exporter of aromatic and specialty chemicals in Ahmedabad, India, since 2005, quotes against the checklist above. An enquiry that covers each point gives us what we need to quote without a second round of questions, and the partners handle enquiries themselves.",
+        "Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with the COA, SDS, certificate of origin and shipping documents. Custom packaging and private labelling can be included in the same quotation, and sample terms are confirmed for each enquiry.",
+        "To request a quotation, COA or sample, use the quotation form at sheetalaromatics.com/request-a-quote, email info@sheetalaromatics.com or message +91 98241 69906 on WhatsApp.",
+      ],
+    },
   ],
   relatedProducts: ["benzyl-alcohol", "sodium-benzoate", "menthol", "benzyl-triethyl-ammonium-chloride"],
   relatedIndustries: ["pharmaceutical", "food-and-beverage", "fragrance-and-flavour"],

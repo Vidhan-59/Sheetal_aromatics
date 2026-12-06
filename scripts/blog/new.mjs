@@ -53,6 +53,11 @@ const guide: Guide = {
       heading: "[TODO question-style H2]",
       paragraphs: ["[TODO start with a 1–2 sentence direct answer, then explain]"],
     },
+    {
+      /** Required (business anchor rule): verified facts only. Grade/CAS from lib/products-data.ts, documents, ports, Incoterms, packing, samples per enquiry. */
+      heading: "Sourcing [TODO product] from Sheetal Aromatics",
+      paragraphs: ["[TODO practical buyer information, then the CTA]"],
+    },
   ],
   relatedProducts: [],
   relatedIndustries: [],

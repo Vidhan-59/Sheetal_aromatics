@@ -221,6 +221,13 @@ function checkGuide(g, ctx) {
   const linkCount = (g.relatedProducts?.length ?? 0) + (g.relatedIndustries?.length ?? 0) + (g.relatedCategories?.length ?? 0)
   if (strict && linkCount < 3) W(`only ${linkCount} internal links (aim for 3–5 related products/industries/categories)`)
 
+  // Business anchor rule (blog/site-profile.md): every guide sells something we supply
+  const anchored = (g.relatedProducts?.length ?? 0) + (g.relatedCategories?.length ?? 0) > 0 || g.appliesToAllProducts
+  if (!anchored)
+    S("not anchored to the business: link at least one catalogue product or category, or mark it a general buyer guide (appliesToAllProducts)")
+  if (strict && !sections.some((s) => /sheetal aromatics/i.test(s.heading ?? "")))
+    E('missing the business section: add a section headed "Sourcing <product> from Sheetal Aromatics" (or "Buying <topic> from Sheetal Aromatics")')
+
   // Length and reading time
   const texts = guideTexts(g)
   const total = texts.reduce((n, t) => n + words(t), 0)
@@ -254,7 +261,8 @@ function checkGuide(g, ctx) {
   for (const slug of g.relatedProducts ?? []) {
     const p = products.get(slug)
     if (!p?.casNumber) continue
-    const re = new RegExp(`${escapeRe(p.name)}[^.;]{0,40}?\\b(\\d{2,7}-\\d{2}-\\d)\\b`, "gi")
+    // Leading \b so "Methyl Triphenyl…" is not read as "(M)ethyl Triphenyl…"
+    const re = new RegExp(`\\b${escapeRe(p.name)}[^.;]{0,40}?\\b(\\d{2,7}-\\d{2}-\\d)\\b`, "gi")
     for (const t of texts)
       for (const m of t.matchAll(re))
         if (!p.casNumber.includes(m[1])) E(`${p.name} is shown with CAS ${m[1]}, but the catalogue says ${p.casNumber}`)

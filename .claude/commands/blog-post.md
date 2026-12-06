@@ -38,17 +38,24 @@ easy for AI answer engines to quote, moves the reader towards a quote/COA/sample
 request, and is more useful than the current top 5 results. A post that adds
 nothing new is a failure. EXPORT FIRST: most guides serve overseas importers.
 
-# STEP 1 — PICK TODAY'S TOPIC
-If a topic was given here, use it: $ARGUMENTS
+# STEP 1 — PICK TODAY'S TOPIC (the business comes first)
+Every guide must pass the BUSINESS ANCHOR RULE in blog/site-profile.md: it revolves
+around a catalogue product or category, one of our services (export, custom
+manufacturing to spec, custom packaging, private labelling) or a step of buying from
+us. Generic chemistry, news or trends with no link to what we supply are out.
+
+If a topic was given here, use it (it must still pass the anchor rule): $ARGUMENTS
 Otherwise:
 a) Read blog/blog-log.csv: every primary_keyword and cluster already used.
-b) Read the editorial calendar / cluster plan in blog/ and take the next
-   unpublished topic for today's slot (today's weekday in India):
+b) Open blog/plan/backbone.md and take the FIRST topic with status `todo`. It already
+   names its keyword, funnel stage and the catalogue slugs to link.
+c) Only when the backbone has no `todo` left: take the next unpublished topic from the
+   plugin calendar in blog/plan/ for today's slot (today's weekday in India):
    Monday = BOTTOM ("<product> supplier India", "<product> exporter", MOQ/packing/documents);
    Wednesday = MIDDLE (how-to, "X vs Y", checklist, grade comparison);
    Friday = TOP or PILLAR (product explainer, regulatory/document explainer, FAQ hub).
-   No calendar yet? Pick from the 5 content pillars in the site profile, favouring
-   catalogue products that have no guide yet.
+   Skip any calendar topic that fails the anchor rule, and say so in the delivery note.
+   Favour priority products from the site profile and catalogue products with no guide yet.
 c) /blog discourse "<topic>": what real buyers are asking now.
 d) ONE primary keyword (a real long-tail query) + 3–6 secondary keywords/questions.
    Product topics must be products in lib/products-data.ts.
@@ -83,6 +90,16 @@ experiences, clients, shipments, numbers, testimonials or quotes.
 VOICE: plain, specific English for a technical buyer who may not be a native
 speaker. Paragraphs of 2–4 sentences. Active voice. No hype ("unlock", "delve",
 "game-changer"), no filler openers, no empty conclusion.
+BUSINESS SECTION (required): one section headed "Sourcing <product> from Sheetal
+Aromatics" (or "Buying <topic> from Sheetal Aromatics" for a general buyer guide),
+placed before the FAQs. Write it as practical buyer information, not an advert,
+using only verified facts: the catalogue grade, form and CAS from
+lib/products-data.ts; documents supplied (COA, SDS, certificate of origin);
+export ports and Incoterms; custom packaging and private labelling; custom
+manufacturing to buyer specification; sample terms confirmed per enquiry; and
+what to send in an enquiry. Never prices, stock, lead times or certifications.
+Throughout the guide, use our catalogue products as the worked examples wherever
+the topic allows, and link each one through relatedProducts.
 CONVERSION: one soft CTA after the first useful section and one strong CTA in
 the last section, using the CTA in the site profile.
 
@@ -96,7 +113,9 @@ the last section, using the CTA in the site profile.
 If a claim cannot be verified, remove it or label it as general guidance. Never guess.
 
 # STEP 5 — DELIVER
-Update the blog-log.csv row with the /blog analyze score. Then give a short delivery note:
+Update the blog-log.csv row with the /blog analyze score. If the topic came from
+blog/plan/backbone.md, change its status cell from `todo` to `draft: <slug>`. Then give a short delivery note:
+- The business anchor: which products/services this guide sells, and to which buyer
 - seoTitle | description | slug | primary + secondary keywords | funnel stage and cluster
 - /blog analyze score, `npm run blog:check` result, remaining P1/P2 suggestions
 - Internal links used + which existing guides should link to this one (file and sentence)

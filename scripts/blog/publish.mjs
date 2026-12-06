@@ -12,7 +12,7 @@
  */
 import fs from "node:fs"
 import path from "node:path"
-import { DRAFT_NAME_RE, fail, findDraft, GUIDES_DIR, readLog, rel, SITE_URL, todayIST, typecheck, writeLog } from "./lib/shared.mjs"
+import { DRAFT_NAME_RE, fail, findDraft, GUIDES_DIR, readLog, rel, ROOT, SITE_URL, todayIST, typecheck, writeLog } from "./lib/shared.mjs"
 import { runCheck } from "./check.mjs"
 import { syncIndex } from "./sync-index.mjs"
 
@@ -47,6 +47,17 @@ else {
 }
 writeLog(rows)
 console.log("Updated blog/blog-log.csv")
+
+// Mark the topic done in the business backbone, if it came from there
+const backbone = path.join(ROOT, "blog", "plan", "backbone.md")
+if (fs.existsSync(backbone)) {
+  const text = fs.readFileSync(backbone, "utf8")
+  const next = text.replace(new RegExp(`\\| draft: ${slug} \\|`, "g"), `| done: ${slug} |`)
+  if (next !== text) {
+    fs.writeFileSync(backbone, next)
+    console.log("Marked the topic done in blog/plan/backbone.md")
+  }
+}
 
 console.log("\nTypeScript…")
 if (!typecheck()) fail("Type errors. The guide is in place, but fix these before building.")

@@ -1,0 +1,591 @@
+{
+  "seed_keyword": "sourcing aromatic and specialty chemicals from India",
+  "generated_at": "2026-12-06T00:00:00Z",
+  "volume_note": "search_volume_estimate values are relative SERP indicators (judgment from a live SERP sample, 2026-12-06), not measured search volumes.",
+  "existing_guides": {
+    "P": "/guides/importing-chemicals-from-india",
+    "Q": "/guides/chemical-quotation-checklist",
+    "PTC": "/guides/phase-transfer-catalysts-selection-guide"
+  },
+  "pillar": {
+    "id": "P",
+    "existing": true,
+    "slug": "importing-chemicals-from-india",
+    "url": "https://www.sheetalaromatics.com/guides/importing-chemicals-from-india",
+    "title": "How to import chemicals from India: a checklist for overseas buyers",
+    "primary_keyword": "import chemicals from India",
+    "secondary_keywords": [
+      "sourcing chemicals from India",
+      "buy chemicals from India",
+      "chemical supplier India for overseas buyers"
+    ],
+    "search_volume_estimate": "medium",
+    "template": "pillar-page",
+    "word_count_target": null,
+    "cluster": "pillar",
+    "note": "Published guide reused as the hub. NOT to be rewritten by this plan. Hub-to-spoke links are owner patches (see cluster-plan.md, Link patches).",
+    "links_to": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ]
+  },
+  "clusters": [
+    {
+      "name": "Cluster A: Supplier selection and verification",
+      "intent": "commercial",
+      "color": "#2563eb",
+      "posts": [
+        {
+          "id": "A1",
+          "slug": "verify-indian-chemical-supplier",
+          "title": "How to verify an Indian chemical supplier: GSTIN, IEC and address checks",
+          "primary_keyword": "verify Indian chemical supplier",
+          "secondary_keywords": [
+            "IEC verification DGFT",
+            "GSTIN check supplier",
+            "is an Indian chemical supplier genuine"
+          ],
+          "search_volume_estimate": "low",
+          "template": "how-to-guide",
+          "word_count_target": 1400,
+          "funnel_stage": "middle",
+          "calendar_date": "2026-12-09",
+          "links_to": [
+            "P",
+            "A2",
+            "B1",
+            "Q"
+          ],
+          "links_from": [
+            "P",
+            "A2"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india",
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "A2",
+          "slug": "chemical-trader-vs-manufacturer",
+          "title": "Trader or manufacturer: which Indian chemical supplier should you buy from?",
+          "primary_keyword": "chemical trader vs manufacturer",
+          "secondary_keywords": [
+            "chemical distributor vs manufacturer",
+            "buy direct from chemical manufacturer India"
+          ],
+          "search_volume_estimate": "low",
+          "template": "comparison",
+          "word_count_target": 1300,
+          "funnel_stage": "middle",
+          "calendar_date": "2027-02-10",
+          "links_to": [
+            "P",
+            "A1",
+            "A3",
+            "D1"
+          ],
+          "links_from": [
+            "P",
+            "A1",
+            "A3"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "A3",
+          "slug": "private-label-chemicals-india",
+          "title": "Private label and custom packaging for chemicals from India",
+          "primary_keyword": "private label chemicals India",
+          "secondary_keywords": [
+            "custom packaging chemicals",
+            "private labelling chemical supplier"
+          ],
+          "search_volume_estimate": "low",
+          "template": "how-to-guide",
+          "word_count_target": 1100,
+          "funnel_stage": "bottom",
+          "calendar_date": "2027-02-22",
+          "links_to": [
+            "P",
+            "A2",
+            "C4"
+          ],
+          "links_from": [
+            "P",
+            "A2",
+            "C4"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        }
+      ]
+    },
+    {
+      "name": "Cluster B: Documents and quality evidence",
+      "intent": "informational",
+      "color": "#16a34a",
+      "posts": [
+        {
+          "id": "B1",
+          "slug": "how-to-read-certificate-of-analysis",
+          "title": "How to read a certificate of analysis (COA) for a chemical",
+          "primary_keyword": "how to read a certificate of analysis",
+          "secondary_keywords": [
+            "COA chemical explained",
+            "what is on a certificate of analysis"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "how-to-guide",
+          "word_count_target": 1500,
+          "funnel_stage": "middle",
+          "calendar_date": "2026-12-30",
+          "links_to": [
+            "P",
+            "B2",
+            "B3",
+            "D2"
+          ],
+          "links_from": [
+            "P",
+            "A1",
+            "B2",
+            "B3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "B2",
+          "slug": "safety-data-sheet-sections-explained",
+          "title": "Safety data sheet explained: the 16 sections an importer should check",
+          "primary_keyword": "safety data sheet sections explained",
+          "secondary_keywords": [
+            "SDS 16 sections",
+            "SDS section 14 transport information"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "faq-knowledge",
+          "word_count_target": 1500,
+          "funnel_stage": "top",
+          "calendar_date": "2026-12-25",
+          "links_to": [
+            "P",
+            "B1",
+            "C1"
+          ],
+          "links_from": [
+            "P",
+            "B1",
+            "C1",
+            "D2"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "B3",
+          "slug": "gc-vs-hplc-vs-titration-assay",
+          "title": "GC, HPLC or titration? Why assay results for the same chemical differ",
+          "primary_keyword": "GC vs HPLC vs titration assay",
+          "secondary_keywords": [
+            "area percent purity",
+            "assay method chemical purity"
+          ],
+          "search_volume_estimate": "low",
+          "template": "comparison",
+          "word_count_target": 1300,
+          "funnel_stage": "middle",
+          "calendar_date": "2027-01-06",
+          "links_to": [
+            "P",
+            "B1",
+            "Q"
+          ],
+          "links_from": [
+            "P",
+            "B1",
+            "D4"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "B4",
+          "slug": "hs-code-aromatic-chemicals",
+          "title": "HS codes for aromatic and specialty chemicals: how classification works",
+          "primary_keyword": "HS code for aromatic chemicals",
+          "secondary_keywords": [
+            "HS code chapter 29",
+            "how to find HS code for a chemical"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "faq-knowledge",
+          "word_count_target": 1400,
+          "funnel_stage": "top",
+          "calendar_date": "2027-01-01",
+          "links_to": [
+            "P",
+            "B5",
+            "C1"
+          ],
+          "links_from": [
+            "P",
+            "B5"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "B5",
+          "slug": "certificate-of-origin-india-chemicals",
+          "title": "Certificate of origin for chemical shipments from India",
+          "primary_keyword": "certificate of origin India chemicals",
+          "secondary_keywords": [
+            "non-preferential certificate of origin",
+            "preferential certificate of origin India"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "faq-knowledge",
+          "word_count_target": 1200,
+          "funnel_stage": "top",
+          "calendar_date": "2027-01-29",
+          "links_to": [
+            "P",
+            "B4",
+            "C2"
+          ],
+          "links_from": [
+            "P",
+            "B4",
+            "C2"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        }
+      ]
+    },
+    {
+      "name": "Cluster C: Shipping and logistics",
+      "intent": "informational",
+      "color": "#ea580c",
+      "posts": [
+        {
+          "id": "C1",
+          "slug": "ship-dangerous-goods-chemicals-from-india",
+          "title": "Shipping dangerous-goods chemicals from India by sea: IMDG classes, UN numbers and documents",
+          "primary_keyword": "ship dangerous goods chemicals from India",
+          "secondary_keywords": [
+            "IMDG classes explained",
+            "dangerous goods declaration chemicals",
+            "UN number chemical shipment"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "pillar-page",
+          "word_count_target": 2200,
+          "funnel_stage": "top (pillar)",
+          "calendar_date": "2026-12-11",
+          "links_to": [
+            "P",
+            "C2",
+            "C3",
+            "C4",
+            "B2"
+          ],
+          "links_from": [
+            "P",
+            "B2",
+            "B4",
+            "C2",
+            "C3",
+            "C4",
+            "D1"
+          ],
+          "catalogue_links": [
+            "/products/metals/sodium-metal"
+          ],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "C2",
+          "slug": "cfr-vs-cif-chemical-shipments",
+          "title": "CFR or CIF? Choosing Incoterms for chemical shipments from India",
+          "primary_keyword": "CFR vs CIF chemicals",
+          "secondary_keywords": [
+            "EXW vs FOB chemicals",
+            "Incoterms 2020 for chemical imports"
+          ],
+          "search_volume_estimate": "medium",
+          "template": "comparison",
+          "word_count_target": 1400,
+          "funnel_stage": "middle",
+          "calendar_date": "2026-12-16",
+          "links_to": [
+            "P",
+            "C1",
+            "B5"
+          ],
+          "links_from": [
+            "P",
+            "B5",
+            "C1"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india",
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "C3",
+          "slug": "ship-chemical-samples-internationally",
+          "title": "How to ship chemical samples internationally from India",
+          "primary_keyword": "ship chemical samples internationally",
+          "secondary_keywords": [
+            "chemical sample courier dangerous goods",
+            "sample shipment SDS"
+          ],
+          "search_volume_estimate": "low",
+          "template": "how-to-guide",
+          "word_count_target": 1300,
+          "funnel_stage": "middle",
+          "calendar_date": "2027-01-13",
+          "links_to": [
+            "P",
+            "C1",
+            "C4"
+          ],
+          "links_from": [
+            "P",
+            "C1",
+            "C4"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "C4",
+          "slug": "chemical-export-packaging",
+          "title": "How to specify export packaging for chemicals: drums, bags, liners and UN marks",
+          "primary_keyword": "chemical export packaging",
+          "secondary_keywords": [
+            "UN certified drums",
+            "HDPE drum vs fibre drum chemicals"
+          ],
+          "search_volume_estimate": "low",
+          "template": "how-to-guide",
+          "word_count_target": 1400,
+          "funnel_stage": "middle",
+          "calendar_date": "2027-02-24",
+          "links_to": [
+            "P",
+            "C1",
+            "C3",
+            "A3"
+          ],
+          "links_from": [
+            "P",
+            "A3",
+            "C1",
+            "C3"
+          ],
+          "catalogue_links": [],
+          "existing_guide_links": [
+            "/guides/chemical-quotation-checklist"
+          ],
+          "cta": "/request-a-quote"
+        }
+      ]
+    },
+    {
+      "name": "Cluster D: Priority products sourced from India",
+      "intent": "transactional",
+      "color": "#9333ea",
+      "posts": [
+        {
+          "id": "D1",
+          "slug": "selenium-metal-powder-supplier-india",
+          "title": "Selenium Metal Powder supplier from India: 99.9%, CAS 7782-49-2, packing and export documents",
+          "primary_keyword": "selenium metal powder supplier India",
+          "secondary_keywords": [
+            "selenium powder exporter",
+            "selenium metal powder 99.9%",
+            "CAS 7782-49-2"
+          ],
+          "search_volume_estimate": "low",
+          "template": "product-review",
+          "word_count_target": 1200,
+          "funnel_stage": "bottom",
+          "calendar_date": "2026-12-07",
+          "links_to": [
+            "P",
+            "D2",
+            "B1",
+            "C1"
+          ],
+          "links_from": [
+            "P",
+            "A2",
+            "D2"
+          ],
+          "catalogue_links": [
+            "/products/metals/selenium-metal-powder"
+          ],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "D2",
+          "slug": "diphenyl-acetonitrile-supplier-india",
+          "title": "Diphenyl Acetonitrile (CAS 86-29-3) supplier from India: grade, COA and documents",
+          "primary_keyword": "diphenyl acetonitrile supplier India",
+          "secondary_keywords": [
+            "CAS 86-29-3 supplier",
+            "diphenylacetonitrile exporter"
+          ],
+          "search_volume_estimate": "low",
+          "template": "product-review",
+          "word_count_target": 1100,
+          "funnel_stage": "bottom",
+          "calendar_date": "2026-12-14",
+          "links_to": [
+            "P",
+            "D1",
+            "B1",
+            "B2"
+          ],
+          "links_from": [
+            "P",
+            "B1",
+            "D1"
+          ],
+          "catalogue_links": [
+            "/products/pharma-intermediates/diphenyl-acetonitrile"
+          ],
+          "existing_guide_links": [
+            "/guides/importing-chemicals-from-india"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "D3",
+          "slug": "tebac-supplier-india",
+          "title": "Benzyl Triethyl Ammonium Chloride (TEBAC) supplier from India: grades, packing and documents",
+          "primary_keyword": "TEBAC supplier India",
+          "secondary_keywords": [
+            "benzyl triethyl ammonium chloride supplier",
+            "CAS 56-37-1 supplier"
+          ],
+          "search_volume_estimate": "low",
+          "template": "product-review",
+          "word_count_target": 1100,
+          "funnel_stage": "bottom",
+          "calendar_date": "2026-12-21",
+          "links_to": [
+            "P",
+            "D4",
+            "B1",
+            "PTC"
+          ],
+          "links_from": [
+            "P",
+            "D4"
+          ],
+          "catalogue_links": [
+            "/products/phase-transfer-catalysts/benzyl-triethyl-ammonium-chloride"
+          ],
+          "existing_guide_links": [
+            "/guides/phase-transfer-catalysts-selection-guide"
+          ],
+          "cta": "/request-a-quote"
+        },
+        {
+          "id": "D4",
+          "slug": "tbab-exporter-india",
+          "title": "Tetrabutyl Ammonium Bromide (TBAB) exporter in India: grades, packing and documents",
+          "primary_keyword": "TBAB exporter India",
+          "secondary_keywords": [
+            "tetrabutyl ammonium bromide supplier",
+            "CAS 1643-19-2 supplier"
+          ],
+          "search_volume_estimate": "low",
+          "template": "product-review",
+          "word_count_target": 1100,
+          "funnel_stage": "bottom",
+          "calendar_date": "2026-12-28",
+          "links_to": [
+            "P",
+            "D3",
+            "B3",
+            "PTC"
+          ],
+          "links_from": [
+            "P",
+            "D3"
+          ],
+          "catalogue_links": [
+            "/products/phase-transfer-catalysts/tetrabutyl-ammonium-bromide"
+          ],
+          "existing_guide_links": [
+            "/guides/phase-transfer-catalysts-selection-guide"
+          ],
+          "cta": "/request-a-quote"
+        }
+      ]
+    }
+  ],
+  "total_posts": 16,
+  "total_new_posts": 16,
+  "total_interlinks": 70,
+  "estimated_total_words": 21500
+}

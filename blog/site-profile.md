@@ -50,6 +50,27 @@ Proof points (use ONLY these):
 CERTIFICATIONS: NONE. Never claim ISO, GMP, FSSAI, Halal, Kosher, REACH registration or
 any other certification, accreditation or audit.
 
+BUSINESS ANCHOR RULE (every guide, no exceptions):
+Every guide must revolve around what Sheetal Aromatics actually supplies or does. It must be
+anchored to at least one of:
+ (a) a catalogue product or category: the guide helps a buyer choose, specify, buy, document,
+     ship or use that product; or
+ (b) one of our services: export from India, custom manufacturing to buyer specification,
+     custom packaging, private labelling; or
+ (c) a step of buying from us: enquiry, sample, quotation, documents (COA, SDS, certificate of
+     origin), payment, packing, shipping and Incoterms.
+Generic chemistry, industry news or trends with no link to our catalogue or services are OUT.
+Every guide must:
+ - link 3–5 catalogue products or categories (relatedProducts / relatedCategories), or be a
+   general buyer guide (appliesToAllProducts) about buying from India;
+ - include one factual section titled like "Sourcing <product> from Sheetal Aromatics" (or
+   "Buying <topic> from Sheetal Aromatics"). Use only verified facts: the catalogue grade, form
+   and CAS from lib/products-data.ts; documents (COA, SDS, certificate of origin); ports and
+   Incoterms; custom packaging and private labelling; sample terms confirmed per enquiry; and
+   the CTA. No prices, stock, lead times or certifications;
+ - name the buyer it is for (which industry or role, export first).
+Topic order: blog/plan/backbone.md first (the agreed growth-plan topics), then the plugin calendar.
+
 Content pillars:
  1. Product guides (what X is, grades, specs, applications, storage, handling)
  2. Buying and sourcing guides ("how to source X from India", supplier checklists)

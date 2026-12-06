@@ -216,6 +216,14 @@ const guide: Guide = {
         "Controlled materials — drug precursors, dual-use chemicals and some botanicals covered by plant-health or CITES rules can need permits at one or both ends.",
       ],
     },
+    {
+      heading: "Buying from Sheetal Aromatics: how this checklist applies",
+      paragraphs: [
+        "Sheetal Aromatics is a partnership firm in Ahmedabad, Gujarat, established in 2005, that supplies and exports aromatic and specialty chemicals to buyers in 5+ countries. You can verify the firm with the checks above: GSTIN 24ABEFS0254K1Z9 and IEC 0805014608 are published on our website.",
+        "Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with the COA, SDS, certificate of origin and shipping documents. New buyers usually move from a sample to a trial lot and then to regular orders, and sample terms are confirmed for each enquiry. Custom packaging, private labelling and custom manufacturing to your own specification are also available.",
+        "To request a quotation, COA or sample, use the quotation form at sheetalaromatics.com/request-a-quote, email info@sheetalaromatics.com or message +91 98241 69906 on WhatsApp.",
+      ],
+    },
   ],
   relatedProducts: ["lemongrass-oil", "menthol", "ashwagandha-powder", "benzyl-acetate"],
   relatedIndustries: ["fragrance-and-flavour", "ayurveda-and-nutraceuticals", "chemical-synthesis"],

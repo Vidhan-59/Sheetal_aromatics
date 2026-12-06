@@ -13,7 +13,9 @@ Guides are TypeScript files, one per guide:
 | `content/guides/<slug>.ts` | Published guides (live at `/guides/<slug>`) |
 | `content/guides/index.ts` | Generated list of published guides. Don't edit it (`npm run blog:index`) |
 | `blog/drafts/<date>-<slug>.ts` | Drafts. Not on the site and excluded from the site build |
-| `blog/site-profile.md` | Verified company facts and house rules. Every run obeys it |
+| `blog/site-profile.md` | Verified company facts, house rules and the **business anchor rule**. Every run obeys it |
+| `blog/plan/backbone.md` | The 14 business topics that come first (growth-plan calendar + proven sellers). Status `todo` → `draft: <slug>` → `done: <slug>` |
+| `blog/plan/` (other files) | Plugin output: strategy, cluster plan and map, dated calendar Dec 2026 to Feb 2027. Fills slots after the backbone |
 | `blog/blog-log.csv` | Every guide and its primary keyword (prevents repeats and cannibalization) |
 | `.claude/commands/blog-post.md` | The Master Prompt, run as `/blog-post` |
 | `lib/authors.ts` | Bylines (Vidhan Shah by default), shown on the page and in the Article schema |
@@ -27,6 +29,13 @@ Guides are TypeScript files, one per guide:
 | `npm run blog:check` | Checks every guide and draft, then type-checks the site. Add a file path to check one draft, `--strict` to hold published guides to the new-post standard, `--no-tsc` to skip the compile |
 | `npm run blog:publish -- <slug>` | **After you approve:** re-checks, stamps today's date, moves the draft to `content/guides/`, updates the index and the log, type-checks |
 | `npm run blog:indexnow -- /guides/<slug>` | After the deploy: asks Bing to recrawl (Bing feeds ChatGPT search and Copilot) |
+
+### Every guide is about our business
+
+A guide must help a buyer choose, specify, buy, document or ship something Sheetal Aromatics supplies, or use one of
+our services (export, custom manufacturing to spec, custom packaging, private labelling). Each one links catalogue
+products and has a factual **"Sourcing <product> from Sheetal Aromatics"** section. Generic chemistry or news is out.
+`/blog-post` takes topics from `blog/plan/backbone.md` first, and `blog:check` rejects drafts without a product link or the business section.
 
 ### What `blog:check` enforces
 

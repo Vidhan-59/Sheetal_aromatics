@@ -12,7 +12,7 @@ const guide: Guide = {
   description:
     "How quaternary ammonium and phosphonium phase transfer catalysts work, and how lipophilicity, counter-ion and stability guide the choice for a reaction.",
   datePublished: "2026-10-21",
-  dateModified: "2026-11-14",
+  dateModified: "2026-12-06",
   readingMinutes: 7,
   audience:
     "Process chemists, R&D teams and buyers selecting or sourcing quaternary ammonium and phosphonium salts for synthesis.",
@@ -132,6 +132,14 @@ const guide: Guide = {
         "Moisture limit (and whether an anhydrous grade or an aqueous solution is wanted)",
         "Halide or other anion limits, for non-halide salts",
         "Pack size and storage requirements",
+      ],
+    },
+    {
+      heading: "Sourcing phase transfer catalysts from Sheetal Aromatics",
+      paragraphs: [
+        "Sheetal Aromatics supplies the catalysts compared in this guide as crystalline powders, including Benzyl Triethyl Ammonium Chloride (TEBAC, CAS 56-37-1), Tetrabutyl Ammonium Bromide (TBAB, CAS 1643-19-2, typically 99%+), Tetrabutyl Ammonium Hydrogen Sulphate (TBAHS, CAS 32503-27-8, typically 99%+) and Tetrabutyl Ammonium Iodide (TBAI, CAS 311-28-4, typically 99%+). The phosphonium salts Ethyl Triphenyl Phosphonium Bromide (CAS 1530-32-1), Methyl Triphenyl Phosphonium Bromide (CAS 1779-49-3) and Benzyl Triphenyl Phosphonium Chloride (CAS 1100-88-5) are also in the catalogue.",
+        "Each enquiry is quoted against your own specification. State the assay, the water content limit, the pack size and whether the catalyst is for a trial batch or regular production. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with the COA, SDS, certificate of origin and shipping documents. Sample terms are confirmed for each enquiry.",
+        "To request a quotation, COA or sample, use the quotation form at sheetalaromatics.com/request-a-quote, email info@sheetalaromatics.com or message +91 98241 69906 on WhatsApp.",
       ],
     },
   ],

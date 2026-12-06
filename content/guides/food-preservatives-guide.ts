@@ -122,6 +122,14 @@ const guide: Guide = {
         "Regular volume and preferred pack size",
       ],
     },
+    {
+      heading: "Sourcing food preservatives from Sheetal Aromatics",
+      paragraphs: [
+        "Sheetal Aromatics lists Sodium Benzoate (CAS 532-32-1, powder or granules), Potassium Sorbate (CAS 24634-61-5, granules or powder) and Calcium Propionate (CAS 4075-81-4, powder) in its Food & Pharma Ingredients range, alongside Sorbitol 70% Solution (CAS 50-70-4).",
+        "The grade is confirmed against your specification at enquiry. State the standard you buy to, such as FCC or a pharmacopoeia, the physical form, the quantity, the packing and the documents your market needs. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with the COA, SDS, certificate of origin and shipping documents.",
+        "To request a quotation, COA or sample, use the quotation form at sheetalaromatics.com/request-a-quote, email info@sheetalaromatics.com or message +91 98241 69906 on WhatsApp.",
+      ],
+    },
   ],
   relatedProducts: ["sodium-benzoate", "potassium-sorbate", "calcium-propionate", "sorbitol-70-solution"],
   relatedIndustries: ["food-and-beverage", "cosmetics-and-personal-care", "pharmaceutical"],
