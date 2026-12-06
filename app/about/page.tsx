@@ -252,7 +252,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Leadership" title="The partners" />
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
             {siteConfig.partners.map((partner) => (
-              <li key={partner.name} className="rounded-lg border border-border bg-card p-7">
+              <li key={partner.name} id={partner.slug} className="scroll-mt-28 rounded-lg border border-border bg-card p-7">
                 <h3 className="text-lg font-semibold">{partner.name}</h3>
                 <p className="mt-1 text-sm font-medium text-accent">{partner.role}</p>
                 <a

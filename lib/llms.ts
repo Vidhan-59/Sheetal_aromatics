@@ -8,6 +8,7 @@ import { siteConfig, addressSingleLine } from "@/lib/site-config"
 import { productCategories, productsDatabase, productHref, categoryHref, type Product } from "@/lib/products-data"
 import { industries, industryHref } from "@/lib/industries"
 import { guides } from "@/lib/guides"
+import { getAuthor } from "@/lib/authors"
 import { faqs } from "@/lib/faqs"
 import { productFaqs, productOverview } from "@/lib/product-content"
 
@@ -146,7 +147,15 @@ function productDetail(p: Product): string[] {
 function guideFullText(): string[] {
   const lines = ["## Buyer guides: full text", ""]
   for (const g of guides) {
-    lines.push(`### ${g.title}`, "", `URL: ${url(`/guides/${g.slug}`)} · Updated ${g.dateModified}`, "", g.description, "")
+    const author = getAuthor(g.author)
+    lines.push(
+      `### ${g.title}`,
+      "",
+      `URL: ${url(`/guides/${g.slug}`)} · By ${author.name}, ${author.role}, ${siteConfig.name} · Updated ${g.dateModified}`,
+      "",
+      g.description,
+      "",
+    )
     for (const section of g.sections) {
       lines.push(`#### ${section.heading}`, "", ...section.paragraphs.flatMap((p) => [p, ""]))
       if (section.list) lines.push(...section.list.map((item) => `- ${item}`), "")

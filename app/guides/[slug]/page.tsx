@@ -8,11 +8,13 @@ import { ProductCard } from "@/components/product-card"
 import { CtaBand } from "@/components/cta-band"
 import { FaqList } from "@/components/faq-list"
 import { JsonLd } from "@/components/json-ld"
-import { articleSchema, faqSchema, pageMetadata } from "@/lib/seo"
+import { articleSchema, BASE_URL, faqSchema, pageMetadata } from "@/lib/seo"
+import { getAuthor } from "@/lib/authors"
 import { getGuide, guides } from "@/lib/guides"
 import { getIndustry, industryHref } from "@/lib/industries"
 import { getProductBySlug } from "@/lib/products-data"
 import { productImageFor } from "@/lib/product-images"
+import { siteConfig } from "@/lib/site-config"
 
 type Params = Promise<{ slug: string }>
 
@@ -26,11 +28,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const guide = getGuide(slug)
   if (!guide) return {}
+  const author = getAuthor(guide.author)
   return pageMetadata({
     title: guide.seoTitle,
     description: guide.description,
     path: `/guides/${guide.slug}`,
-    article: { publishedTime: guide.datePublished, modifiedTime: guide.dateModified },
+    article: {
+      publishedTime: guide.datePublished,
+      modifiedTime: guide.dateModified,
+      author: { name: author.name, url: `${BASE_URL}${author.path}` },
+    },
   })
 }
 
@@ -49,6 +56,7 @@ export default async function GuidePage({ params }: { params: Params }) {
   if (!guide) notFound()
 
   const path = `/guides/${guide.slug}`
+  const author = getAuthor(guide.author)
   const products = guide.relatedProducts.map(getProductBySlug).filter(Boolean)
   const relatedIndustries = guide.relatedIndustries.map(getIndustry).filter(Boolean)
   // A site photo that matches the subject, else the first product photo the guide mentions.
@@ -68,6 +76,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             dateModified: guide.dateModified,
             image: leadImage,
             citations: guide.sources?.map((s) => s.href),
+            author,
           }),
           ...(guide.faqs?.length ? [faqSchema(guide.faqs)] : []),
         ]}
@@ -101,7 +110,11 @@ export default async function GuidePage({ params }: { params: Params }) {
                 </section>
               )}
               <p className="mt-4 text-xs text-muted-foreground">
-                By Sheetal Aromatics · Updated{" "}
+                By{" "}
+                <Link href={author.path} rel="author" className="link-underline text-xs font-medium text-foreground">
+                  {author.name}
+                </Link>
+                , {author.role}, {siteConfig.name} · Updated{" "}
                 <time dateTime={guide.dateModified}>{dateFormat.format(new Date(guide.dateModified))}</time> ·{" "}
                 {guide.readingMinutes} min read
               </p>
@@ -186,7 +199,20 @@ export default async function GuidePage({ params }: { params: Params }) {
               </section>
             )}
 
-            <p className="mt-12 rounded-md border border-border bg-muted p-5 text-xs leading-relaxed text-muted-foreground">
+            <aside aria-labelledby="about-author" className="mt-12 rounded-lg border border-border bg-card p-5">
+              <h2 id="about-author" className="text-base font-semibold">
+                About the author
+              </h2>
+              <p className="mt-2 text-sm font-medium">
+                <Link href={author.path} rel="author" className="link-underline text-sm">
+                  {author.name}
+                </Link>
+                <span className="text-muted-foreground"> · {author.role}, {siteConfig.name}</span>
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{author.bio}</p>
+            </aside>
+
+            <p className="mt-6 rounded-md border border-border bg-muted p-5 text-xs leading-relaxed text-muted-foreground">
               This guide gives general information about common trade and chemistry practice. It is not regulatory or
               technical advice for a specific product or market — confirm requirements for your application and
               destination before ordering.

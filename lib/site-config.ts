@@ -84,9 +84,10 @@ export const siteConfig = {
     { label: "IEC No.", value: "0805014608" },
   ],
 
+  /** `slug` is the anchor on the About page (/about#<slug>) and the Person @id used for guide authors. */
   partners: [
-    { name: "Shailesh Shah", role: "Partner", phone: "+91 98241 69906" },
-    { name: "Vidhan Shah", role: "Partner", phone: "+91 94260 05911" },
+    { slug: "shailesh-shah", name: "Shailesh Shah", role: "Partner", phone: "+91 98241 69906" },
+    { slug: "vidhan-shah", name: "Vidhan Shah", role: "Partner", phone: "+91 94260 05911" },
   ],
 
   /** Official company profiles confirmed by the business. Feeds the footer, Organization sameAs and llms.txt. */

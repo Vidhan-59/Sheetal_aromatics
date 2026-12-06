@@ -8,7 +8,12 @@
     "dev": "next dev",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "start": "next start"
+    "start": "next start",
+    "blog:new": "node scripts/blog/new.mjs",
+    "blog:check": "node scripts/blog/check.mjs",
+    "blog:publish": "node scripts/blog/publish.mjs",
+    "blog:index": "node scripts/blog/sync-index.mjs",
+    "blog:indexnow": "node scripts/blog/run-ts.mjs scripts/indexnow.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

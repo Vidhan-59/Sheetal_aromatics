@@ -29,7 +29,7 @@ interface PageMetaInput {
   /** Absolute or root-relative override; defaults to the site-wide OG card. */
   ogImage?: string
   /** Marks the page as an article (guides) so shares and crawlers get its dates. */
-  article?: { publishedTime: string; modifiedTime: string }
+  article?: { publishedTime: string; modifiedTime: string; author?: { name: string; url: string } }
   /** Use the title exactly as given, without the " | Sheetal Aromatics" template suffix. */
   absoluteTitle?: boolean
 }
@@ -54,13 +54,19 @@ export function pageMetadata({
   // Link previews (WhatsApp, LinkedIn) show only og:title, so it carries the brand too.
   const shareTitle = namesBrand ? title : `${title} | ${siteConfig.name}`
   const ogType = article
-    ? { type: "article" as const, publishedTime: article.publishedTime, modifiedTime: article.modifiedTime }
+    ? {
+        type: "article" as const,
+        publishedTime: article.publishedTime,
+        modifiedTime: article.modifiedTime,
+        ...(article.author ? { authors: [article.author.url] } : {}),
+      }
     : { type: "website" as const }
 
   return {
     title: resolvedTitle,
     description,
     keywords,
+    ...(article?.author ? { authors: [article.author] } : {}),
     alternates: { canonical: url },
     robots: index
       ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 }
@@ -143,12 +149,19 @@ const sameAs = [mapsShortLink, ...siteConfig.social.map((s) => s.href)]
 const gstin = siteConfig.registrations.find((r) => r.label.startsWith("GST"))?.value
 
 /** The partners, as published on the About page. */
-const partnerPeople = siteConfig.partners.map((p) => ({
-  "@type": "Person",
-  name: p.name,
-  jobTitle: p.role,
-  worksFor: { "@id": `${BASE_URL}/#organization` },
-}))
+/** Person node for a partner. The @id is shared by the Organization graph and guide bylines. */
+export function personSchema(person: { slug: string; name: string; role: string }) {
+  return {
+    "@type": "Person",
+    "@id": `${BASE_URL}/about#${person.slug}`,
+    name: person.name,
+    jobTitle: person.role,
+    url: `${BASE_URL}/about#${person.slug}`,
+    worksFor: { "@id": `${BASE_URL}/#organization` },
+  }
+}
+
+const partnerPeople = siteConfig.partners.map(personSchema)
 
 /**
  * Organization graph for the site root. Only facts the business has published
@@ -254,6 +267,8 @@ export function articleSchema(article: {
   image?: string
   /** URLs of the primary sources the article cites. */
   citations?: string[]
+  /** Named author (a partner). Without one, the Organization is the author. */
+  author?: { slug: string; name: string; role: string }
 }) {
   const url = `${BASE_URL}${article.path}`
   return {
@@ -268,7 +283,7 @@ export function articleSchema(article: {
     dateModified: article.dateModified,
     image: article.image ? `${BASE_URL}${article.image}` : `${BASE_URL}/opengraph-image`,
     inLanguage: "en",
-    author: { "@id": `${BASE_URL}/#organization` },
+    author: article.author ? personSchema(article.author) : { "@id": `${BASE_URL}/#organization` },
     publisher: { "@id": `${BASE_URL}/#organization` },
     ...(article.citations?.length ? { citation: article.citations } : {}),
   }

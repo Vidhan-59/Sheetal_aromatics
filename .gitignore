@@ -31,3 +31,6 @@ next-env.d.ts
 
 # Local SEO audit output (claude-seo)
 sheetalaromatics.com-audit/
+
+# Unattended /blog-post run logs
+/blog/runs/
