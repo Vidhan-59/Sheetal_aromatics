@@ -6,10 +6,12 @@ import guide_chemical_quotation_checklist from "./chemical-quotation-checklist"
 import guide_phase_transfer_catalysts_selection_guide from "./phase-transfer-catalysts-selection-guide"
 import guide_food_preservatives_guide from "./food-preservatives-guide"
 import guide_importing_chemicals_from_india from "./importing-chemicals-from-india"
+import guide_tbab_uses from "./tbab-uses"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
   guide_phase_transfer_catalysts_selection_guide,
   guide_food_preservatives_guide,
   guide_importing_chemicals_from_india,
+  guide_tbab_uses,
 ]

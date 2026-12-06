@@ -10,7 +10,7 @@ slots after this list, and only with topics that pass the business anchor rule i
 
 | # | Funnel | Working title | Primary keyword | Anchor: catalogue slugs (link all) | Buyer it brings | Status |
 |---|---|---|---|---|---|---|
-| 1 | Middle | TBAB uses in organic synthesis and industry | tbab uses | tetrabutyl-ammonium-bromide, tetrabutyl-ammonium-iodide, benzyl-triethyl-ammonium-chloride (+ guide phase-transfer-catalysts-selection-guide) | PTC buyers (pharma, agrochem) | todo |
+| 1 | Middle | TBAB uses in organic synthesis and industry | tbab uses | tetrabutyl-ammonium-bromide, tetrabutyl-ammonium-iodide, benzyl-triethyl-ammonium-chloride (+ guide phase-transfer-catalysts-selection-guide) | PTC buyers (pharma, agrochem) | done: tbab-uses |
 | 2 | Bottom | Diphenylacetonitrile (CAS 86-29-3): grades, specifications and documents for buyers | diphenylacetonitrile supplier india | diphenyl-acetonitrile, diphenyl-acetic-acid | Pharma-intermediate buyers (proven seller). BEFORE WRITING: confirm its drug-precursor control status from official sources (India NCB/NDPS, INCB, US DEA, EU precursor lists) and state it accurately; never describe synthesis routes | todo |
 | 3 | Middle | TBAHS as an HPLC ion-pair reagent | tbahs hplc | tetrabutyl-ammonium-hydrogen-sulphate, tetrabutyl-ammonium-bromide | Lab and QC buyers | todo |
 | 4 | Bottom | Selenium metal powder 99.9%: grades, packing and export shipping from India | selenium metal powder supplier india | selenium-metal-powder (+ guide importing-chemicals-from-india) | Industrial metal buyers (proven export seller). Dangerous goods and export-control facts must come from IMO/DGFT sources | todo |
