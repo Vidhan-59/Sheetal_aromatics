@@ -7,6 +7,7 @@ import guide_phase_transfer_catalysts_selection_guide from "./phase-transfer-cat
 import guide_food_preservatives_guide from "./food-preservatives-guide"
 import guide_importing_chemicals_from_india from "./importing-chemicals-from-india"
 import guide_tbab_uses from "./tbab-uses"
+import guide_diphenylacetonitrile_supplier_india from "./diphenylacetonitrile-supplier-india"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -14,4 +15,5 @@ export const publishedGuides: Guide[] = [
   guide_food_preservatives_guide,
   guide_importing_chemicals_from_india,
   guide_tbab_uses,
+  guide_diphenylacetonitrile_supplier_india,
 ]
