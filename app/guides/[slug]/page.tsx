@@ -59,6 +59,7 @@ export default async function GuidePage({ params }: { params: Params }) {
   const author = getAuthor(guide.author)
   const products = guide.relatedProducts.map(getProductBySlug).filter(Boolean)
   const relatedIndustries = guide.relatedIndustries.map(getIndustry).filter(Boolean)
+  const relatedGuides = (guide.relatedGuides ?? []).map(getGuide).filter((g) => g && g.slug !== guide.slug)
   // A site photo that matches the subject, else the first product photo the guide mentions.
   const leadImage =
     guideImages[guide.slug] ??
@@ -181,6 +182,21 @@ export default async function GuidePage({ params }: { params: Params }) {
                 <div className="mt-4">
                   <FaqList items={guide.faqs} />
                 </div>
+              </section>
+            )}
+
+            {relatedGuides.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-base font-semibold">Related guides</h2>
+                <ul className="mt-3 space-y-1.5 text-sm">
+                  {relatedGuides.map((related) => (
+                    <li key={related!.slug}>
+                      <Link href={`/guides/${related!.slug}`} className="link-underline text-sm">
+                        {related!.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 

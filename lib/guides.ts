@@ -38,6 +38,8 @@ export interface Guide {
   sections: GuideSection[]
   /** Product slugs linked at the end of the guide. */
   relatedProducts: string[]
+  /** Slugs of other published guides linked under "Related guides". */
+  relatedGuides?: string[]
   /** Industry slugs linked at the end of the guide. */
   relatedIndustries: string[]
   /** Who the guide is written for, shown under the title. */

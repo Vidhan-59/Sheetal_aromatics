@@ -150,6 +150,7 @@ const guide: Guide = {
         "Sea — the International Maritime Dangerous Goods (IMDG) Code, published by the International Maritime Organization (IMO). It covers classification, packing, marking, documentation and the segregation of incompatible goods in a container.",
         "Air — the IATA Dangerous Goods Regulations (DGR), based on the ICAO Technical Instructions. Air rules are stricter: some materials may travel only on cargo aircraft, only in limited quantities, or not at all.",
         "Packages carry the UN number, proper shipping name and hazard labels, and both codes require the people preparing them to be trained.",
+        "For hazard classes, UN numbers, the DG documents and the 2027 IMDG changes, see our guide to shipping dangerous goods from India by sea.",
       ],
     },
     {
@@ -227,6 +228,7 @@ const guide: Guide = {
   ],
   relatedProducts: ["lemongrass-oil", "menthol", "ashwagandha-powder", "benzyl-acetate"],
   relatedIndustries: ["fragrance-and-flavour", "ayurveda-and-nutraceuticals", "chemical-synthesis"],
+  relatedGuides: ["ship-dangerous-goods-from-india", "chemical-quotation-checklist"],
   appliesToAllProducts: true,
   sources: [
     { label: "Goods and Services Tax portal, Government of India — Search Taxpayer", href: "https://www.gst.gov.in" },

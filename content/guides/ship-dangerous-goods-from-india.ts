@@ -232,6 +232,7 @@ const guide: Guide = {
   ],
   relatedProducts: ["sodium-metal", "iodine", "selenium-metal-powder", "benzyl-alcohol", "tetrabutyl-ammonium-bromide"],
   relatedIndustries: ["chemical-synthesis", "industrial"],
+  relatedGuides: ["importing-chemicals-from-india", "chemical-quotation-checklist"],
   relatedCategories: ["metals"],
   sources: [
     { label: "International Maritime Organization: Dangerous goods and the IMDG Code", href: "https://www.imo.org/en/OurWork/Safety/Pages/DangerousGoods-default.aspx" },

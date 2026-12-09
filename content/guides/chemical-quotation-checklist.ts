@@ -107,7 +107,7 @@ const guide: Guide = {
     {
       heading: "4. Packing and labelling",
       paragraphs: [
-        "State the pack you want — bags, fibre drums, HDPE or MS drums, or IBCs — and any labelling or palletisation requirements. For hazardous materials, packing must also meet the transport regulations for the mode of shipment.",
+        "State the pack you want — bags, fibre drums, HDPE or MS drums, or IBCs — and any labelling or palletisation requirements. For hazardous materials, packing must also meet the transport regulations for the mode of shipment. Our guide to shipping dangerous goods from India explains UN numbers, UN packaging and the documents involved.",
       ],
     },
     {
@@ -184,6 +184,7 @@ const guide: Guide = {
   ],
   relatedProducts: ["benzyl-alcohol", "sodium-benzoate", "menthol", "benzyl-triethyl-ammonium-chloride"],
   relatedIndustries: ["pharmaceutical", "food-and-beverage", "fragrance-and-flavour"],
+  relatedGuides: ["ship-dangerous-goods-from-india", "importing-chemicals-from-india"],
   appliesToAllProducts: true,
   sources: [
     { label: "CAS (Chemical Abstracts Service) — CAS Registry Numbers", href: "https://www.cas.org" },
