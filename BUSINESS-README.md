@@ -121,7 +121,7 @@ Competitors commonly display ISO 9001, FSSAI, Halal, Kosher and RCMC. Obtaining 
 | 1 | **Aromatic Chemicals** | `/products/aromatic-chemicals` | 15 | Esters, alcohols and specialty aroma ingredients |
 | 2 | **Essential Oils** | `/products/essential-oils` | 12 | Steam-distilled oils and isolated aroma compounds |
 | 3 | **Ayurvedic Products** | `/products/ayurvedic-products` | 29 | Herbs, raw materials and milled powders |
-| 4 | **Metals** | `/products/metals` | 3 | High-purity elements for industry and synthesis |
+| 4 | **Metals** | `/products/metals` | 4 | High-purity elements and nickel-bearing spent catalyst |
 | 5 | **Pharma Intermediates** | `/products/pharma-intermediates` | 8 | Building blocks for pharmaceutical synthesis |
 | 6 | **Phase Transfer Catalysts** | `/products/phase-transfer-catalysts` | 15 | Quaternary ammonium and phosphonium salts |
 | 7 | **Food & Pharma Ingredients** | `/products/food-pharma-ingredients` | 4 | Preservatives, humectants and excipients |
@@ -239,17 +239,18 @@ Our Ayurvedic range covers both whole herbs and raw materials and the milled pow
 | [Shilajit Powder (5% Fulvic Acid)](https://www.sheetalaromatics.com/products/ayurvedic-products/shilajit-powder-5) | — | — | Powder · 5% fulvic acid | Dietary Supplements, Ayurvedic Formulation, Nutraceutical Blending | Shilajit 5%, Asphaltum powder | Photo |
 | [Shilajit Powder (7% Fulvic Acid)](https://www.sheetalaromatics.com/products/ayurvedic-products/shilajit-powder-7) | — | — | Powder · 7% fulvic acid | Dietary Supplements, Ayurvedic Formulation, Nutraceutical Blending | Shilajit 7%, Asphaltum powder | Photo |
 
-### Metals (3)
+### Metals (4)
 
-**URL:** `/products/metals` · **SEO title:** Metals Supplier — Selenium, Iodine, Sodium
+**URL:** `/products/metals` · **SEO title:** Metals & Nickel Spent Catalyst Supplier, India
 
-We handle high-purity elemental materials used in industrial processing, electronics, laboratory work and chemical synthesis. Several items in this range are reactive or otherwise restricted and require handling, packing and transport arrangements to be agreed before despatch — please state your intended grade, quantity and destination with the enquiry.
+We handle high-purity elemental materials used in industrial processing, electronics, laboratory work and chemical synthesis, plus nickel spent catalyst, a secondary raw material sold to authorised recyclers and refiners for nickel recovery (added 13 Dec 2026). Several items are reactive, toxic or regulated, so handling, packing, documents and transport are agreed before despatch.
 
 | Product | CAS | Formula · MW | Form / grade | Main applications | Also known as | Image |
 |---|---|---|---|---|---|---|
 | [Selenium Metal Powder](https://www.sheetalaromatics.com/products/metals/selenium-metal-powder) | 7782-49-2 | Se · 78.97 g/mol | Powder · 99.9% | Glass Industry, Electronics, Metallurgy, Laboratory & Research | Selenium metal, Grey selenium, Elemental selenium | Photo (representative) |
 | [Iodine](https://www.sheetalaromatics.com/products/metals/iodine) | 7553-56-2 | I2 · 253.81 g/mol | Solid (resublimed crystals) · 99.5% | Pharmaceutical, Antiseptic Preparations, Industrial Chemistry, Laboratory & Research | Resublimed iodine, Iodine crystals | Photo |
 | [Sodium Metal](https://www.sheetalaromatics.com/products/metals/sodium-metal) | 7440-23-5 | Na · 22.99 g/mol | Solid | Reducing Agent in Organic Synthesis, Sodium Alkoxide Manufacture, Pharmaceutical & Fine Chemical Intermediates, Metal Reduction, Laboratory & Research | Natrium, Sodium (elemental), Na metal | Photo |
+| [Nickel Spent Catalyst](https://www.sheetalaromatics.com/products/metals/nickel-spent-catalyst) | — (mixture) | Ni 27.331%, ZnO 35.032%, SO₃ 20.835%, Al₂O₃ 10.427% (typical; each lot assayed) | On enquiry | Nickel recycling & refining, nickel salts (hydrometallurgy), nickel-bearing alloys, zinc recovery | Spent nickel catalyst, Spent Ni catalyst, Ni–ZnO spent catalyst | Photo (representative). HS 2620 99 00 as commonly declared; Basel B1120 (A2030 if hazardous); HOWM Rules 2016 Schedule IV; sold to authorised recyclers only. **Not promoted in Meta ads** |
 
 ### Pharma Intermediates (8)
 
@@ -430,7 +431,7 @@ These rules apply to the website, ads, emails, listings and anything written abo
 /faq                      Buyer FAQs
 /products                 Catalogue hub + search
 /products/{category}      7 category pages
-/products/{category}/{slug}   88 product pages
+/products/{category}/{slug}   89 product pages
 /industries, /industries/{slug}   7 industry pages
 /guides, /guides/{slug}   4 buyer guides
 /image-credits            Photo licences (noindex)
@@ -469,7 +470,7 @@ Header: **Products** (mega menu: 7 categories with counts + popular products) ·
 - Canonical domain fixed to **www** everywhere (canonicals, sitemap, robots, schema).
 - Unique title + meta description, one H1 and self-canonical on every page; alt text on every image; 0 broken internal links; real 404s; legacy redirects (308).
 - XML sitemap (118 URLs + image entries) and robots.txt (blocks `/api/` and `/products?*` filter URLs).
-- Structured data: Organization, WebSite, LocalBusiness (home & contact), Product (88, with CAS `productID` and image licence data), BreadcrumbList, CollectionPage + ItemList, Article (guides), FAQPage.
+- Structured data: Organization, WebSite, LocalBusiness (home & contact), ItemPage + ChemicalSubstance for every product (89; Product markup was dropped because it needs a price), with CAS identifiers and image licence data, BreadcrumbList, CollectionPage + ItemList, Article (guides), FAQPage.
 - Location-aware titles ("… Supplier in Ahmedabad | CAS …"), keyword-led homepage H1, industry and guide pages with dense internal linking.
 - Performance: static pages from Vercel Mumbai, WebP images with srcset, ~255 KB per page.
 

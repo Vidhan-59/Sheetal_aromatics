@@ -636,13 +636,13 @@ export const productImages: Record<string, ProductImage> = {
     src: "/images/products/nickel-spent-catalyst.webp",
     srcSmall: "/images/products/nickel-spent-catalyst-600.webp",
     og: "/images/products/og/nickel-spent-catalyst.jpg",
-    alt: "Assorted industrial catalyst pellets, rings and extrudates",
+    alt: "Grey nickel catalyst powder (dry Raney nickel) on a glass watch glass",
     representative: true,
     credit: {
-      author: "Shubhrapdil",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Catalysts.JPG",
+      author: "Rune.welsh",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Dry_Raney_nickel.jpg",
     },
   },
   "nimboda-beej": {

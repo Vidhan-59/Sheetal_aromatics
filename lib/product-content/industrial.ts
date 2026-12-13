@@ -6,8 +6,8 @@ export const industrialContent: ProductContentMap = {
    * Regulatory references checked against primary sources (Dec 2026): Basel Convention
    * Annex IX B1120 and Annex VIII A2030 (basel.int); HOWM Rules 2016 Schedule IV entry
    * "spent catalyst containing nickel, cadmium, zinc, copper, arsenic, vanadium and cobalt".
-   * Worded as buyer guidance, never as legal advice, and so that it holds whether the firm
-   * trades under its own authorisation or on behalf of the generating plant (TODO(owner)).
+   * Worded as buyer guidance, never as legal advice. The owner confirmed (13 Dec 2026) that
+   * Sheetal Aromatics is the supplier of this material.
    */
   "nickel-spent-catalyst": {
     overview:

@@ -217,15 +217,15 @@ export const productCategories: ProductCategory[] = [
     slug: "metals",
     cover: "selenium-metal-powder",
     name: "Metals",
-    tagline: "High-purity elements for industry and synthesis",
+    tagline: "High-purity elements and nickel-bearing spent catalyst",
     description:
-      "High-purity elemental materials for industrial, electronic, laboratory and synthesis applications, including selenium, iodine and sodium metal.",
+      "High-purity selenium, iodine and sodium metal for industry, laboratories and synthesis, plus nickel spent catalyst for nickel recyclers and refiners.",
     intro:
-      "We handle high-purity elemental materials used in industrial processing, electronics, laboratory work and chemical synthesis. Several items in this range are reactive or otherwise restricted and require handling, packing and transport arrangements to be agreed before despatch — please state your intended grade, quantity and destination with the enquiry.",
+      "We handle high-purity elemental materials used in industrial processing, electronics, laboratory work and chemical synthesis: selenium metal powder for glass and electronics, resublimed iodine for pharmaceutical and antiseptic manufacture, and sodium metal as a reducing agent. The range also includes nickel spent catalyst, a secondary raw material sold to authorised recyclers and refiners for nickel recovery, with an assay report for every lot. Several items here are reactive, toxic or regulated, so handling, packing, documents and transport are agreed before despatch. Please state the grade, quantity, destination and end use with your enquiry.",
     seo: {
-      title: "Metals Supplier — Selenium, Iodine, Sodium",
+      title: "Metals & Nickel Spent Catalyst Supplier, India",
       description:
-        "Selenium metal powder, iodine and sodium metal for industrial, laboratory and synthesis use. Supplied from Ahmedabad, India — request a quotation.",
+        "Selenium powder, iodine, sodium metal and nickel spent catalyst (27.33% Ni) for industry, synthesis and metal recovery. Ahmedabad, India. Request a quote.",
     },
   },
   {
@@ -1132,23 +1132,16 @@ const catalogue: Product[] = [
   {
     /*
      * Composition, HS code wording and regulatory basis supplied by the owner (Dec 2026).
-     * TODO(owner): confirm the trading basis (own HOWM authorisation no., or sale on behalf
-     *   of the generating plant) before publishing; the copy is worded to hold for either.
+     * Trading basis confirmed by the owner (13 Dec 2026): Sheetal Aromatics is the supplier.
      * TODO(owner): physical form, packing, lot size, availability, origin process,
      *   moisture / LOI, sample policy, UN number and transport class (from the SDS).
-     * Kept as a draft (noindex, unlisted) until the owner confirms it can go live.
-     *
-     * To publish: delete `draft: true` and set `updated` to the publish date (the page then
-     * joins the Metals listing and CAS table, /industries/industrial, search, the quote form,
-     * sitemap, llms.txt and /image-credits automatically); add it to the Metals category
-     * description/SEO copy above and to BUSINESS-README.md; bump siteConfig.contentUpdated;
-     * after deploy run `npm run blog:indexnow -- /products/metals/nickel-spent-catalyst /products/metals`
+     * Published 13 Dec 2026 on the owner's go-ahead. After deploy run
+     * `npm run blog:indexnow -- /products/metals/nickel-spent-catalyst /products/metals`
      * (in Git Bash prefix MSYS_NO_PATHCONV=1) and request indexing in Search Console.
      */
     slug: "nickel-spent-catalyst",
     name: "Nickel Spent Catalyst",
     category: "metals",
-    draft: true,
     updated: "2026-12-13",
     wasteStream: true,
     mixture: true,
