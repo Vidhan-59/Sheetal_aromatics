@@ -82,7 +82,7 @@ export function SiteFooter() {
               <li key={category.slug}>
                 <Link
                   href={`/products/${category.slug}`}
-                  className="text-forest-100/80 transition-colors hover:text-white"
+                  className="inline-flex min-h-6 items-center text-forest-100/80 transition-colors hover:text-white"
                 >
                   {category.name}
                 </Link>
@@ -101,7 +101,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {companyLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-forest-100/80 transition-colors hover:text-white">
+                <Link href={link.href} className="inline-flex min-h-6 items-center text-forest-100/80 transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </li>
@@ -179,13 +179,13 @@ export function SiteFooter() {
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link href={link.href} className="inline-flex min-h-6 items-center transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </li>
             ))}
             <li>
-              <CookieSettingsButton className="transition-colors hover:text-white" />
+              <CookieSettingsButton className="inline-flex min-h-6 items-center transition-colors hover:text-white" />
             </li>
           </ul>
         </Container>

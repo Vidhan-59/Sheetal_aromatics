@@ -316,7 +316,7 @@ export default function PrivateLabelPage() {
                       href={`/products/${category.slug}`}
                       className="flex items-center justify-between gap-4 py-3.5 text-sm transition-colors hover:text-primary"
                     >
-                      <span className="font-medium">{category.name}</span>
+                      <span className="font-medium">{category.name}</span>{" "}
                       <span className="text-xs text-muted-foreground">
                         {pluralize(countByCategory(category.slug), "product")}
                       </span>

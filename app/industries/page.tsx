@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Container, Section, SectionHeading } from "@/components/layout-primitives"
 import { CtaBand } from "@/components/cta-band"
+import { HowWeQuote } from "@/components/how-we-quote"
 import { JsonLd } from "@/components/json-ld"
 import { collectionSchema, pageMetadata } from "@/lib/seo"
 import { industries, industryHref, productsForIndustry } from "@/lib/industries"
@@ -62,6 +63,28 @@ export default function IndustriesPage() {
           </ul>
         </Container>
       </Section>
+
+      <Section tone="muted" spacing="tight">
+        <Container>
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-semibold tracking-tight">One product, several industries</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Sheetal Aromatics supplies raw materials to seven industries from Ahmedabad, India. Many of them serve
+              more than one: benzyl alcohol is a solvent for inks and coatings and a preservative in personal-care
+              products, and sodium benzoate preserves foods and beverages and also works as a corrosion inhibitor. The
+              grade, documents and packing differ with the end use, which is why each industry page lists what to
+              specify.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              When you enquire, name the end use and the standard you buy to (a pharmacopoeia such as IP, BP, USP or
+              EP, a food standard, or a technical grade), with the quantity and destination. That lets us confirm the
+              right grade and documents before we quote.
+            </p>
+          </div>
+        </Container>
+      </Section>
+
+      <HowWeQuote tone="paper" />
 
       <CtaBand
         title="Sourcing for a specific application?"

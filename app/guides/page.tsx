@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/cta-band"
 import { JsonLd } from "@/components/json-ld"
 import { collectionSchema, pageMetadata } from "@/lib/seo"
 import { guides } from "@/lib/guides"
+import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = pageMetadata({
   title: "Buyer Guides for Chemical Sourcing",
@@ -62,6 +63,25 @@ export default function GuidesPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </Section>
+
+      <Section tone="muted" spacing="tight">
+        <Container>
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-semibold tracking-tight">How these guides are written</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Each guide is written by one of the partners of {siteConfig.name}, a firm that has supplied these
+              materials from Ahmedabad since {siteConfig.establishedYear}. Every guide names the date it was last
+              updated and links to its primary sources: regulators, standards bodies and chemical databases such as
+              PubChem.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              The guides explain general chemistry and trade practice: what to specify, how similar materials differ,
+              and how documents and shipping work. They do not quote prices or the regulatory limits of your market;
+              confirm those with your regulator or customs broker, and send us your specification for a quotation.
+            </p>
+          </div>
         </Container>
       </Section>
 

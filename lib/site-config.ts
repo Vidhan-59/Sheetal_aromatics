@@ -40,7 +40,7 @@ export const siteConfig = {
   incoterms: "EXW, FOB, CFR or CIF",
 
   /** Last substantive content update — used as the sitemap lastmod. Update when pages change. */
-  contentUpdated: "2026-12-01",
+  contentUpdated: "2026-12-13",
 
   tagline: "Supplier & Exporter of Aromatic & Specialty Chemicals",
   shortDescription:

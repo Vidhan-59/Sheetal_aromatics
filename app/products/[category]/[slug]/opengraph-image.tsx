@@ -142,6 +142,7 @@ export default async function ProductOgImage({
                     : "#0E3324",
               }}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- next/og (Satori) needs a plain img */}
               <img
                 src={picture.src}
                 width={400}

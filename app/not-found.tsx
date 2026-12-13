@@ -27,6 +27,7 @@ export default function NotFound() {
           </Button>
         </div>
 
+        <h2 className="sr-only">Product categories</h2>
         <ul className="mt-12 flex flex-wrap justify-center gap-2">
           {productCategories.map((category) => (
             <li key={category.slug}>

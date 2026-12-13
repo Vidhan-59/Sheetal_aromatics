@@ -443,7 +443,6 @@ export function ProductVisual({ product, className }: ProductVisualProps) {
 
 /** Category tiles reuse the same visual language via a representative product. */
 export function CategoryVisual({
-  category,
   sample,
   className,
 }: {

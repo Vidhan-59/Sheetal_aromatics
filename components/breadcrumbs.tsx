@@ -39,7 +39,7 @@ export function Breadcrumbs({ trail, className }: { trail: Crumb[]; className?: 
                   ) : (
                     <Link
                       href={crumb.href}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex min-h-6 items-center text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {crumb.name}
                     </Link>

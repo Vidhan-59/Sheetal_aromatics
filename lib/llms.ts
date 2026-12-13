@@ -58,6 +58,19 @@ function mainPages(): string[] {
   ]
 }
 
+function howToQuote(): string[] {
+  const { contact } = siteConfig
+  return [
+    "## How to request a quote",
+    "",
+    "- Send: the product name, a synonym or CAS number; the quantity (trial and regular); the grade, assay or pharmacopoeia you buy to; packing; the delivery city or port and, for export, the Incoterm.",
+    `- Channels: the form at ${url("/request-a-quote")}, WhatsApp or phone ${contact.phonePrimary.display}, or email ${contact.email}.`,
+    `- Terms: export quotations on ${siteConfig.incoterms}; orders within India are invoiced with GST.`,
+    "- Documents: certificate of analysis (COA) and safety data sheet (SDS) for the grade quoted; commercial invoice, packing list and certificate of origin for export; dangerous-goods paperwork where a product needs it.",
+    "- There is no public price list: price, minimum order quantity, packing and lead time are quoted per enquiry.",
+  ]
+}
+
 function productLine(p: Product): string {
   const id = [
     p.casNumber && `CAS ${p.casNumber}`,
@@ -98,6 +111,8 @@ export function llmsTxt(): string {
     ...header(),
     "",
     ...mainPages(),
+    "",
+    ...howToQuote(),
     "",
     ...catalogue(),
     "",
@@ -193,7 +208,7 @@ function guideFullText(): string[] {
 }
 
 export function llmsFullTxt(): string {
-  const lines = [...header(), "", ...mainPages(), "", "## Products", ""]
+  const lines = [...header(), "", ...mainPages(), "", ...howToQuote(), "", "## Products", ""]
   for (const c of productCategories) {
     lines.push(`### ${c.name}`, "", c.intro, "", `Category page: ${url(categoryHref(c.slug))}`, "")
     for (const p of productsDatabase.filter((p) => p.category === c.slug)) lines.push(...productDetail(p))

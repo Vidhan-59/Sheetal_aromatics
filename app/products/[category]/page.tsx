@@ -9,6 +9,7 @@ import { CategoryGrid } from "@/components/category-grid"
 import { FilterableProductList } from "@/components/filterable-product-list"
 import { SiteImage, type SiteImageName } from "@/components/site-media"
 import { CtaBand } from "@/components/cta-band"
+import { HowWeQuote } from "@/components/how-we-quote"
 import { JsonLd } from "@/components/json-ld"
 import { collectionSchema, pageMetadata } from "@/lib/seo"
 import { getCategory, getProductsByCategory, productCategories, productHref } from "@/lib/products-data"
@@ -145,6 +146,8 @@ export default async function CategoryPage({ params }: { params: Params }) {
         </Section>
       )}
 
+      <HowWeQuote tone={products.some((p) => p.casNumber) ? "muted" : "paper"} />
+
       {/* Internal linking: buyer guides, then sibling categories */}
       <Section tone="paper" spacing="tight">
         <Container>
@@ -174,7 +177,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
                   href={`/products/${other.slug}`}
                   className="group flex h-full flex-col justify-between rounded-md border border-border bg-card p-4 transition-colors hover:border-forest-300 hover:bg-secondary"
                 >
-                  <span className="text-sm font-semibold group-hover:text-primary">{other.name}</span>
+                  <span className="text-sm font-semibold group-hover:text-primary">{other.name}</span>{" "}
                   <span className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
                     {pluralize(getProductsByCategory(other.slug).length, "product")}
                     <ArrowRight aria-hidden="true" className="h-3 w-3" />

@@ -260,7 +260,7 @@ export const productCategories: ProductCategory[] = [
     seo: {
       title: "Phase Transfer Catalysts Supplier, India",
       description:
-        "TEBAC, TBAB, TBAF, TBAI, triphenyl phosphonium halides, and quaternary ammonium catalysts from Ahmedabad, India.",
+        "TEBAC, TBAB, TBAF, TBAI, TBAHS and triphenyl phosphonium salts for alkylation, Wittig and polymer chemistry. Supplier and exporter in Ahmedabad, India.",
     },
   },
   {
@@ -1362,7 +1362,7 @@ const catalogue: Product[] = [
     technicalNote:
       "General information: TEBAC is a quaternary ammonium salt and is known to be hygroscopic, so it is normally kept in tightly closed containers away from moisture. This is general chemistry context about the substance and is not a statement about a specific grade or assay of material supplied by Sheetal Aromatics.",
     seo: {
-      title: "TEBAC (Benzyl Triethyl Ammonium Chloride) CAS 56-37-1 Supplier",
+      title: "TEBAC (Benzyl Triethyl Ammonium Chloride) CAS 56-37-1",
       description:
         "Benzyl triethyl ammonium chloride (TEBAC, CAS 56-37-1), a quaternary ammonium phase transfer catalyst, supplied from Ahmedabad, India. Request a quotation.",
     },
@@ -2323,7 +2323,7 @@ export function productSearchText(product: Product): string {
  * when the product name itself is short.
  */
 /** Longest title shown in full on most search results. */
-const TITLE_LIMIT = 62
+const TITLE_LIMIT = 60
 const BRAND_SUFFIX = " | Sheetal Aromatics"
 
 /**
@@ -2386,12 +2386,20 @@ export function productSeoDescription(product: Product): string {
   const start = [...product.slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 2
   const ordered = [tails[start], tails[1 - start], tails[2]]
 
+  // Short results get one more true line, so snippets use the space search results give them (120–158).
+  const extras = ["COA and SDS on request.", "Supplied in India and for export."]
+  let fallback: string | undefined
   for (const tail of ordered) {
     for (const count of [3, 2, 1]) {
       const uses = product.applications.slice(0, count).join(", ").toLowerCase()
       const candidate = `${lead} for ${uses}. ${tail}`
-      if (candidate.length <= 158) return candidate
+      if (candidate.length > 158) continue
+      if (candidate.length >= 120) return candidate
+      const longer = extras.map((extra) => `${candidate} ${extra}`).find((c) => c.length <= 158)
+      if (longer && longer.length >= 120) return longer
+      fallback ??= longer ?? candidate
     }
   }
+  if (fallback) return fallback
   return `${product.name}${identity} for ${product.applications[0]?.toLowerCase() ?? "industrial use"}. Request a quote.`.slice(0, 158)
 }

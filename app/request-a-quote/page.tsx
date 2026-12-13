@@ -5,6 +5,8 @@ import { Mail, MessageCircle, Phone } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Container, Section, SectionHeading } from "@/components/layout-primitives"
 import { QuoteForm } from "@/components/quote-form"
+import { HowWeQuote } from "@/components/how-we-quote"
+import { TrustPoints } from "@/components/trust-points"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig, whatsappLink } from "@/lib/site-config"
 import { productCategories } from "@/lib/products-data"
@@ -38,6 +40,7 @@ export default function RequestQuotePage() {
             title="Request a quote"
             description="Tell us what you need and we will respond with availability, specification confirmation and pricing. Enquiries are answered by the partners directly."
           />
+          <TrustPoints className="mt-6" />
         </Container>
       </Section>
 
@@ -107,6 +110,8 @@ export default function RequestQuotePage() {
           </div>
         </Container>
       </Section>
+
+      <HowWeQuote tone="paper" />
     </>
   )
 }

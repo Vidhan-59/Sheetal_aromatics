@@ -188,8 +188,8 @@ export default function LocalSupplierPage() {
                   href={`/products/${category.slug}`}
                   className="group flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-forest-300 hover:bg-secondary"
                 >
-                  <span className="text-sm font-semibold group-hover:text-primary">{category.name}</span>
-                  <span className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{category.tagline}</span>
+                  <span className="text-sm font-semibold group-hover:text-primary">{category.name}</span>{" "}
+                  <span className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{category.tagline}</span>{" "}
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">
                     {pluralize(countByCategory(category.slug), "product")}
                     <ArrowRight aria-hidden="true" className="h-3 w-3" />

@@ -747,7 +747,7 @@ export const productImages: Record<string, ProductImage> = {
     src: "/images/products/selenium-metal-powder.webp",
     srcSmall: "/images/products/selenium-metal-powder-600.webp",
     og: "/images/products/og/selenium-metal-powder.jpg",
-    alt: "Lustrous grey selenium metal pieces",
+    alt: "Grey selenium metal pieces, showing the element (supplied as powder)",
     representative: true,
     credit: {
       author: "Milda 444",

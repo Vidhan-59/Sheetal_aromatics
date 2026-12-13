@@ -16,6 +16,9 @@ import { productOverview } from "@/lib/product-content"
 
 export const BASE_URL = siteConfig.url
 
+/** Longest <title> shown in full on most search results. */
+export const TITLE_MAX = 60
+
 /* --------------------------------- Metadata ------------------------------ */
 
 interface PageMetaInput {
@@ -48,9 +51,12 @@ export function pageMetadata({
   const ogImage = ogImageInput ?? `${BASE_URL}/opengraph-image`
 
   // Titles that already name the company are marked absolute, otherwise the
-  // root template appends the brand a second time.
+  // root template appends the brand a second time. The brand suffix is also
+  // dropped when it would push the title past 60 characters, so search results
+  // show the descriptive part in full rather than a truncated brand.
   const namesBrand = title.includes(siteConfig.name)
-  const resolvedTitle = namesBrand || absoluteTitle ? { absolute: title } : title
+  const brandedLength = title.length + ` | ${siteConfig.name}`.length
+  const resolvedTitle = namesBrand || absoluteTitle || brandedLength > TITLE_MAX ? { absolute: title } : title
   // Link previews (WhatsApp, LinkedIn) show only og:title, so it carries the brand too.
   const shareTitle = namesBrand ? title : `${title} | ${siteConfig.name}`
   const ogType = article

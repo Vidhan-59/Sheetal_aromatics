@@ -11,7 +11,7 @@ import { faqs } from "@/lib/faqs"
 export const metadata: Metadata = pageMetadata({
   title: "Buyer FAQs | Enquiries, Specs & Export",
   description:
-    "What we supply, how to request a quotation, what to include in an enquiry and how export orders are handled.",
+    "Buyer FAQs for Sheetal Aromatics: what we supply, how to request a quotation, what to include in an enquiry, documents, and how export orders are handled.",
   path: "/faq",
   keywords: ["chemical supplier FAQ", "chemical RFQ questions", "export enquiry India FAQ"],
 })

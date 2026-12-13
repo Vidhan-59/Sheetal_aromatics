@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Products Catalogue, India",
-  description: `Browse ${productsDatabase.length} products across ${productCategories.length} categories. Search by name or CAS number, filter by category and request a quotation.`,
+  description: `Browse ${productsDatabase.length} chemicals, oils, metals and Ayurvedic raw materials in ${productCategories.length} categories. Search by name or CAS number and request a quote. Ahmedabad, India.`,
   path: "/products",
   keywords: [
     "aromatic chemicals list",

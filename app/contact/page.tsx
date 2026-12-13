@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Container, Section, SectionHeading } from "@/components/layout-primitives"
 import { QuoteForm } from "@/components/quote-form"
 import { CtaBand } from "@/components/cta-band"
+import { HowWeQuote } from "@/components/how-we-quote"
 import { localBusinessSchema, pageMetadata, webPageSchema } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
 import { addressLines, directionsLink, mapsEmbed, mapsLink, siteConfig, whatsappLink } from "@/lib/site-config"
@@ -212,6 +213,8 @@ export default function ContactPage() {
           </div>
         </Container>
       </Section>
+
+      <HowWeQuote tone="muted" />
 
       <CtaBand
         title="Need a quotation rather than a conversation?"
