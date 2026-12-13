@@ -124,6 +124,11 @@ export interface Product {
   hsCode?: string
   /** UN dangerous-goods number, where the product is classed as dangerous for transport. */
   unNumber?: string
+  /**
+   * One-line hazard summary for cards and the product page, from verified data
+   * only: the ECHA classification (via PubChem) and the UN number on record.
+   */
+  hazard?: string
   /** Further registry identifiers (alternative CAS, EC number), shown in structured data. */
   altIdentifiers?: { propertyID: string; value: string }[]
   /** Verified entity pages for the substance (Wikidata, Wikipedia), for structured data. */
@@ -1070,6 +1075,7 @@ const catalogue: Product[] = [
       "Selenium is used in glass decolourising and colouring, electronics, metallurgy and as a trace element source. It is supplied here in powder form.",
     casNumber: "7782-49-2",
     pubchemCid: 6326970,
+    hazard: "Toxic if swallowed or inhaled (H301, H331); organ damage on repeated exposure (H373)",
     molecularFormula: "Se",
     molecularWeight: "78.97 g/mol",
     typicalGrade: "99.9%",
@@ -1085,6 +1091,7 @@ const catalogue: Product[] = [
     summary: "High-purity iodine for pharmaceutical, antiseptic and industrial use.",
     casNumber: "7553-56-2",
     pubchemCid: 807,
+    hazard: "Harmful in contact with skin or if inhaled (H312, H332); very toxic to aquatic life (H400)",
     molecularFormula: "I2",
     molecularWeight: "253.81 g/mol",
     typicalGrade: "99.5%",
@@ -1103,6 +1110,7 @@ const catalogue: Product[] = [
     casNumber: "7440-23-5",
     pubchemCid: 5360545,
     unNumber: "UN 1428",
+    hazard: "Water-reactive, releases flammable gas (H260); causes severe burns (H314); dangerous good UN 1428",
     molecularFormula: "Na",
     molecularWeight: "22.99 g/mol",
     physicalForm: "Solid",

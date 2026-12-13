@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, TriangleAlert } from "lucide-react"
 
 import { MolecularFormula } from "@/components/product-visual"
 import { ProductImage } from "@/components/product-image"
@@ -10,16 +10,20 @@ export function ProductCard({
   product,
   showCategory = false,
   className,
+  priority = false,
 }: {
   product: Product
   showCategory?: boolean
   className?: string
+  /** Eager, high-priority image: only for the first cards above the fold (the page's LCP). */
+  priority?: boolean
 }) {
   return (
     <div className={cn("tile group flex h-full flex-col overflow-hidden", className)}>
       <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-muted">
         <ProductImage
           product={product}
+          priority={priority}
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         {product.casNumber && (
@@ -49,6 +53,13 @@ export function ProductCard({
         </h3>
 
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
+
+        {product.hazard && (
+          <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-destructive">
+            <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <span>{product.hazard.split(";")[0]}</span>
+          </p>
+        )}
 
         {product.physicalForm && (
           <p className="mt-4 text-xs text-muted-foreground">{product.physicalForm}</p>

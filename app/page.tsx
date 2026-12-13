@@ -27,7 +27,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Supplier & Exporter, India | Sheetal Aromatics",
   description:
-    "Chemical supplier & exporter from Ahmedabad, India since 2005: aromatic chemicals, PTCs, pharma intermediates, essential oils. EXW, FOB or CIF terms.",
+    `Chemical supplier & exporter from Ahmedabad, India since 2005: aromatic chemicals, PTCs, pharma intermediates, essential oils. ${siteConfig.incoterms} terms.`,
   path: "/",
   keywords: [
     "chemical supplier India",

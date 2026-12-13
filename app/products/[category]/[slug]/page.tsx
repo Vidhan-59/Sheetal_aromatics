@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, BookOpen, FileText, Info, MessageCircle, Package, Phone } from "lucide-react"
+import { ArrowRight, BookOpen, FileText, Info, MessageCircle, Package, Phone, TriangleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Breadcrumbs } from "@/components/breadcrumbs"
@@ -12,6 +12,8 @@ import { MolecularFormula } from "@/components/product-visual"
 import { ProductImage } from "@/components/product-image"
 import { ProductCard } from "@/components/product-card"
 import { QuoteForm } from "@/components/quote-form"
+import { TrackViewItem } from "@/components/track-view-item"
+import { TrustPoints } from "@/components/trust-points"
 import { EmailEnquiryButton } from "@/components/email-enquiry-button"
 import { JsonLd } from "@/components/json-ld"
 import { BASE_URL, faqSchema, pageMetadata, productSchema } from "@/lib/seo"
@@ -256,12 +258,117 @@ export default async function ProductPage({ params }: { params: Params }) {
       />
 
       <article aria-labelledby="product-title">
+      {/* Marks the page for the mobile sticky bar: product-specific Quote and WhatsApp. */}
+      <div hidden data-enquiry-product={product.name} data-enquiry-message={enquiry} />
+      <TrackViewItem slug={product.slug} name={product.name} category={category.name} />
+
       {/* ------------------------------ Overview --------------------------- */}
       <Section tone="paper" spacing="tight">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+            {/* Text first: on phones the name, key facts and buttons sit above the fold (and the
+                LCP is text); from lg the image moves back to the left column. */}
+            <div className="lg:order-2">
+              <Link
+                href={`/products/${category.slug}`}
+                className="text-xs font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
+              >
+                {category.name}
+                {product.group ? ` · ${product.group}` : ""}
+              </Link>
+
+              <h1 id="product-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                {product.name}
+              </h1>
+
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{product.summary}</p>
+
+              {product.hazard && (
+                <p className="mt-4 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm leading-relaxed">
+                  <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                  <span>
+                    <span className="font-semibold">Hazard: </span>
+                    {product.hazard}. Handled, packed and shipped under the agreed arrangements; SDS on request.
+                  </span>
+                </p>
+              )}
+
+              {highlights.length > 0 && (
+                <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-y border-border py-4">
+                  {highlights.map((item) => (
+                    <div key={item.label}>
+                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{item.label}</dt>
+                      <dd className={`mt-1 text-sm font-medium${item.mono ? " font-mono" : ""}`}>
+                        {item.formula ? <MolecularFormula formula={item.value} /> : item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <a href="#enquiry">Request Product Quote</a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href={whatsappLink(enquiry)} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </Button>
+                <EmailEnquiryButton
+                  subject={`Enquiry: ${product.name}`}
+                  body={enquiry}
+                  variant="ghost"
+                  size="lg"
+                />
+              </div>
+
+              <TrustPoints
+                className="mt-5"
+                documents={product.wasteStream ? "Assay report with every lot; SDS on request" : undefined}
+              />
+
+              {overview && <p className="mt-6 leading-relaxed text-muted-foreground">{overview}</p>}
+
+              {product.wasteStream ? (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  Sold to authorised recyclers only. Read the{" "}
+                  <a href="#regulatory-shipping-notes" className="link-underline">
+                    regulatory notes
+                  </a>{" "}
+                  before you enquire.
+                </p>
+              ) : (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  Supplied by {siteConfig.name} from Ahmedabad, India, for domestic delivery and{" "}
+                  <Link href="/export" className="link-underline">
+                    export
+                  </Link>{" "}
+                  on {siteConfig.incoterms} terms, with COA and SDS on request.
+                </p>
+              )}
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                <Button asChild variant="outline" size="sm">
+                  <a href={whatsappLink(specRequest)} target="_blank" rel="noopener noreferrer">
+                    <FileText aria-hidden="true" className="h-3.5 w-3.5" />
+                    {product.wasteStream ? <>Request assay report &amp; SDS</> : <>Request SDS &amp; COA</>}
+                  </a>
+                </Button>
+                <a href={`tel:${siteConfig.contact.phonePrimary.e164}`} className="link-underline min-h-9">
+                  <Phone aria-hidden="true" className="h-3.5 w-3.5" />
+                  Discuss bulk requirements
+                </a>
+              </div>
+
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                Price, minimum order quantity, packing and lead time are confirmed per enquiry.
+              </p>
+            </div>
+
             {/* self-start: a long intro must not stretch the image panel into an empty block */}
-            <figure className="self-start overflow-hidden rounded-lg border border-border bg-muted">
+            <figure className="self-start overflow-hidden rounded-lg border border-border bg-muted lg:order-1">
               <div className="relative aspect-[4/3]">
                 <ProductImage product={product} priority sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, calc(100vw - 32px)" />
                 {product.molecularFormula && (
@@ -280,90 +387,6 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <ImageCaption product={product} />
               </figcaption>
             </figure>
-
-            <div>
-              <Link
-                href={`/products/${category.slug}`}
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
-              >
-                {category.name}
-                {product.group ? ` · ${product.group}` : ""}
-              </Link>
-
-              <h1 id="product-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                {product.name}
-              </h1>
-
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{product.summary}</p>
-
-              {overview && <p className="mt-4 leading-relaxed text-muted-foreground">{overview}</p>}
-
-              {product.wasteStream ? (
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  Sold to authorised recyclers only. Read the{" "}
-                  <a href="#regulatory-shipping-notes" className="link-underline">
-                    regulatory notes
-                  </a>{" "}
-                  before you enquire.
-                </p>
-              ) : (
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  Supplied by {siteConfig.name} from Ahmedabad, India, for domestic delivery and{" "}
-                  <Link href="/export" className="link-underline">
-                    export
-                  </Link>{" "}
-                  on EXW, FOB or CIF terms, with COA and SDS on request.
-                </p>
-              )}
-
-              {highlights.length > 0 && (
-                <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-y border-border py-5">
-                  {highlights.map((item) => (
-                    <div key={item.label}>
-                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{item.label}</dt>
-                      <dd className={`mt-1 text-sm font-medium${item.mono ? " font-mono" : ""}`}>
-                        {item.formula ? <MolecularFormula formula={item.value} /> : item.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <a href="#enquiry">Request Product Quote</a>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <a href={whatsappLink(enquiry)} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                    WhatsApp
-                  </a>
-                </Button>
-                <EmailEnquiryButton
-                  subject={`Enquiry: ${product.name}`}
-                  body={enquiry}
-                  variant="ghost"
-                  size="lg"
-                />
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-                <Button asChild variant="outline" size="sm">
-                  <a href={whatsappLink(specRequest)} target="_blank" rel="noopener noreferrer">
-                    <FileText aria-hidden="true" className="h-3.5 w-3.5" />
-                    {product.wasteStream ? <>Request assay report &amp; SDS</> : <>Request SDS &amp; COA</>}
-                  </a>
-                </Button>
-                <a href={`tel:${siteConfig.contact.phonePrimary.e164}`} className="link-underline">
-                  <Phone aria-hidden="true" className="h-3.5 w-3.5" />
-                  Discuss bulk requirements
-                </a>
-              </div>
-
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                Price, minimum order quantity, packing and lead time are confirmed per enquiry.
-              </p>
-            </div>
           </div>
         </Container>
       </Section>
@@ -708,7 +731,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </div>
             </div>
 
-            <QuoteForm defaultProduct={product.name} defaultMessage={enquiry} />
+            <QuoteForm defaultProduct={product.name} defaultMessage={enquiry} compact />
           </div>
         </Container>
       </Section>

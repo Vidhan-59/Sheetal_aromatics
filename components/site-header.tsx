@@ -448,27 +448,46 @@ function MobileSection({ menu, pathname }: { menu: NavMenu; pathname: string }) 
   )
 }
 
-/** Sticky enquiry bar shown on small screens only. */
+/**
+ * Sticky enquiry bar shown on small screens only. On a product page (which marks
+ * itself with data-enquiry-product), Quote jumps to that page's pre-filled form
+ * and WhatsApp carries the product's own message, so an ad click lands one tap
+ * away from a product-specific enquiry.
+ */
 export function MobileQuoteBar() {
+  const pathname = usePathname()
   const [dismissed, setDismissed] = useState(false)
+  const [product, setProduct] = useState<{ name: string; message: string } | null>(null)
+
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>("[data-enquiry-product]")
+    setProduct(el ? { name: el.dataset.enquiryProduct ?? "", message: el.dataset.enquiryMessage ?? "" } : null)
+  }, [pathname])
+
   if (dismissed) return null
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-4 py-2.5 backdrop-blur-xl lg:hidden">
       <div className="flex items-center gap-2">
-        <Button asChild className="flex-1" size="default">
-          <Link href="/request-a-quote">Request a Quote</Link>
+        <Button asChild className="h-11 flex-1" size="default">
+          {product ? <a href="#enquiry">Request a Quote</a> : <Link href="/request-a-quote">Request a Quote</Link>}
         </Button>
-        <Button asChild variant="outline" size="icon" aria-label="WhatsApp Sheetal Aromatics">
+        <Button
+          asChild
+          variant="outline"
+          size="icon"
+          className="h-11 w-11"
+          aria-label={product ? `WhatsApp about ${product.name}` : "WhatsApp Sheetal Aromatics"}
+        >
           <a
-            href={whatsappLink("Hello, I would like a quotation from Sheetal Aromatics.")}
+            href={whatsappLink(product?.message || "Hello, I would like a quotation from Sheetal Aromatics.")}
             target="_blank"
             rel="noopener noreferrer"
           >
             <MessageCircle className="h-4 w-4" />
           </a>
         </Button>
-        <Button asChild variant="outline" size="icon" aria-label="Call Sheetal Aromatics">
+        <Button asChild variant="outline" size="icon" className="h-11 w-11" aria-label="Call Sheetal Aromatics">
           <a href={`tel:${siteConfig.contact.phonePrimary.e164}`}>
             <Phone className="h-4 w-4" />
           </a>
@@ -477,7 +496,7 @@ export function MobileQuoteBar() {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Hide enquiry bar"
-          className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-secondary"
+          className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary"
         >
           <X className="h-4 w-4" />
         </button>

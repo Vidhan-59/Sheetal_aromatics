@@ -97,7 +97,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
             groups={category.groups?.map((g) => ({ name: g, count: products.filter((p) => p.group === g).length }))}
             total={products.length}
           >
-            <FilterableProductList products={products} />
+            <FilterableProductList products={products} priorityCount={2} />
           </CategoryGrid>
         </Container>
       </Section>

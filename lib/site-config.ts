@@ -33,6 +33,11 @@ export const siteConfig = {
   productPortfolioLabel: "Products sourced on request",
   /** Confirmed by the company (November 2026). Use this figure, never "worldwide". */
   exportCountries: "5+",
+  /**
+   * Trade terms quoted for export, in the words used across the site (FAQ, export
+   * page, guides, quote form). One source so copy never disagrees again.
+   */
+  incoterms: "EXW, FOB, CFR or CIF",
 
   /** Last substantive content update — used as the sitemap lastmod. Update when pages change. */
   contentUpdated: "2026-12-01",

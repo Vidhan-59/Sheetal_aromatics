@@ -7,10 +7,19 @@ import { productSearchText, type Product } from "@/lib/products-data"
  * reorder these items, so the cards, their images and the catalogue never ship
  * as client JavaScript, and every card is in the initial HTML.
  */
-export function FilterableProductList({ products, showCategory = false }: { products: Product[]; showCategory?: boolean }) {
+export function FilterableProductList({
+  products,
+  showCategory = false,
+  priorityCount = 0,
+}: {
+  products: Product[]
+  showCategory?: boolean
+  /** How many leading cards load their image eagerly (they are the page's LCP on category pages). */
+  priorityCount?: number
+}) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {products.map((product) => (
+      {products.map((product, i) => (
         <li
           key={product.slug}
           data-filter-item=""
@@ -20,7 +29,7 @@ export function FilterableProductList({ products, showCategory = false }: { prod
           data-search={productSearchText(product)}
           className="h-full"
         >
-          <ProductCard product={product} showCategory={showCategory} />
+          <ProductCard product={product} showCategory={showCategory} priority={i < priorityCount} />
         </li>
       ))}
     </ul>

@@ -38,7 +38,7 @@ export function productSupplyAnswer(product: Product): { question: string; answe
     : ""
   return {
     question: `Can ${siteConfig.name} export ${product.name} from India?`,
-    answer: `Yes. ${siteConfig.name} supplies ${product.name}${id} from Ahmedabad, Gujarat to buyers in India and in ${siteConfig.exportCountries} export countries${iec ? ` (Importer Exporter Code ${iec})` : ""}. Quotations are made against your specification on EXW, FOB or CIF terms, with a certificate of analysis and safety data sheet on request.${hazardous}`,
+    answer: `Yes. ${siteConfig.name} supplies ${product.name}${id} from Ahmedabad, Gujarat to buyers in India and in ${siteConfig.exportCountries} export countries${iec ? ` (Importer Exporter Code ${iec})` : ""}. Quotations are made against your specification on ${siteConfig.incoterms} terms, with a certificate of analysis and safety data sheet on request.${hazardous}`,
   }
 }
 
