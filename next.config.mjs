@@ -101,12 +101,13 @@ const nextConfig = {
             key: "Content-Security-Policy-Report-Only",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms",
+              // connect.facebook.net / www.facebook.com: the Meta Pixel (loaded only after advertising consent).
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+              "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com",
               "font-src 'self'",
-              "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com",
-              "frame-src https://www.google.com https://maps.google.com",
+              "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://connect.facebook.net https://www.facebook.com",
+              "frame-src https://www.google.com https://maps.google.com https://www.facebook.com",
               "media-src 'self'",
               "object-src 'none'",
               "base-uri 'self'",

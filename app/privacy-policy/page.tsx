@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
 import { pageMetadata } from "@/lib/seo"
 import { addressSingleLine, siteConfig } from "@/lib/site-config"
-import { analyticsEnabled, analyticsToolNames, clarityEnabled, gaEnabled } from "@/lib/analytics"
+import { analyticsEnabled, analyticsToolNames, clarityEnabled, consentEnabled, gaEnabled, metaEnabled } from "@/lib/analytics"
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy-policy"
-      updated="November 2026"
+      updated="December 2026"
       intro={`This policy explains what information ${siteConfig.name} collects through this website, why, who processes it on our behalf, and the choices you have.`}
     >
       <section>
@@ -39,6 +39,11 @@ export default function PrivacyPolicyPage() {
             sent it from.
           </li>
           <li>
+            <strong>How you reached the site.</strong> With an enquiry we also receive the campaign tags in the link
+            you followed (such as utm_source or utm_campaign), any ad click identifier (fbclid from Meta, gclid from
+            Google) and the referring website, so we know which channel or advertisement the enquiry came from.
+          </li>
+          <li>
             <strong>Direct messages.</strong> If you email, call or WhatsApp us, we receive the details you share in
             that conversation.
           </li>
@@ -55,10 +60,18 @@ export default function PrivacyPolicyPage() {
               not recorded by these tools.
             </li>
           )}
+          {metaEnabled && (
+            <li>
+              <strong>Advertising measurement, only with your consent.</strong> If you choose &quot;Accept all&quot;,
+              the Meta Pixel and Meta&apos;s Conversions API record which pages you view after one of our Facebook or
+              Instagram ads and whether you send an enquiry. For an enquiry, your email address, phone number and name
+              are sent to Meta only in hashed (SHA-256) form, never as plain text, so Meta can match it to an ad click.
+            </li>
+          )}
         </ul>
         <p>
-          We do not ask for or store payment details, identity documents or account passwords on this website, and we
-          do not use advertising cookies.
+          We do not ask for or store payment details, identity documents or account passwords on this website
+          {metaEnabled ? ", and we use advertising cookies only if you accept them." : ", and we do not use advertising cookies."}
         </p>
       </section>
 
@@ -70,6 +83,7 @@ export default function PrivacyPolicyPage() {
           <li>To keep records of business correspondence, as any supplier must.</li>
           <li>To keep the website secure and working.</li>
           {analyticsEnabled && <li>With your consent, to understand how the site is used and improve it.</li>}
+          {metaEnabled && <li>With your consent, to measure and improve our advertising on Facebook and Instagram.</li>}
         </ul>
         <p>
           We do not sell your information, and we do not add you to a marketing list because you sent an enquiry.
@@ -100,6 +114,12 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Microsoft Clarity</strong> provides heatmaps and session recordings, only after you accept
               analytics cookies. Form input is masked.
+            </li>
+          )}
+          {metaEnabled && (
+            <li>
+              <strong>Meta Platforms</strong> (Meta Pixel and Conversions API) measures our Facebook and Instagram ads,
+              only after you accept advertising cookies. Personal identifiers are hashed before they are sent.
             </li>
           )}
           <li>
@@ -151,7 +171,7 @@ export default function PrivacyPolicyPage() {
           Depending on the law that applies to you, including India&apos;s Digital Personal Data Protection Act, 2023,
           you may ask us what information we hold about you, ask for it to be corrected or deleted, withdraw consent you
           have given, and raise a complaint with us.
-          {analyticsEnabled && " You can change your analytics choice at any time using \"Cookie settings\" in the footer."}{" "}
+          {consentEnabled && " You can change your cookie choice at any time using \"Cookie settings\" in the footer."}{" "}
           Write to {email} and we will respond within a reasonable time.
         </p>
       </section>

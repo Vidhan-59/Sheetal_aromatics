@@ -1,15 +1,32 @@
-import { type NextRequest, NextResponse } from "next/server"
+import { after, type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import nodemailer from "nodemailer"
 import { Resend } from "resend"
 
 import { addressLines, productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
 import { logEnquiry } from "@/lib/logger"
+import { clientKey, createLimiter, sameSiteRequest } from "@/lib/request-guard"
+import { describeTouch } from "@/lib/attribution"
+import { fbcFromClickId, metaCookies, sendCapiEvent } from "@/lib/meta-capi"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 /* ------------------------------ Validation ------------------------------- */
+
+const short = z.string().max(200).optional()
+const touchSchema = z.object({
+  utm_source: short,
+  utm_medium: short,
+  utm_campaign: short,
+  utm_term: short,
+  utm_content: short,
+  fbclid: z.string().max(300).optional(),
+  gclid: z.string().max(300).optional(),
+  landing: z.string().max(300),
+  referrer: short,
+  at: z.string().max(40),
+})
 
 const enquirySchema = z
   .object({
@@ -41,6 +58,14 @@ const enquirySchema = z
   website: z.string().max(500).optional(),
   /** Milliseconds the form was on screen before submission. */
   elapsed: z.number().int().nonnegative().optional(),
+  /** First- and last-touch campaign data captured in the browser (lib/attribution.ts). */
+  attribution: z
+    .object({ first: touchSchema.optional(), last: touchSchema.optional() })
+    .optional(),
+  /** Shared with the browser Meta Pixel Lead event, so Meta counts the lead once. */
+  metaEventId: z.string().max(80).regex(/^[\w-]+$/).optional(),
+  /** True only when the visitor accepted advertising cookies; gates the Conversions API Lead. */
+  adsConsent: z.boolean().optional(),
   })
   // Issues carry a field path so the form can show each one next to its field.
   .superRefine((d, ctx) => {
@@ -72,32 +97,7 @@ type Enquiry = z.infer<typeof enquirySchema>
 
 /* ------------------------------ Rate limiting ---------------------------- */
 
-/**
- * Per-process, in-memory throttle. Enough to stop casual form abuse, but on
- * Vercel each serverless instance has its own memory (and instances are
- * recycled), so these limits are best-effort only. Real limits need a durable
- * shared store such as Upstash Redis (@upstash/ratelimit).
- */
-function createLimiter(maxPerWindow: number, windowMs: number) {
-  const hits = new Map<string, number[]>()
-  return function limited(key: string): boolean {
-    const now = Date.now()
-    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs)
-    if (recent.length >= maxPerWindow) {
-      hits.set(key, recent)
-      return true
-    }
-    recent.push(now)
-    hits.set(key, recent)
-
-    if (hits.size > 5000) {
-      for (const [k, v] of hits) if (v.every((t) => now - t >= windowMs)) hits.delete(k)
-    }
-    return false
-  }
-}
-
-/** Submissions per client IP. */
+/** Submissions per client IP (best-effort; see lib/request-guard.ts). */
 const rateLimited = createLimiter(5, 10 * 60 * 1000)
 /**
  * Acknowledgement emails per recipient address, so the form cannot be used to
@@ -106,51 +106,10 @@ const rateLimited = createLimiter(5, 10 * 60 * 1000)
  */
 const recipientLimited = createLimiter(3, 60 * 60 * 1000)
 
-function clientKey(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for")
-  return (forwarded?.split(",")[0] ?? request.headers.get("x-real-ip") ?? "unknown").trim()
-}
-
-/* ------------------------------ Origin check ----------------------------- */
-
-function hostOf(url: string | null | undefined): string | null {
-  if (!url) return null
-  try {
-    return new URL(url).host.toLowerCase()
-  } catch {
-    return null
-  }
-}
-
-const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/
-
-/**
- * Rejects cross-site POSTs (another website scripting a visitor's browser into
- * submitting the form). Accepts the site's own host (with and without www) and
- * the host the request was served on, which covers Vercel preview URLs, plus
- * localhost outside production. A request without an Origin header must carry
- * a same-site Referer instead. Non-browser clients can send any header, so this
- * does not stop scripts; the rate limits and honeypot cover those.
- */
-function sameSiteRequest(request: NextRequest): boolean {
-  const allowed = new Set<string>()
-  const siteHost = hostOf(siteConfig.url)
-  if (siteHost) {
-    allowed.add(siteHost)
-    allowed.add(siteHost.startsWith("www.") ? siteHost.slice(4) : `www.${siteHost}`)
-  }
-  const servedHost = (request.headers.get("x-forwarded-host") ?? request.headers.get("host"))
-    ?.split(",")[0]
-    .trim()
-    .toLowerCase()
-  if (servedHost) allowed.add(servedHost)
-
-  const isAllowed = (host: string | null): boolean =>
-    host !== null && (allowed.has(host) || (process.env.NODE_ENV !== "production" && LOCAL_HOST.test(host)))
-
-  const origin = request.headers.get("origin")
-  if (origin) return isAllowed(hostOf(origin))
-  return isAllowed(hostOf(request.headers.get("referer")))
+/** Absolute URL of the page the form was sent from (the canonical site, never a client-supplied host). */
+function pageUrlFor(page?: string): string {
+  if (!page) return siteConfig.url
+  return `${siteConfig.url}${page.startsWith("/") ? page : `/${page}`}`
 }
 
 /* --------------------------------- Mail ---------------------------------- */
@@ -307,7 +266,7 @@ const kindLabel = { quote: "quote request", general: "enquiry", "private-label":
 
 function teamEmail(data: Enquiry, reference: string, receivedAt: Date) {
   const label = kindLabel[data.kind]
-  const pageUrl = data.page ? `${siteConfig.url}${data.page.startsWith("/") ? data.page : `/${data.page}`}` : ""
+  const pageUrl = data.page ? pageUrlFor(data.page) : ""
   const phoneDigits = (data.phone ?? "").replace(/\D/g, "")
 
   const rows: [string, string][] = [
@@ -332,6 +291,9 @@ function teamEmail(data: Enquiry, reference: string, receivedAt: Date) {
         ] as [string, string][])
       : ([["Required specification", data.specification || "—"]] as [string, string][])),
     ["Submitted from", pageUrl || "—"],
+    // Where the buyer came from: first visit and the visit that led to this enquiry.
+    ["Source (first visit)", describeTouch(data.attribution?.first)],
+    ["Source (this visit)", describeTouch(data.attribution?.last)],
     ["Received", receivedAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"],
   ]
 
@@ -491,6 +453,7 @@ export async function POST(request: NextRequest) {
     branding: data.branding,
     message: data.message ?? "",
     page: data.page,
+    attribution: data.attribution,
     ip: clientIp,
   }
 
@@ -536,6 +499,27 @@ export async function POST(request: NextRequest) {
     })
 
     await logEnquiry({ ...record, emailDelivered: true })
+
+    // Server-side Meta Lead, only once the enquiry has reached the team and only with the
+    // visitor's advertising consent. Same event_id as the browser Pixel; runs after the response.
+    if (data.adsConsent && data.metaEventId) {
+      const cookies = metaCookies(request.headers.get("cookie"))
+      const click = data.attribution?.last?.fbclid ? data.attribution.last : data.attribution?.first
+      const lead = {
+        eventName: "Lead" as const,
+        eventId: data.metaEventId,
+        eventSourceUrl: pageUrlFor(data.page),
+        ip: clientIp,
+        userAgent: request.headers.get("user-agent") ?? undefined,
+        fbp: cookies.fbp,
+        fbc: cookies.fbc ?? fbcFromClickId(click?.fbclid, click?.at),
+        email: data.email,
+        phone: data.phone,
+        fullName: data.name,
+        customData: { content_name: data.product || "general", form_kind: data.kind },
+      }
+      after(() => sendCapiEvent(lead))
+    }
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error)
     console.error(`[enquiry] ${reference} failed to send:`, error)

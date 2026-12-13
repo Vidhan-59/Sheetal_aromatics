@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // A real content date rather than the build time: Google ignores lastmod values that change on every deploy.
   const updated = new Date(siteConfig.contentUpdated)
   const legalUpdated = new Date("2026-11-16")
+  // Privacy and cookie policies gained the advertising-consent (Meta Pixel) and campaign-source text.
+  const policiesUpdated = new Date("2026-12-13")
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL },
@@ -26,10 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/faq` },
     { url: `${BASE_URL}/industries` },
     { url: `${BASE_URL}/guides` },
-    // Legal pages were last revised with the analytics-consent update.
-    { url: `${BASE_URL}/privacy-policy`, lastModified: legalUpdated },
+    { url: `${BASE_URL}/privacy-policy`, lastModified: policiesUpdated },
     { url: `${BASE_URL}/terms-and-conditions`, lastModified: legalUpdated },
-    { url: `${BASE_URL}/cookie-policy`, lastModified: legalUpdated },
+    { url: `${BASE_URL}/cookie-policy`, lastModified: policiesUpdated },
     { url: `${BASE_URL}/website-security`, lastModified: legalUpdated },
   ]
 

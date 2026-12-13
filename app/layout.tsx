@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { JsonLd } from "@/components/json-ld"
 import { VisitorTracker } from "@/components/visitor-tracker"
 import { Analytics } from "@/components/analytics"
+import { consentBootstrapScript } from "@/lib/analytics"
 import { BackToTop, SmoothScroll } from "@/components/smooth-scroll"
 import { BASE_URL, organizationSchema, websiteSchema } from "@/lib/seo"
 import { siteConfig } from "@/lib/site-config"
@@ -56,7 +57,13 @@ export const metadata: Metadata = {
   // Search-console ownership tokens, set in the hosting environment (never hard-coded).
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    other: {
+      ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
+      // Meta Business Settings → Brand safety → Domains → meta-tag method: paste only the content value.
+      ...(process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION
+        ? { "facebook-domain-verification": process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION }
+        : {}),
+    },
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -82,8 +89,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <head>
         {/* Marks the document as JS-capable so scroll-reveal can hide content
-            safely. Without JS the class never lands and everything stays visible. */}
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js')` }} />
+            safely (without JS the class never lands and everything stays visible),
+            and hides the server-rendered cookie banner before first paint when a
+            choice is already stored. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${consentBootstrapScript}` }}
+        />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">

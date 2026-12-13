@@ -306,6 +306,17 @@
 
 @layer utilities {
   /*
+    Cookie banner: part of the server HTML so it paints with the page instead of
+    appearing after hydration. Hidden when a choice is already stored (the head
+    script sets data-consent before first paint) and without JavaScript, where
+    its buttons could not work.
+  */
+  html[data-consent="set"] [data-consent-banner],
+  html:not(.js) [data-consent-banner] {
+    display: none;
+  }
+
+  /*
     Scroll reveal. Hidden only once the inline bootstrap script has added the
     `js` class to <html>, so content stays visible without JavaScript and for
     crawlers that do not execute it.

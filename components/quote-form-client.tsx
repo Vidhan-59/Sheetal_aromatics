@@ -2,12 +2,14 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { CheckCircle2, Loader2, Send, TriangleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
-import { trackEvent } from "@/lib/analytics"
+import { adsConsentGranted, newEventId, trackLead } from "@/lib/analytics"
+import { readAttribution } from "@/lib/attribution"
 
 type Kind = "quote" | "general" | "private-label"
 
@@ -19,6 +21,11 @@ export interface QuoteFormProps {
   className?: string
   /** Pre-fill the product from ?product= after load, so the page itself can stay static. */
   prefillFromUrl?: boolean
+  /**
+   * Short form for product and ad landing pages: specification, Incoterm and
+   * destination move into an optional "more details" section.
+   */
+  compact?: boolean
 }
 
 interface QuoteFormClientProps extends QuoteFormProps {
@@ -71,8 +78,10 @@ export function QuoteFormClient({
   className,
   productOptions,
   prefillFromUrl = false,
+  compact = false,
 }: QuoteFormClientProps) {
   const uid = useId()
+  const router = useRouter()
   const privateLabel = kind === "private-label"
   const quote = kind === "quote"
   const mountedAt = useRef(Date.now())
@@ -131,6 +140,9 @@ export function QuoteFormClient({
 
     const { countryOther, ...rest } = values
     const country = values.country === OTHER_COUNTRY ? countryOther.trim() || OTHER_COUNTRY : values.country
+    // One ID for the browser Pixel Lead and the server Conversions API Lead (sent only with ad consent).
+    const adsConsent = adsConsentGranted()
+    const metaEventId = adsConsent ? newEventId("lead") : undefined
 
     try {
       const response = await fetch("/api/enquiry", {
@@ -143,6 +155,9 @@ export function QuoteFormClient({
           kind,
           page: window.location.pathname,
           elapsed: Date.now() - mountedAt.current,
+          attribution: readAttribution(),
+          adsConsent,
+          metaEventId,
         }),
       })
       const result = await response.json()
@@ -151,9 +166,13 @@ export function QuoteFormClient({
         setStatus("sent")
         setFeedback(result.message)
         setReference(result.reference ?? "")
-        // GA4's recommended lead event — the main organic conversion for this site.
-        trackEvent("generate_lead", { form_kind: kind, product: values.product || "general" })
+        // GA4 generate_lead + Meta Lead (browser; the server sends the matching Conversions API event).
+        trackLead({ kind, product: values.product, eventId: metaEventId })
         setValues({ ...initial, ...prefill.current })
+        // The confirmation page is the conversion URL for Meta custom conversions and GA4.
+        const params = new URLSearchParams({ kind })
+        if (result.reference) params.set("ref", result.reference)
+        router.push(`/thank-you?${params.toString()}`)
       } else if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
         showFieldErrors(result.fieldErrors, result.error ?? "Please check the form and try again.")
       } else {
@@ -185,9 +204,9 @@ export function QuoteFormClient({
   }
 
   const field =
-    "h-11 w-full rounded-md border border-input bg-card px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 aria-invalid:border-destructive"
+    "h-11 w-full rounded-md border border-input bg-card px-3 text-base outline-none sm:text-sm transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 aria-invalid:border-destructive"
   const textarea =
-    "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
+    "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2.5 text-base outline-none sm:text-sm transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
   const labelClass = "block text-sm font-medium text-foreground"
 
   /** aria-invalid / aria-describedby for a field the server (or the pre-submit check) flagged. */
@@ -404,7 +423,7 @@ export function QuoteFormClient({
             />
             {fieldError("packaging")}
           </div>
-        ) : (
+        ) : compact ? null : (
           <div>
             <label className={labelClass} htmlFor={`${uid}-specification`}>
               Required specification
@@ -422,7 +441,7 @@ export function QuoteFormClient({
         )}
       </div>
 
-      {quote && (
+      {quote && !compact && (
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label className={labelClass} htmlFor={`${uid}-incoterm`}>
@@ -504,6 +523,75 @@ export function QuoteFormClient({
         />
         {fieldError("message")}
       </div>
+
+      {compact && !privateLabel && (
+        <details
+          className="group rounded-md border border-border bg-card/60 px-4 py-3"
+          open={Boolean(
+            values.specification || values.incoterm || values.destination ||
+              fieldErrors.specification || fieldErrors.incoterm || fieldErrors.destination,
+          )}
+        >
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-foreground">
+            Add grade, Incoterm and destination (optional)
+          </summary>
+          <div className="mt-3 grid gap-5 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label className={labelClass} htmlFor={`${uid}-specification`}>
+                Required specification
+              </label>
+              <input
+                id={`${uid}-specification`}
+                className={cn(field, "mt-1.5")}
+                placeholder="Grade, assay, packing"
+                value={values.specification}
+                onChange={(e) => update("specification", e.target.value)}
+                {...errorProps("specification")}
+              />
+              {fieldError("specification")}
+            </div>
+            {quote && (
+              <>
+                <div>
+                  <label className={labelClass} htmlFor={`${uid}-incoterm`}>
+                    Incoterm
+                  </label>
+                  <select
+                    id={`${uid}-incoterm`}
+                    className={cn(field, "mt-1.5")}
+                    value={values.incoterm}
+                    onChange={(e) => update("incoterm", e.target.value)}
+                    {...errorProps("incoterm")}
+                  >
+                    <option value="">Select (optional)</option>
+                    {INCOTERMS.map((term) => (
+                      <option key={term} value={term}>
+                        {term}
+                      </option>
+                    ))}
+                  </select>
+                  {fieldError("incoterm")}
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor={`${uid}-destination`}>
+                    Destination port or city
+                  </label>
+                  <input
+                    id={`${uid}-destination`}
+                    className={cn(field, "mt-1.5")}
+                    maxLength={160}
+                    placeholder="e.g. Jebel Ali, Rotterdam, Houston"
+                    value={values.destination}
+                    onChange={(e) => update("destination", e.target.value)}
+                    {...errorProps("destination")}
+                  />
+                  {fieldError("destination")}
+                </div>
+              </>
+            )}
+          </div>
+        </details>
+      )}
 
       {status === "error" && (
         <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
