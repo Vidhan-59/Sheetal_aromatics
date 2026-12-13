@@ -107,6 +107,10 @@ function ImageCaption({ product }: { product: Product }) {
   const image = productImageFor(product.slug)
   const link = "underline underline-offset-2 hover:text-foreground"
 
+  if (image?.kind === "own") {
+    return <>Photo: {image.alt}. Material supplied by {siteConfig.name}; appearance can vary from lot to lot.</>
+  }
+
   if (image?.kind === "photo") {
     return (
       <>

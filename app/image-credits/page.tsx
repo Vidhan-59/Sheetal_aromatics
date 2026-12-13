@@ -44,7 +44,7 @@ export default function ImageCreditsPage() {
           <SectionHeading
             as="h1"
             title="Image credits"
-            description="Product photographs on this site are used under free licences from Wikimedia Commons, and we thank the photographers listed below. Photos show the product or its botanical source and are representative — they are not photographs of material supplied by Sheetal Aromatics. Chemical structure diagrams are drawn by us from public PubChem records."
+            description="Most product photographs on this site are used under free licences from Wikimedia Commons, and we thank the photographers listed below. Those photos show the product or its botanical source and are representative, not photographs of material supplied by Sheetal Aromatics. Photographs of our own material, and chemical structure diagrams drawn from public PubChem records, are ours."
           />
 
           <div className="mt-10 overflow-x-auto rounded-lg border border-border">
@@ -119,10 +119,12 @@ export default function ImageCreditsPage() {
           </p>
 
           <section id="our-images" className="mt-12 max-w-3xl scroll-mt-24">
-            <h2 className="text-xl font-semibold tracking-tight">Illustrations and diagrams made for this site</h2>
+            <h2 className="text-xl font-semibold tracking-tight">Our own photographs, illustrations and diagrams</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Product illustrations marked &ldquo;illustrative image&rdquo; were created with AI from each product&apos;s
-              documented appearance, and chemical structure diagrams are drawn by us from public PubChem records. Both are
+              Product photographs captioned as material supplied by Sheetal Aromatics are our own photographs of that
+              material. Product illustrations marked &ldquo;illustrative image&rdquo; were created with AI from each
+              product&apos;s documented appearance, and chemical structure diagrams are drawn by us from public PubChem
+              records. All are
               © {new Date().getFullYear()} Sheetal Aromatics. You may use them to refer to our products if you credit
               Sheetal Aromatics and link to the product page. For any other use,{" "}
               <Link href="/contact" className={link}>

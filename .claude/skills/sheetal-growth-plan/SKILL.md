@@ -68,7 +68,7 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 |---|---|---|
 | Canonical www, sitemap, robots, schema, unique titles, alt text, 0 broken links | ✅ | Verified by crawl of 116 URLs (27 Oct) |
 | Denatonium Benzoate + Specialty Chemicals category | ✅ | 12 Nov 2026; forms, pack sizes, solution bases, 9 FAQs. Specs/SDS still to come from owner |
-| Nickel Spent Catalyst (Metals) | ✅ | 13 Dec 2026; owner-supplied assay (Ni 27.331%), HS 2620 99 00, Basel B1120/A2030, HOWM 2016 guidance, 7 FAQs. Representative photo until the owner sends one; form/packing/lot size "on enquiry". Never in Meta ads |
+| Nickel Spent Catalyst (Metals) | ✅ | 13 Dec 2026; owner-supplied assay (Ni 27.331%), HS 2620 99 00, Basel B1120/A2030, HOWM 2016 guidance, 7 FAQs. Owner photo of the lot (13 Dec 2026); form/packing/lot size "on enquiry". Never in Meta ads |
 | Full-site audit + fixes | ✅ | `AUDIT.md` (30 findings, status per commit) and `REPORT.md` (13 Dec 2026) |
 | Private labelling vertical (`/private-label`) | ✅ | Landing page, private-label enquiry form mode, nav/footer/home links, Service + FAQ schema |
 | Product FAQs + forms on priority products | ✅ | Benzyl alcohol, sorbitol 70%, sodium benzoate, potassium sorbate, calcium propionate (FAQPage schema) |

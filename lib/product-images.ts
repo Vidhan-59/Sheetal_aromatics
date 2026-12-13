@@ -52,6 +52,8 @@ export type ProductImage =
   | StructureImage
   | (RasterImage & { kind: "photo"; representative?: boolean; credit: PhotoCredit })
   | (RasterImage & { kind: "generated"; generator: string })
+  /** The company's own photograph of material it supplies (supplied by the owner). */
+  | (RasterImage & { kind: "own" })
 
 export const productImages: Record<string, ProductImage> = {
   "2-2-diphenyl-4-bromo-butyronitrile": {
@@ -628,22 +630,14 @@ export const productImages: Record<string, ProductImage> = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Neem_leaves_Neem_Leaves.jpg",
     },
   },
-  // TODO(owner): replace with a real photo of the lot (several angles, white background, plus one in a
-  // jumbo bag). Then switch to kind "photo" without `representative`, credit Sheetal Aromatics, and use the
-  // alt "Nickel spent catalyst granules (Ni 27.33%, ZnO 35.03%) – Sheetal Aromatics, Ahmedabad".
+  // Owner's photograph of the lot (13 Dec 2026), background extended at the sides to fit 4:3.
+  // Further angles (and one in a jumbo bag) can be added when available.
   "nickel-spent-catalyst": {
-    kind: "photo",
+    kind: "own",
     src: "/images/products/nickel-spent-catalyst.webp",
     srcSmall: "/images/products/nickel-spent-catalyst-600.webp",
     og: "/images/products/og/nickel-spent-catalyst.jpg",
-    alt: "Grey nickel catalyst powder (dry Raney nickel) on a watch glass",
-    representative: true,
-    credit: {
-      author: "Rune.welsh",
-      license: "CC BY-SA 3.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Dry_Raney_nickel.jpg",
-    },
+    alt: "Nickel spent catalyst pellets (Ni 27.33%, ZnO 35.03%) – Sheetal Aromatics, Ahmedabad",
   },
   "nimboda-beej": {
     kind: "photo",
@@ -1059,6 +1053,7 @@ export function productStructureFor(slug: string): { src: string; pubchemCid: nu
 
 /** Alt text for a product's image, shared by the page markup and structured data. */
 export function productImageAlt(product: Product, image = productImageFor(product.slug)): string {
+  if (image?.kind === "own") return image.alt
   if (image?.kind === "photo") return `${product.name} — ${image.alt}`
   if (image?.kind === "generated") return `${product.name} — ${image.alt} (illustrative image)`
   if (image?.kind === "structure") {

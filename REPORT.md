@@ -68,7 +68,8 @@
 ## 3. Owner checklist: everything still needed from you
 
 - [ ] **Meta**: Pixel / dataset ID, Conversions API access token and domain-verification value → Vercel env vars → redeploy (steps in `docs/TRACKING.md`).
-- [ ] **Nickel Spent Catalyst**: a real photo of the lot (several angles on white, plus one in a jumbo bag); physical form; packing; lot size; availability; origin process; moisture / loss on ignition (the 6.4% balance is by difference); sample policy; UN number and transport class from the SDS.
+- [x] **Nickel Spent Catalyst photo**: your photo of the lot is live (13 Dec 2026). More angles, or one in a jumbo bag, are welcome.
+- [ ] **Nickel Spent Catalyst facts**: physical form (the photo shows extruded pellets; confirm before we state it); packing; lot size; availability; origin process; moisture / loss on ignition (the 6.4% balance is by difference); sample policy; UN number and transport class from the SDS.
 - [ ] **First Meta products**: confirm Sodium Benzoate, Potassium Sorbate and Calcium Propionate are supplied, and in which grades.
 - [ ] **Profiles for `sameAs`**: URLs of real profiles only (Google Business Profile, IndiaMART, TradeIndia, Facebook, Instagram, YouTube).
 - [ ] **Offers**: availability and named export countries, if you want them in structured data and on `/export`.

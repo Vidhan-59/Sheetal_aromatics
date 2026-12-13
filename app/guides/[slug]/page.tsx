@@ -63,7 +63,7 @@ export default async function GuidePage({ params }: { params: Params }) {
   // A site photo that matches the subject, else the first product photo the guide mentions.
   const leadImage =
     guideImages[guide.slug] ??
-    products.map((p) => productImageFor(p!.slug)).find((img) => img?.kind === "photo" || img?.kind === "generated")?.src
+    products.map((p) => productImageFor(p!.slug)).find((img) => img?.kind === "photo" || img?.kind === "generated" || img?.kind === "own")?.src
 
   return (
     <>

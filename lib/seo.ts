@@ -355,6 +355,21 @@ export function productImageSchema(product: Product) {
     }
   }
 
+  if (image.kind === "own") {
+    // The company's own photograph of material it supplies.
+    return {
+      "@type": "ImageObject",
+      contentUrl: `${BASE_URL}${image.src}`,
+      url: `${BASE_URL}${image.src}`,
+      encodingFormat: "image/webp",
+      width: 1200,
+      height: 900,
+      caption: productImageAlt(product, image),
+      description: `Photograph of ${product.name} supplied by ${siteConfig.name}.`,
+      ...ownImageRights,
+    }
+  }
+
   if (image.kind === "generated") {
     // Illustrative image created for the site; labelled as such, owned by the company.
     return {
