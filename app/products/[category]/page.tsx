@@ -131,7 +131,9 @@ export default async function CategoryPage({ params }: { params: Params }) {
                           {product.name}
                         </Link>
                       </th>
-                      <td className="px-4 py-2.5 font-mono text-xs tabular-nums">{product.casNumber ?? "—"}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
+                        {product.casNumber ?? (product.mixture ? "—, mixture" : "—")}
+                      </td>
                       <td className="px-4 py-2.5">{product.molecularFormula ?? "—"}</td>
                       <td className="px-4 py-2.5 text-muted-foreground">{product.physicalForm ?? "—"}</td>
                     </tr>

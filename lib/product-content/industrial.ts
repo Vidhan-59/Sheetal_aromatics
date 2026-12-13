@@ -2,6 +2,118 @@ import type { ProductContentMap } from "./types"
 
 export const industrialContent: ProductContentMap = {
   /* ------------------------------------ Metals -------------------------- */
+  /*
+   * Regulatory references checked against primary sources (Dec 2026): Basel Convention
+   * Annex IX B1120 and Annex VIII A2030 (basel.int); HOWM Rules 2016 Schedule IV entry
+   * "spent catalyst containing nickel, cadmium, zinc, copper, arsenic, vanadium and cobalt".
+   * Worded as buyer guidance, never as legal advice, and so that it holds whether the firm
+   * trades under its own authorisation or on behalf of the generating plant (TODO(owner)).
+   */
+  "nickel-spent-catalyst": {
+    overview:
+      "Nickel spent catalyst is a used nickel–zinc oxide catalyst sold as a secondary raw material for nickel recovery. Our current material assays at a typical 27.33% nickel (Ni) and 35.03% zinc oxide (ZnO). Sheetal Aromatics offers it from Ahmedabad, India to authorised nickel recyclers, refiners and smelters, with an assay report for every lot.",
+    sections: [
+      {
+        heading: "Composition & assay",
+        paragraphs: [
+          "The key-facts table gives the typical analysis of the material on offer: 27.331% nickel (Ni), 35.032% zinc oxide (ZnO), 20.835% sulphur expressed as sulphur trioxide (SO₃) and 10.427% aluminium oxide (Al₂O₃). The balance of about 6.4% is moisture, loss on ignition and minor constituents.",
+          "The nickel content of spent catalysts varies widely with the original catalyst and the process it served, so each lot is assayed and the assay report for that lot comes with the offer. If your process is sensitive to sulphur, zinc or alumina, give us your limits and we will check them against the lot's assay before quoting.",
+        ],
+      },
+      {
+        heading: "Who buys nickel spent catalyst",
+        paragraphs: ["Spent nickel catalyst is bought by businesses that recover the metal rather than reuse the catalyst:"],
+        list: [
+          "Nickel recyclers and refiners authorised to process nickel-bearing wastes",
+          "Hydrometallurgical plants that leach the material and produce nickel salts such as nickel sulphate",
+          "Pyrometallurgical smelters that use it as a source of nickel for nickel-bearing alloys",
+          "Processors that also recover the zinc content as a second product",
+        ],
+      },
+      {
+        heading: "How nickel is recovered from spent catalyst",
+        paragraphs: [
+          "There are two main routes. In hydrometallurgical processing the catalyst is leached, commonly with sulphuric acid, to dissolve the nickel, and the solution is purified to produce nickel sulphate or other nickel salts. In pyrometallurgical processing the material is smelted with fluxes and a reductant, and the nickel reports to a nickel-bearing alloy. Zinc oxide also dissolves in an acid leach, so some flowsheets recover zinc as a co-product.",
+        ],
+      },
+      {
+        heading: "Packing, sampling & documents",
+        paragraphs: [
+          "Physical form, packing, lot size and current availability are confirmed with each offer.",
+          "Every lot comes with an assay report (certificate of analysis), and a safety data sheet (SDS) is available on request. Sampling is arranged per lot: tell us the quantity you need and where it should go, and we will confirm whether a representative sample can be sent under the rules that apply to moving the material.",
+        ],
+      },
+      {
+        heading: "Regulatory & shipping notes",
+        paragraphs: [
+          "Under the Basel Convention, spent catalysts containing transition metals such as nickel and zinc are listed in Annex IX as entry B1120, and are not treated as hazardous wastes unless a lot contains Annex I constituents to an extent that gives it an Annex III hazardous characteristic. Such a lot falls under Annex VIII entry A2030 (waste catalysts) instead. The lot's analysis and SDS decide which applies.",
+          "In India, the handling, recycling, import and export of hazardous wastes are governed by the Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016. Spent catalyst containing nickel, cadmium, zinc, copper, arsenic, vanadium and cobalt is listed in Schedule IV of the Rules, so it goes only to recyclers and reprocessors authorised by their State Pollution Control Board. Please include your authorisation details with the enquiry. Within India the material moves by authorised transport with the manifest the Rules require.",
+          "Shipments of spent nickel catalyst in Indian customs records are commonly declared under HS 2620 99 00 (other slag, ash and residues containing metals or their compounds); the final classification is confirmed for each shipment. A cross-border shipment also needs the permissions of the exporting and importing countries, and whether a given lot can be exported depends on its classification.",
+          "This is general buyer guidance, not legal advice. Confirm the classification and the permits that apply to your own operation.",
+        ],
+        links: [
+          { label: "Export from India: terms and documents", href: "/export" },
+          { label: "How to ship dangerous goods from India", href: "/guides/ship-dangerous-goods-from-india" },
+          { label: "Importing chemicals from India", href: "/guides/importing-chemicals-from-india" },
+        ],
+      },
+      {
+        heading: "Handling & safety",
+        paragraphs: [
+          "Nickel compounds can cause allergic skin reactions, and many are classified as carcinogenic by inhalation, so the main exposure to control is dust. Handle the material in a way that keeps dust down, with local exhaust ventilation where possible, and wear gloves, a suitable respirator and eye protection. Store it dry and covered, away from acids. Follow the SDS for the lot, available on request.",
+        ],
+      },
+      {
+        heading: "How to request a quote",
+        paragraphs: [
+          "Send the quantity you want, the delivery location, your authorisation details and any limits on sulphur, zinc or alumina. We reply with the current lot's assay report, the lot size and a price. Use the form below, WhatsApp or a phone call.",
+        ],
+        links: [
+          { label: "Request a quote", href: "/request-a-quote?product=Nickel%20Spent%20Catalyst" },
+          { label: "What to include in a chemical quotation request", href: "/guides/chemical-quotation-checklist" },
+          { label: "All metals", href: "/products/metals" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is nickel spent catalyst and what does it contain?",
+        answer:
+          "Nickel spent catalyst is a nickel-bearing catalyst that has reached the end of its working life and is sold for metal recovery. The material we offer is a nickel–zinc oxide type with a typical analysis of 27.331% nickel, 35.032% zinc oxide, 20.835% sulphur expressed as SO₃ and 10.427% aluminium oxide, plus about 6.4% moisture, loss on ignition and minor constituents.",
+      },
+      {
+        question: "What is the nickel content of your spent catalyst?",
+        answer:
+          "The typical nickel content is 27.331% Ni. Every lot is assayed, and the assay report for the lot on offer comes with the quotation, so you can evaluate it on its measured nickel content rather than on a typical figure. The same report gives zinc oxide, sulphur (as SO₃) and aluminium oxide.",
+      },
+      {
+        question: "What HS code is used for spent nickel catalyst?",
+        answer:
+          "Shipments of spent nickel catalyst in Indian customs records are commonly declared under HS 2620 99 00, which covers other slag, ash and residues containing metals or their compounds. The final classification depends on the lot and is confirmed for each shipment, so check it with your customs broker before booking.",
+      },
+      {
+        question: "Is spent nickel catalyst a hazardous waste under the Basel Convention?",
+        answer:
+          "It depends on the lot. Spent catalysts containing transition metals such as nickel and zinc are listed in Annex IX of the Basel Convention as entry B1120, which is not treated as hazardous. A lot containing Annex I constituents to an extent that gives it an Annex III hazardous characteristic falls under Annex VIII entry A2030 instead. The lot's analysis and SDS decide which applies.",
+      },
+      {
+        question: "Who buys spent nickel catalyst in India?",
+        answer:
+          "Buyers are recyclers, refiners and smelters authorised by their State Pollution Control Board to recycle or reprocess nickel-bearing wastes under the Hazardous and Other Wastes Rules, 2016. Hydrometallurgical plants leach it to make nickel salts such as nickel sulphate, and pyrometallurgical smelters use it as a nickel source for alloys. Some processors also recover the zinc.",
+      },
+      {
+        question: "How is nickel recovered from spent catalyst?",
+        answer:
+          "Two routes are common. Hydrometallurgical plants leach the catalyst, often with sulphuric acid, then purify the solution to produce nickel sulphate or other nickel salts. Pyrometallurgical plants smelt it with fluxes and a reductant so that the nickel reports to a nickel-bearing alloy. Because zinc oxide also dissolves in acid, some leaching flowsheets recover zinc as a second product.",
+      },
+      {
+        question: "Can Sheetal Aromatics supply a sample and an assay report?",
+        answer:
+          // TODO(owner): confirm the sample policy for this material.
+          "Every lot comes with an assay report (certificate of analysis), and a safety data sheet is available on request. Sampling is arranged per lot: tell us the quantity you need and where it should go, and we will confirm whether a representative sample can be sent under the rules that apply to moving the material.",
+      },
+    ],
+  },
   iodine: {
     overview:
       "Iodine (CAS 7553-56-2, formula I2, 253.81 g/mol) is a halogen that forms greyish-black, lustrous crystals and gives off a violet vapour, subliming slowly even at room temperature. Although it sits in our metals range alongside other high-purity elements, it is chemically a non-metal. Resublimed iodine is listed for pharmaceutical manufacturing, antiseptic preparations, industrial chemistry and laboratory work. It is typically offered at 99.5% as resublimed crystals, with the final specification confirmed against your requirement on enquiry. When requesting a quotation, state the grade or pharmacopoeial monograph you work to, the assay and any impurity limits, the quantity and packing required, and the destination country.",

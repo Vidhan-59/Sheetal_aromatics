@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const image = productImageUrl(product)
     return {
       url: `${BASE_URL}/products/${product.category}/${product.slug}`,
+      ...(product.updated ? { lastModified: new Date(product.updated) } : {}),
       // Image sitemap entry, so product photos and structures are discoverable in Google Images.
       ...(image ? { images: [image] } : {}),
     }

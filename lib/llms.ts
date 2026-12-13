@@ -10,7 +10,7 @@ import { industries, industryHref } from "@/lib/industries"
 import { guides } from "@/lib/guides"
 import { getAuthor } from "@/lib/authors"
 import { faqs } from "@/lib/faqs"
-import { productFaqs, productOverview } from "@/lib/product-content"
+import { productFaqs, productOverview, productSections } from "@/lib/product-content"
 
 const BASE = siteConfig.url
 const url = (path: string) => `${BASE}${path}`
@@ -59,7 +59,14 @@ function mainPages(): string[] {
 }
 
 function productLine(p: Product): string {
-  const id = [p.casNumber && `CAS ${p.casNumber}`, p.molecularFormula].filter(Boolean).join(", ")
+  const id = [
+    p.casNumber && `CAS ${p.casNumber}`,
+    p.molecularFormula,
+    // Mixtures have no CAS: lead with the headline assay instead.
+    !p.casNumber && p.mixture && ["mixture", ...(p.highlights ?? []).filter((h) => !/CAS/.test(h.label)).map((h) => `${h.label} ${h.value}`)].join(", "),
+  ]
+    .filter(Boolean)
+    .join(", ")
   return `- [${p.name}${id ? ` (${id})` : ""}](${url(productHref(p))}): ${p.summary}`
 }
 
@@ -110,10 +117,14 @@ export function llmsTxt(): string {
 function productDetail(p: Product): string[] {
   const rows: [string, string | undefined][] = [
     ["URL", url(productHref(p))],
-    ["CAS number", p.casNumber],
+    ["CAS number", p.casNumber ?? (p.mixture ? "Not applicable (mixture)" : undefined)],
     ["Molecular formula", p.molecularFormula],
     ["Molecular weight", p.molecularWeight],
     ["Typical grade", p.typicalGrade],
+    [
+      "Typical analysis (each lot is assayed)",
+      p.composition?.map((c) => `${c.component} ${c.value}${c.note ? ` (${c.note})` : ""}`).join("; "),
+    ],
     ["Physical form", p.physicalForm],
     ["Appearance", p.appearance],
     ["Odour", p.odor],
@@ -122,6 +133,10 @@ function productDetail(p: Product): string[] {
     ["Forms supplied", p.forms?.join(", ")],
     ...(p.packaging ?? []).map((pack): [string, string] => [`Pack sizes (${pack.form})`, pack.sizes.join(", ")]),
     ["Solution bases", p.solutionBases?.join(", ")],
+    ["HS code", p.hsCode && (p.hsCodeNote ? `${p.hsCode} (${p.hsCodeNote})` : p.hsCode)],
+    ["UN number", p.unNumber],
+    ...(p.regulatory ?? []).map((r): [string, string] => [r.label, r.value]),
+    ["Documents", p.documents],
   ]
   const productQuestions = productFaqs(p)
   return [
@@ -132,6 +147,12 @@ function productDetail(p: Product): string[] {
     ...rows.filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`),
     "",
     ...(p.technicalNote ? [p.technicalNote, ""] : []),
+    ...productSections(p).flatMap((s) => [
+      `**${s.heading}**`,
+      "",
+      ...s.paragraphs.flatMap((para) => [para, ""]),
+      ...(s.list ? [...s.list.map((item) => `- ${item}`), ""] : []),
+    ]),
     ...(p.comparisons ?? []).flatMap((t) => [
       `${t.caption}:`,
       "",

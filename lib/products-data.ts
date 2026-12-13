@@ -130,6 +130,36 @@ export interface Product {
   sameAs?: string[]
   /** Qualitative comparison tables on the product page (general facts, never grade figures). */
   comparisons?: { caption: string; columns: string[]; rows: string[][] }[]
+
+  /**
+   * Unpublished. The page builds and can be reviewed at its URL, but it is
+   * noindex and left out of every listing, count, search, the sitemap and
+   * llms.txt. Delete the flag to publish.
+   */
+  draft?: boolean
+  /** Date (YYYY-MM-DD) the page last changed materially: sitemap lastmod and ItemPage dateModified. */
+  updated?: string
+  /** A mixture or waste stream with no single CAS number; shown as "Not applicable (mixture)". */
+  mixture?: boolean
+  /** Owner-supplied typical analysis, shown as a table and in structured data. */
+  composition?: { component: string; value: string; note?: string }[]
+  /** Headline facts shown under the product name instead of CAS / formula (e.g. metal content). */
+  highlights?: { label: string; value: string }[]
+  /** Qualifies `hsCode`, e.g. "commonly declared; final classification confirmed per shipment". */
+  hsCodeNote?: string
+  /** Regulatory classifications listed with the key facts, e.g. the Basel Convention entry. */
+  regulatory?: { label: string; value: string }[]
+  /** Documents offered, where they differ from the standard "COA and SDS on request". */
+  documents?: string
+  /** WhatsApp and form wording, where a product-specific message works better than the standard one. */
+  enquiryMessage?: string
+  /**
+   * A regulated secondary raw material (spent catalyst, residue) sold only to
+   * authorised recyclers. Swaps out the generic export-terms line, the
+   * private-label box and the "can you export it?" answer, none of which hold
+   * unconditionally for a waste stream.
+   */
+  wasteStream?: boolean
 }
 
 /* ------------------------------------------------------------------------ */
@@ -264,7 +294,7 @@ export const productCategories: ProductCategory[] = [
 /* Products                                                                  */
 /* ------------------------------------------------------------------------ */
 
-export const productsDatabase: Product[] = [
+const catalogue: Product[] = [
   /* ---------------------------- Aromatic Chemicals ---------------------- */
   {
     slug: "benzyl-acetate",
@@ -1097,6 +1127,83 @@ export const productsDatabase: Product[] = [
       title: "Sodium Metal CAS 7440-23-5 Supplier, India (UN 1428)",
       description:
         "Sodium metal (CAS 7440-23-5) for chemical synthesis and reduction. Grade, packing and handling confirmed per order. Ahmedabad, India.",
+    },
+  },
+  {
+    /*
+     * Composition, HS code wording and regulatory basis supplied by the owner (Dec 2026).
+     * TODO(owner): confirm the trading basis (own HOWM authorisation no., or sale on behalf
+     *   of the generating plant) before publishing; the copy is worded to hold for either.
+     * TODO(owner): physical form, packing, lot size, availability, origin process,
+     *   moisture / LOI, sample policy, UN number and transport class (from the SDS).
+     * Kept as a draft (noindex, unlisted) until the owner confirms it can go live.
+     *
+     * To publish: delete `draft: true` and set `updated` to the publish date (the page then
+     * joins the Metals listing and CAS table, /industries/industrial, search, the quote form,
+     * sitemap, llms.txt and /image-credits automatically); add it to the Metals category
+     * description/SEO copy above and to BUSINESS-README.md; bump siteConfig.contentUpdated;
+     * after deploy run `npm run blog:indexnow -- /products/metals/nickel-spent-catalyst /products/metals`
+     * (in Git Bash prefix MSYS_NO_PATHCONV=1) and request indexing in Search Console.
+     */
+    slug: "nickel-spent-catalyst",
+    name: "Nickel Spent Catalyst",
+    category: "metals",
+    draft: true,
+    updated: "2026-12-13",
+    wasteStream: true,
+    mixture: true,
+    summary: "Nickel-bearing spent catalyst for nickel recyclers, refiners and smelters, assayed lot by lot.",
+    composition: [
+      { component: "Nickel (Ni)", value: "27.331%" },
+      { component: "Zinc oxide (ZnO)", value: "35.032%" },
+      { component: "Sulphur trioxide (SO₃)", value: "20.835%", note: "sulphur expressed as SO₃" },
+      { component: "Aluminium oxide (Al₂O₃)", value: "10.427%" },
+      // TODO(owner): confirm the balance (moisture / loss on ignition / others); 6.4% is by difference.
+      { component: "Balance", value: "≈ 6.4%", note: "moisture, loss on ignition and others, by difference" },
+    ],
+    highlights: [
+      { label: "Nickel (Ni)", value: "27.33%" },
+      { label: "Zinc oxide (ZnO)", value: "35.03%" },
+      { label: "CAS number", value: "Not applicable (mixture)" },
+    ],
+    hsCode: "2620 99 00",
+    hsCodeNote: "commonly declared for spent nickel catalyst; final classification confirmed per shipment",
+    altIdentifiers: [{ propertyID: "Basel Convention", value: "B1120" }],
+    regulatory: [
+      {
+        label: "Basel Convention",
+        value: "Annex IX entry B1120, unless a lot shows an Annex III hazardous characteristic (then Annex VIII A2030)",
+      },
+      {
+        label: "India",
+        value: "Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016: sold to authorised recyclers",
+      },
+    ],
+    documents: "Assay report (certificate of analysis) with each lot; SDS on request",
+    enquiryMessage:
+      "Hello, I am interested in Nickel Spent Catalyst (Ni 27.33%). Please share availability, lot size and price.",
+    synonyms: ["Spent Nickel Catalyst", "Spent Ni Catalyst", "Nickel-bearing spent catalyst", "Ni–ZnO spent catalyst"],
+    applications: [
+      "Nickel Recycling & Refining",
+      "Nickel Sulphate & Nickel Salts (Hydrometallurgy)",
+      "Nickel-Bearing Alloys (Pyrometallurgy)",
+      "Zinc Recovery",
+    ],
+    keywords: [
+      "nickel spent catalyst",
+      "spent nickel catalyst",
+      "spent ni catalyst",
+      "nickel catalyst scrap",
+      "nickel recycling",
+      "zinc oxide",
+      "zno",
+      "b1120",
+      "hs 2620 99 00",
+    ],
+    seo: {
+      title: "Nickel Spent Catalyst (Ni 27.3%) Supplier India",
+      description:
+        "Nickel spent catalyst, 27.33% Ni and 35.03% ZnO, for authorised nickel recyclers and refiners. Assay report with each lot. Ahmedabad, India. Request a quote.",
     },
   },
 
@@ -2069,6 +2176,15 @@ export const productsDatabase: Product[] = [
   },
 ]
 
+/** Every product page that is built, drafts included. Only the product route and its share card read this. */
+export const allProducts: Product[] = catalogue
+
+/**
+ * Published products: every listing, count, search, the sitemap, llms.txt and
+ * the quote form's suggestions. Drafts never appear here.
+ */
+export const productsDatabase: Product[] = catalogue.filter((p) => !p.draft)
+
 /* ------------------------------------------------------------------------ */
 /* Derived helpers                                                           */
 /* ------------------------------------------------------------------------ */
@@ -2083,8 +2199,9 @@ export function getProductsByCategory(slug: string): Product[] {
   return productsDatabase.filter((p) => p.category === slug)
 }
 
+/** Resolves a product page, drafts included (they build, but stay unlisted and noindex). */
 export function getProduct(categorySlug: string, productSlug: string): Product | undefined {
-  return productsDatabase.find((p) => p.category === categorySlug && p.slug === productSlug)
+  return allProducts.find((p) => p.category === categorySlug && p.slug === productSlug)
 }
 
 export function getProductBySlug(slug: string): Product | undefined {

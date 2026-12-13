@@ -406,7 +406,12 @@ export function productSchema(product: Product) {
 
   const identifiers = [
     product.casNumber && { "@type": "PropertyValue", propertyID: "CAS", value: product.casNumber },
-    product.hsCode && { "@type": "PropertyValue", propertyID: "HS code", value: product.hsCode },
+    product.hsCode && {
+      "@type": "PropertyValue",
+      propertyID: "HS code",
+      value: product.hsCode,
+      ...(product.hsCodeNote ? { description: product.hsCodeNote } : {}),
+    },
     product.unNumber && { "@type": "PropertyValue", propertyID: "UN number", value: product.unNumber },
     ...(product.altIdentifiers ?? []).map((id) => ({ "@type": "PropertyValue", ...id })),
   ].filter(Boolean)
@@ -423,6 +428,14 @@ export function productSchema(product: Product) {
     ...(product.synonyms?.length ? { alternateName: product.synonyms } : {}),
     ...(identifiers.length ? { identifier: identifiers.length === 1 ? identifiers[0] : identifiers } : {}),
     ...(!botanical && product.molecularFormula ? { chemicalComposition: product.molecularFormula } : {}),
+    // Mixtures have no formula: state the owner-supplied typical analysis as text instead.
+    ...(!product.molecularFormula && product.composition?.length
+      ? {
+          chemicalComposition: `Typical analysis: ${product.composition
+            .map((c) => `${c.component} ${c.value}${c.note ? ` (${c.note})` : ""}`)
+            .join("; ")}. Each lot is assayed.`,
+        }
+      : {}),
     // Formula and weight belong on a MolecularEntity; additionalProperty is not
     // defined for ChemicalSubstance or Thing.
     ...(!botanical && product.molecularFormula
@@ -452,7 +465,7 @@ export function productSchema(product: Product) {
     isPartOf: { "@id": `${BASE_URL}/#website` },
     mainEntity: { "@id": `${url}#substance` },
     publisher: { "@id": `${BASE_URL}/#organization` },
-    dateModified: siteConfig.contentUpdated,
+    dateModified: product.updated ?? siteConfig.contentUpdated,
   }
 
   // States who sells it to whom — true for every listed product — without a

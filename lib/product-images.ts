@@ -628,6 +628,23 @@ export const productImages: Record<string, ProductImage> = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Neem_leaves_Neem_Leaves.jpg",
     },
   },
+  // TODO(owner): replace with a real photo of the lot (several angles, white background, plus one in a
+  // jumbo bag). Then switch to kind "photo" without `representative`, credit Sheetal Aromatics, and use the
+  // alt "Nickel spent catalyst granules (Ni 27.33%, ZnO 35.03%) – Sheetal Aromatics, Ahmedabad".
+  "nickel-spent-catalyst": {
+    kind: "photo",
+    src: "/images/products/nickel-spent-catalyst.webp",
+    srcSmall: "/images/products/nickel-spent-catalyst-600.webp",
+    og: "/images/products/og/nickel-spent-catalyst.jpg",
+    alt: "Assorted industrial catalyst pellets, rings and extrudates",
+    representative: true,
+    credit: {
+      author: "Shubhrapdil",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Catalysts.JPG",
+    },
+  },
   "nimboda-beej": {
     kind: "photo",
     src: "/images/products/nimboda-beej.webp",

@@ -20,19 +20,85 @@ import { productImageFor, productStructureFor } from "@/lib/product-images"
 import { categoryPalette } from "@/components/product-visual"
 import { industriesForProduct, industryHref } from "@/lib/industries"
 import { guidesForProduct } from "@/lib/guides"
-import { productFaqs, productOverview } from "@/lib/product-content"
+import { productFaqs, productOverview, productSections } from "@/lib/product-content"
 import {
-  categoryName,
+  allProducts,
   getCategory,
   getProduct,
   getRelatedProducts,
   productSeoDescription,
   productSeoTitle,
-  productsDatabase,
   type Product,
 } from "@/lib/products-data"
 
 type Params = Promise<{ category: string; slug: string }>
+
+/** Anchor for a long-form section heading, e.g. "Regulatory & shipping notes" → "regulatory-shipping-notes". */
+function sectionId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+}
+
+/**
+ * Key facts as one captioned table: the owner-supplied typical analysis first,
+ * then identifiers, regulation, trade terms and documents. Used for mixtures
+ * and waste streams, which have a composition instead of a CAS number.
+ */
+function KeyFactsTable({ product }: { product: Product }) {
+  const facts: [string, string][] = [
+    ["CAS number", product.casNumber ?? (product.mixture ? "Not applicable (mixture)" : "Confirmed on enquiry")],
+    ...(product.hsCode
+      ? [["HS code", product.hsCodeNote ? `${product.hsCode} (${product.hsCodeNote})` : product.hsCode] as [string, string]]
+      : []),
+    ...(product.unNumber ? [["UN number (transport)", product.unNumber] as [string, string]] : []),
+    ...(product.regulatory ?? []).map((r): [string, string] => [r.label, r.value]),
+    ["Physical form", product.physicalForm ?? "On enquiry"],
+    ["Packing", product.packaging?.length ? "Standard sizes below; custom sizes on request" : "On enquiry"],
+    ["Lot size & availability", "On enquiry"],
+    ["Documents", product.documents ?? "COA and SDS on request"],
+  ]
+  const cell = "border-t border-border px-4 py-3 align-top sm:px-5"
+
+  return (
+    <div className="mt-6 overflow-x-auto rounded-lg border border-border bg-card">
+      <table className="w-full border-collapse text-left text-sm">
+        <caption className="px-4 py-3 text-left font-semibold sm:px-5">{product.name}: typical analysis and key facts</caption>
+        <thead>
+          <tr className="bg-muted text-xs uppercase tracking-[0.12em] text-muted-foreground">
+            <th scope="col" className="px-4 py-2.5 font-medium sm:px-5">Parameter</th>
+            <th scope="col" className="px-4 py-2.5 font-medium sm:px-5">Typical value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {product.composition?.map((row) => (
+            <tr key={row.component}>
+              <th scope="row" className={`${cell} font-medium`}>
+                {row.component}
+                {row.note && <span className="block text-xs font-normal text-muted-foreground">{row.note}</span>}
+              </th>
+              <td className={`${cell} font-mono tabular-nums`}>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tbody>
+          {facts.map(([label, value]) => (
+            <tr key={label}>
+              <th scope="row" className={`${cell} font-medium`}>
+                {label}
+              </th>
+              <td className={`${cell} text-muted-foreground`}>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground sm:px-5">
+        Typical analysis; each lot is assayed.
+      </p>
+    </div>
+  )
+}
 
 /** States what the image is and credits it, as the photo licences require. */
 function ImageCaption({ product }: { product: Product }) {
@@ -95,7 +161,8 @@ function ImageCaption({ product }: { product: Product }) {
 }
 
 export function generateStaticParams() {
-  return productsDatabase.map((product) => ({ category: product.category, slug: product.slug }))
+  // Drafts build too, so they can be reviewed at their URL; they are noindex and unlisted.
+  return allProducts.map((product) => ({ category: product.category, slug: product.slug }))
 }
 
 export const dynamicParams = false
@@ -111,9 +178,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: productSeoDescription(product),
     path: `/products/${product.category}/${product.slug}`,
     ogImage: `${BASE_URL}/products/${product.category}/${product.slug}/opengraph-image`,
+    index: !product.draft,
     keywords: [
       `${product.name} supplier`,
-      `${product.name} exporter`,
+      ...(product.wasteStream ? [] : [`${product.name} exporter`]),
       ...(product.casNumber ? [`CAS ${product.casNumber}`] : []),
       ...product.keywords.slice(0, 6),
     ],
@@ -127,12 +195,14 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   const category = getCategory(product.category)!
   const related = getRelatedProducts(product)
-  const enquiry = productEnquiryMessage(product.name)
+  const enquiry = product.enquiryMessage ?? productEnquiryMessage(product.name)
   const productIndustries = industriesForProduct(product)
   const structure = productStructureFor(product.slug)
-  const specRequest = `Hello, please share the specification sheet, COA and SDS for ${product.name}${
-    product.casNumber ? ` (CAS ${product.casNumber})` : ""
-  }.`
+  const specRequest = product.wasteStream
+    ? `Hello, please share the latest assay report and SDS for ${product.name}.`
+    : `Hello, please share the specification sheet, COA and SDS for ${product.name}${
+        product.casNumber ? ` (CAS ${product.casNumber})` : ""
+      }.`
 
   const specs: { label: string; value: React.ReactNode }[] = [
     { label: "Product name", value: product.name },
@@ -156,10 +226,22 @@ export default async function ProductPage({ params }: { params: Params }) {
   const hasSupplyDetails = Boolean(product.forms?.length || product.packaging?.length || product.solutionBases?.length)
   const overview = productOverview(product)
   const faqs = productFaqs(product)
+  const sections = productSections(product)
   const relatedGuides = guidesForProduct(product)
-  // Sections alternate paper / muted; the optional FAQ band shifts the tones after it.
-  const enquiryTone = faqs.length ? "muted" : "paper"
-  const relatedTone = faqs.length ? "paper" : "muted"
+  // Bands after the detail columns alternate paper / muted; optional bands shift the tones after them.
+  const tones = ["paper", "muted"] as const
+  let band = 0
+  const sectionsTone = sections.length ? tones[band++ % 2] : "paper"
+  const faqTone = faqs.length ? tones[band++ % 2] : "paper"
+  const enquiryTone = tones[band++ % 2]
+  const relatedTone = tones[band % 2]
+  // Headline facts under the name: the product's own (e.g. metal content), else CAS, formula and form.
+  type Highlight = { label: string; value: string; mono?: boolean; formula?: boolean }
+  const defaultHighlights: Highlight[] = []
+  if (product.casNumber) defaultHighlights.push({ label: "CAS number", value: product.casNumber, mono: true })
+  if (product.molecularFormula) defaultHighlights.push({ label: "Formula", value: product.molecularFormula, formula: true })
+  if (defaultHighlights.length && product.physicalForm) defaultHighlights.push({ label: "Form", value: product.physicalForm })
+  const highlights: Highlight[] = product.highlights ?? defaultHighlights
 
   return (
     <>
@@ -178,7 +260,8 @@ export default async function ProductPage({ params }: { params: Params }) {
       <Section tone="paper" spacing="tight">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <figure className="overflow-hidden rounded-lg border border-border bg-muted">
+            {/* self-start: a long intro must not stretch the image panel into an empty block */}
+            <figure className="self-start overflow-hidden rounded-lg border border-border bg-muted">
               <div className="relative aspect-[4/3]">
                 <ProductImage product={product} priority sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, calc(100vw - 32px)" />
                 {product.molecularFormula && (
@@ -215,36 +298,34 @@ export default async function ProductPage({ params }: { params: Params }) {
 
               {overview && <p className="mt-4 leading-relaxed text-muted-foreground">{overview}</p>}
 
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Supplied by {siteConfig.name} from Ahmedabad, India, for domestic delivery and{" "}
-                <Link href="/export" className="link-underline">
-                  export
-                </Link>{" "}
-                on EXW, FOB or CIF terms, with COA and SDS on request.
-              </p>
+              {product.wasteStream ? (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  Sold to authorised recyclers only. Read the{" "}
+                  <a href="#regulatory-shipping-notes" className="link-underline">
+                    regulatory notes
+                  </a>{" "}
+                  before you enquire.
+                </p>
+              ) : (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  Supplied by {siteConfig.name} from Ahmedabad, India, for domestic delivery and{" "}
+                  <Link href="/export" className="link-underline">
+                    export
+                  </Link>{" "}
+                  on EXW, FOB or CIF terms, with COA and SDS on request.
+                </p>
+              )}
 
-              {(product.casNumber || product.molecularFormula) && (
+              {highlights.length > 0 && (
                 <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-y border-border py-5">
-                  {product.casNumber && (
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">CAS number</dt>
-                      <dd className="mt-1 font-mono text-sm font-medium">{product.casNumber}</dd>
-                    </div>
-                  )}
-                  {product.molecularFormula && (
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Formula</dt>
-                      <dd className="mt-1 text-sm font-medium">
-                        <MolecularFormula formula={product.molecularFormula} />
+                  {highlights.map((item) => (
+                    <div key={item.label}>
+                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{item.label}</dt>
+                      <dd className={`mt-1 text-sm font-medium${item.mono ? " font-mono" : ""}`}>
+                        {item.formula ? <MolecularFormula formula={item.value} /> : item.value}
                       </dd>
                     </div>
-                  )}
-                  {product.physicalForm && (
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Form</dt>
-                      <dd className="mt-1 text-sm font-medium">{product.physicalForm}</dd>
-                    </div>
-                  )}
+                  ))}
                 </dl>
               )}
 
@@ -270,7 +351,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <Button asChild variant="outline" size="sm">
                   <a href={whatsappLink(specRequest)} target="_blank" rel="noopener noreferrer">
                     <FileText aria-hidden="true" className="h-3.5 w-3.5" />
-                    Request SDS &amp; COA
+                    {product.wasteStream ? <>Request assay report &amp; SDS</> : <>Request SDS &amp; COA</>}
                   </a>
                 </Button>
                 <a href={`tel:${siteConfig.contact.phonePrimary.e164}`} className="link-underline">
@@ -298,20 +379,27 @@ export default async function ProductPage({ params }: { params: Params }) {
                 confirmed against your enquiry rather than assumed.
               </p>
 
-              <dl className="mt-6 rounded-lg border border-border bg-card px-5">
-                {specs.map((spec) => (
-                  <DataRow key={spec.label} label={spec.label} value={spec.value} />
-                ))}
-                <DataRow label="Final specification" value="Agreed against your requirement for each order" />
-                <DataRow
-                  label="Packing"
-                  value={product.packaging?.length ? "Standard sizes below; custom sizes on request" : "Confirmed on enquiry"}
-                />
-                <DataRow label="Origin" value="Confirmed on enquiry" />
-                {product.hsCode && <DataRow label="HS code" value={product.hsCode} />}
-                {product.unNumber && <DataRow label="UN number (transport)" value={product.unNumber} />}
-                <DataRow label="Documentation" value="COA and SDS on request; export documents prepared per shipment" />
-              </dl>
+              {product.composition?.length ? (
+                <KeyFactsTable product={product} />
+              ) : (
+                <dl className="mt-6 rounded-lg border border-border bg-card px-5">
+                  {specs.map((spec) => (
+                    <DataRow key={spec.label} label={spec.label} value={spec.value} />
+                  ))}
+                  <DataRow label="Final specification" value="Agreed against your requirement for each order" />
+                  <DataRow
+                    label="Packing"
+                    value={product.packaging?.length ? "Standard sizes below; custom sizes on request" : "Confirmed on enquiry"}
+                  />
+                  <DataRow label="Origin" value="Confirmed on enquiry" />
+                  {product.hsCode && <DataRow label="HS code" value={product.hsCode} />}
+                  {product.unNumber && <DataRow label="UN number (transport)" value={product.unNumber} />}
+                  <DataRow
+                    label="Documentation"
+                    value={product.documents ?? "COA and SDS on request; export documents prepared per shipment"}
+                  />
+                </dl>
+              )}
 
               {hasSupplyDetails && (
                 <div className="mt-8">
@@ -434,22 +522,24 @@ export default async function ProductPage({ params }: { params: Params }) {
                 </div>
               )}
 
-              <div className="rounded-lg border border-border bg-card p-5">
-                <div className="flex items-start gap-3">
-                  <Package aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <div>
-                    <h2 className="text-sm font-semibold">Custom packaging &amp; private labelling</h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      Need a different pack size, or {product.name.toLowerCase()} under your own brand? We arrange custom
-                      packaging and private labelling on request.
-                    </p>
-                    <Link href="/private-label" className="link-underline mt-2 text-sm">
-                      Private labelling
-                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                    </Link>
+              {!product.wasteStream && (
+                <div className="rounded-lg border border-border bg-card p-5">
+                  <div className="flex items-start gap-3">
+                    <Package aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <div>
+                      <h2 className="text-sm font-semibold">Custom packaging &amp; private labelling</h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                        Need a different pack size, or {product.name.toLowerCase()} under your own brand? We arrange
+                        custom packaging and private labelling on request.
+                      </p>
+                      <Link href="/private-label" className="link-underline mt-2 text-sm">
+                        Private labelling
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {productIndustries.length > 0 && (
                 <div>
@@ -526,9 +616,51 @@ export default async function ProductPage({ params }: { params: Params }) {
         </Container>
       </Section>
 
+      {/* --------------------------- Long-form sections --------------------- */}
+      {sections.length > 0 && (
+        <Section tone={sectionsTone} spacing="tight">
+          <Container>
+            <div className="max-w-3xl space-y-12">
+              {sections.map((section) => (
+                <section key={section.heading} id={sectionId(section.heading)} className="scroll-mt-28">
+                  <h2 className="text-2xl font-semibold tracking-tight">{section.heading}</h2>
+                  {section.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="mt-4 leading-relaxed text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.list && (
+                    <ul className="mt-4 space-y-2">
+                      {section.list.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 leading-relaxed text-muted-foreground">
+                          <span aria-hidden="true" className="mt-[0.65rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.links && (
+                    <ul className="mt-5 flex flex-col gap-2.5">
+                      {section.links.map((link) => (
+                        <li key={link.href}>
+                          <Link href={link.href} className="link-underline text-sm">
+                            {link.label}
+                            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* -------------------------------- FAQs ----------------------------- */}
       {faqs.length > 0 && (
-        <Section tone="paper" spacing="tight">
+        <Section tone={faqTone} spacing="tight">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
               <div>

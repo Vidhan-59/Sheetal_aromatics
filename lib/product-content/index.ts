@@ -1,6 +1,6 @@
 import type { Product } from "@/lib/products-data"
 import { iecNumber, siteConfig } from "@/lib/site-config"
-import type { ProductContentMap } from "./types"
+import type { ProductContentMap, ProductSection } from "./types"
 import { aromaticChemicalsContent } from "./aromatic-chemicals"
 import { essentialOilsContent } from "./essential-oils"
 import { ayurvedicHerbsContent } from "./ayurvedic-herbs"
@@ -45,7 +45,13 @@ export function productSupplyAnswer(product: Product): { question: string; answe
 /** Buyer FAQs: the catalogue entry's own, else the long-form copy, plus the supply answer. */
 export function productFaqs(product: Product): { question: string; answer: string }[] {
   const own = product.faqs?.length ? product.faqs : (productContent[product.slug]?.faqs ?? [])
-  // Skip the generic answer where the product's own FAQs already cover sourcing from India.
+  // Skip the generic answer where the product's own FAQs already cover sourcing from India,
+  // and for waste streams, which cannot be promised for export without conditions.
   const coversSupply = own.some((f) => /source|supplier|export/i.test(f.question) && /india/i.test(f.question))
-  return coversSupply ? own : [...own, productSupplyAnswer(product)]
+  return coversSupply || product.wasteStream ? own : [...own, productSupplyAnswer(product)]
+}
+
+/** Long-form H2 sections for the product page and llms-full.txt (empty for most products). */
+export function productSections(product: Product): ProductSection[] {
+  return productContent[product.slug]?.sections ?? []
 }

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ImageResponse } from "next/og"
 import sharp from "sharp"
-import { categoryName, getProduct, productsDatabase } from "@/lib/products-data"
+import { allProducts, categoryName, getProduct } from "@/lib/products-data"
 import { productImageFor } from "@/lib/product-images"
 import { categoryPalette } from "@/components/product-visual"
 import { siteConfig } from "@/lib/site-config"
@@ -15,7 +15,8 @@ export const contentType = "image/jpeg"
 export const alt = "Product details — Sheetal Aromatics"
 
 export function generateStaticParams() {
-  return productsDatabase.map((product) => ({ category: product.category, slug: product.slug }))
+  // Every built product page has a card, drafts included (their pages are noindex and unlisted).
+  return allProducts.map((product) => ({ category: product.category, slug: product.slug }))
 }
 
 /** Inlines the product's share-card image as a data URL (the OG renderer cannot read WebP). */
@@ -51,6 +52,8 @@ export default async function ProductOgImage({
   const facts = [
     product?.casNumber && `CAS ${product.casNumber}`,
     product?.molecularFormula,
+    // Mixtures have no CAS or formula: show the headline assay instead (e.g. "Nickel (Ni) 27.33%").
+    !product?.casNumber && product?.highlights?.[0] && `${product.highlights[0].label} ${product.highlights[0].value}`,
     !picture && product?.physicalForm,
   ].filter(Boolean) as string[]
 
