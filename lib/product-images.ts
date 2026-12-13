@@ -636,7 +636,7 @@ export const productImages: Record<string, ProductImage> = {
     src: "/images/products/nickel-spent-catalyst.webp",
     srcSmall: "/images/products/nickel-spent-catalyst-600.webp",
     og: "/images/products/og/nickel-spent-catalyst.jpg",
-    alt: "Grey nickel catalyst powder (dry Raney nickel) on a glass watch glass",
+    alt: "Grey nickel catalyst powder (dry Raney nickel) on a watch glass",
     representative: true,
     credit: {
       author: "Rune.welsh",

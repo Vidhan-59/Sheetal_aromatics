@@ -35,7 +35,7 @@ These protect the business from false claims, legal risk and search penalties. I
 11. **Secrets** — API keys and passwords live only in `.env.local` (git-ignored) and Vercel env vars. Never print, commit or paste them into copy.
 12. **Don't block AI crawlers**; don't remove the http→https apex hop (HSTS preload needs it).
 
-## Status board (as of 25 Oct 2026 — update this table as items close)
+## Status board (as of 13 Dec 2026 — update this table as items close)
 
 Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ blocked on owner decision
 
@@ -44,12 +44,12 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 |---|---|---|
 | GA4 tracking code + events (`generate_lead`, `click_to_call`, `email_click`, `whatsapp_click`) | 🟡 | Built in `components/analytics.tsx`, `lib/analytics.ts`, `components/quote-form.tsx`. Needs a GA4 property and `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (note: **not** `NEXT_PUBLIC_GA_ID` as the plan's sample code says) |
 | Cookie policy reflects GA | ✅ | `app/cookie-policy/page.tsx` switches automatically |
-| Consent for analytics (EU/UK, DPDP) | ✅ | GA loads only after "Accept analytics" (`components/analytics.tsx`); banner shows only when the GA ID is set. An ad-consent option is still needed before any Meta Pixel / LinkedIn Insight Tag |
+| Consent for analytics and ads (EU/UK, DPDP) | ✅ | Two categories (`lib/analytics.ts`): GA4 + Clarity after analytics consent, Meta Pixel + CAPI only after "Accept all". Banner is server-rendered and hidden pre-paint when a choice is stored (13 Dec 2026) |
 | Search Console verification | 🟡 | `GOOGLE_SITE_VERIFICATION` env var supported; a DNS TXT token reportedly exists |
 | Sitemap submitted, top-25 URLs inspected | ⬜ | Owner action in GSC |
 | Bing Webmaster import + IndexNow | 🟡 | `BING_SITE_VERIFICATION` supported; IndexNow key file `public/0f97b13c852662cc3c4259cb4f7334d1.txt` added — after each deploy run `npx tsx scripts/indexnow.mts`. Bing import from GSC still to do |
 | llms.txt for AI assistants | ✅ | `/llms.txt` (site map) and `/llms-full.txt` (all product data + FAQs), generated from the catalogue by `lib/llms.ts`. Not a Google feature — nothing to submit in Search Console |
-| Meta Pixel | ⬜ | Only when Meta Ads start |
+| Meta Pixel + Conversions API | 🟡 | Built 13 Dec 2026 (PageView, ViewContent, Contact, Lead; browser/server deduplicated; `/thank-you`; UTM/fbclid on every enquiry). Owner: set `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `NEXT_PUBLIC_META_DOMAIN_VERIFICATION` in Vercel and redeploy. See `docs/TRACKING.md` |
 
 ### Trust & consistency
 | Item | Status | Notes |
@@ -68,6 +68,8 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 |---|---|---|
 | Canonical www, sitemap, robots, schema, unique titles, alt text, 0 broken links | ✅ | Verified by crawl of 116 URLs (27 Oct) |
 | Denatonium Benzoate + Specialty Chemicals category | ✅ | 12 Nov 2026; forms, pack sizes, solution bases, 9 FAQs. Specs/SDS still to come from owner |
+| Nickel Spent Catalyst (Metals) | ✅ | 13 Dec 2026; owner-supplied assay (Ni 27.331%), HS 2620 99 00, Basel B1120/A2030, HOWM 2016 guidance, 7 FAQs. Representative photo until the owner sends one; form/packing/lot size "on enquiry". Never in Meta ads |
+| Full-site audit + fixes | ✅ | `AUDIT.md` (30 findings, status per commit) and `REPORT.md` (13 Dec 2026) |
 | Private labelling vertical (`/private-label`) | ✅ | Landing page, private-label enquiry form mode, nav/footer/home links, Service + FAQ schema |
 | Product FAQs + forms on priority products | ✅ | Benzyl alcohol, sorbitol 70%, sodium benzoate, potassium sorbate, calcium propionate (FAQPage schema) |
 | Website security page + security.txt | ✅ | `/website-security`; security.txt expires 2027-11-12 |
@@ -102,7 +104,7 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 | Email sequences live + newsletter | ⬜ |
 | LinkedIn routine (70/week, 3 posts/week) + CRM sheet | ⬜ |
 | 12 articles published (4 guides exist) | ⬜ |
-| Meta Click-to-WhatsApp test | ⬜ |
+| Meta Click-to-WhatsApp test | ⬜ First products: Sodium Benzoate, Potassium Sorbate, Calcium Propionate (pages ready as ad landings; owner to confirm grades) |
 | CRM pipeline, 4-hour response SLA, quote template | ⬜ |
 
 ## Workstreams — how to execute each

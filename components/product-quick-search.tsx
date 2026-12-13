@@ -112,7 +112,7 @@ export function ProductQuickSearch({ className }: { className?: string }) {
             setOpen(true)
           }}
           onKeyDown={onKeyDown}
-          className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         />
       </form>
 
