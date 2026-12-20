@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { SiteImage } from "@/components/site-media"
-import { Reveal } from "@/components/reveal"
-import { CtaBand } from "@/components/cta-band"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { SiteImage } from "@/components/sections/site-media"
+import { Reveal } from "@/components/layout/reveal"
+import { CtaBand } from "@/components/sections/cta-band"
+import { JsonLd } from "@/components/seo/json-ld"
 import { pageMetadata, webPageSchema } from "@/lib/seo"
 import { addressLines, directionsLink, siteConfig, yearsOfExperience } from "@/lib/site-config"
-import { productCategories, productsDatabase } from "@/lib/products-data"
+import { productCategories, productsDatabase } from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us | Chemical Supplier Since 2005",

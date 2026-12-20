@@ -2,13 +2,13 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { ProductExplorer } from "@/components/product-explorer"
-import { FilterableProductList } from "@/components/filterable-product-list"
-import { ProductImage } from "@/components/product-image"
-import { CtaBand } from "@/components/cta-band"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { ProductExplorer } from "@/components/product/product-explorer"
+import { FilterableProductList } from "@/components/product/filterable-product-list"
+import { ProductImage } from "@/components/product/product-image"
+import { CtaBand } from "@/components/sections/cta-band"
+import { JsonLd } from "@/components/seo/json-ld"
 import { collectionSchema, pageMetadata } from "@/lib/seo"
 import { pluralize } from "@/lib/utils"
 import {
@@ -16,7 +16,7 @@ import {
   countByCategory,
   productCategories,
   productsDatabase,
-} from "@/lib/products-data"
+} from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Products Catalogue, India",

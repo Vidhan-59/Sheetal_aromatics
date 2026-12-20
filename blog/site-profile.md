@@ -1,7 +1,7 @@
 # Site profile — Sheetal Aromatics (sheetalaromatics.com)
 
 Feed this file to `/blog brand init`. Every `/blog-post` run reads it.
-Every fact below is taken from `lib/site-config.ts` and `BUSINESS-README.md` (verified by the owner).
+Every fact below is taken from `lib/site-config.ts` and `docs/BUSINESS.md` (verified by the owner).
 Lines marked **[OWNER TO FILL]** are not confirmed yet. Leave them out of posts until they are filled in. (None left as of 2026-12-06.)
 
 ```
@@ -17,7 +17,7 @@ NEVER describe Sheetal Aromatics as the manufacturer of its product range.
 Catalogue: 8 categories — Aromatic Chemicals, Essential Oils, Ayurvedic Products, Metals,
 Pharma Intermediates, Phase Transfer Catalysts, Food & Pharma Ingredients, Specialty
 Chemicals. 88 products have their own page (source of truth for names, CAS numbers,
-grades and slugs: lib/products-data.ts). About 500+ products are sourced on request
+grades and slugs: lib/catalogue/products/). About 500+ products are sourced on request
 (always say "sourced on request", never "in stock").
 Priority products (owner-approved 2026-12-06; proven sales or a niche where competitors are weak):
  - Selenium Metal Powder, CAS 7782-49-2, 99.9%, powder (metals)          [proven export sale]
@@ -42,7 +42,7 @@ Proof points (use ONLY these):
 - Exports to 5+ countries (use exactly "5+ countries", never "worldwide" or a bigger number).
   Named export country: Iran only (owner-approved 2026-12-06). Name no other country.
   Name Iran only where it is genuinely relevant, never as a headline claim.
-- 500+ products sourced on request; 88 catalogue product pages (count in lib/products-data.ts)
+- 500+ products sourced on request; 88 catalogue product pages (count in lib/catalogue/products/)
 - Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or
   CIF terms, with COA, SDS, certificate of origin and shipping documents
 - Samples: terms are confirmed for each specific enquiry (never promise "free samples")
@@ -65,7 +65,7 @@ Every guide must:
    general buyer guide (appliesToAllProducts) about buying from India;
  - include one factual section titled like "Sourcing <product> from Sheetal Aromatics" (or
    "Buying <topic> from Sheetal Aromatics"). Use only verified facts: the catalogue grade, form
-   and CAS from lib/products-data.ts; documents (COA, SDS, certificate of origin); ports and
+   and CAS from lib/catalogue/products/; documents (COA, SDS, certificate of origin); ports and
    Incoterms; custom packaging and private labelling; sample terms confirmed per enquiry; and
    the CTA. No prices, stock, lead times or certifications;
  - name the buyer it is for (which industry or role, export first).
@@ -89,7 +89,7 @@ Extra rules:
 - House rule (same as the existing guides): do not state regulatory limits, prices or
   lead times. Name the regulation and link to the regulator's own text instead.
 - Ayurvedic and botanical products: no health claims, ever.
-- Product names, CAS numbers and slugs must match lib/products-data.ts exactly.
+- Product names, CAS numbers and slugs must match lib/catalogue/products/ exactly.
 - Extra schema: Product (product guides only), and only through the site's own
   components; do not paste hand-written JSON-LD.
 ```

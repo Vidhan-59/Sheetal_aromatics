@@ -75,7 +75,7 @@ Overseas buyers search product + "supplier" / "manufacturer India" / "from India
 
 ## Titles & meta descriptions
 
-The root layout appends ` | Sheetal Aromatics` to every title unless the title already contains the brand. Override per product via `seo: { title, description }` in `lib/products-data.ts`; otherwise `productSeoTitle()` / `productSeoDescription()` generate them.
+The root layout appends ` | Sheetal Aromatics` to every title unless the title already contains the brand. Override per product via `seo: { title, description }` in `lib/catalogue/products/`; otherwise `productSeoTitle()` / `productSeoDescription()` generate them.
 
 **Current default:** `{Name} Supplier in Ahmedabad | CAS {cas}` (local intent).
 **Plan's recommended product pattern (needs owner OK):** `{Full name} ({ABBR}) CAS {cas} Supplier India` — international intent; keep "Ahmedabad" in body copy, homepage, categories and GBP. Meta pattern: `{ABBR} / {Full name} (CAS {cas}), {assay}% {form}, for {top 2 applications}. {Packing}. COA & SDS on request. Exported from India.` (only real assay/packing).
@@ -134,7 +134,7 @@ Schema: Product with `additionalProperty` (CAS, HS code, typical assay, packing)
 
 ### Remove the products loading skeleton & SSR the list
 - Delete `app/products/loading.tsx` (pages are statically prerendered; the skeleton only hides content behind JS streaming).
-- `app/products/page.tsx` renders `components/product-explorer.tsx` (client). Keep the explorer for search/filter, but also server-render a full linked list (per category: product name + CAS) so every product link is in the initial HTML. If the explorer uses `useSearchParams`, wrap just it in `<Suspense fallback={null}>`.
+- `app/products/page.tsx` renders `components/product/product-explorer.tsx` (client). Keep the explorer for search/filter, but also server-render a full linked list (per category: product name + CAS) so every product link is in the initial HTML. If the explorer uses `useSearchParams`, wrap just it in `<Suspense fallback={null}>`.
 - Verify: `curl -s https://www.sheetalaromatics.com/products | grep -o 'href="/products/[a-z-]*/[a-z0-9-]*"' | sort -u | wc -l` ≥ product count.
 
 ### Shilajit consolidation (`next.config.mjs` is ESM)
@@ -146,13 +146,13 @@ Schema: Product with `additionalProperty` (CAS, HS code, typical assay, packing)
   permanent: true,
 })),
 ```
-Then: one `shilajit-powder` product with a grades table; image mapping in `lib/product-images.ts` (the shared `shilajit` photo); remove the three old entries. Sitemap and quote-form product list update automatically.
+Then: one `shilajit-powder` product with a grades table; image mapping in `lib/catalogue/images.ts` (the shared `shilajit` photo); remove the three old entries. Sitemap and quote-form product list update automatically.
 
-### Structured data corrections (`lib/seo.ts`)
+### Structured data corrections (`lib/seo/index.ts`)
 - `organizationSchema`: add LinkedIn and directory profile URLs to `sameAs` (keep the Maps link); switch `email` to sales@ once the mailbox exists; keep GST/IEC `identifier`.
 - `productSchema`: add `alternateName` variants; `manufacturer` only when `product.madeInHouse`; `additionalProperty` for HS code, typical assay, packing when present.
 
-### Consent Mode v2 (before GA loads) — add to `components/analytics.tsx`
+### Consent Mode v2 (before GA loads) — add to `components/analytics/analytics.tsx`
 ```tsx
 <Script id="consent-default" strategy="beforeInteractive">{`
   window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
@@ -164,11 +164,11 @@ Then: one `shilajit-powder` product with a grades table; image mapping in `lib/p
 Plus a small banner that calls `gtag('consent','update',{...})` on accept. Note: `beforeInteractive` scripts must be placed in the root layout.
 
 ### Meta Pixel (only when ads start) — `components/meta-pixel.tsx`, loaded when `NEXT_PUBLIC_META_PIXEL_ID` is set
-Standard `fbq('init', id); fbq('track','PageView')` snippet via `next/script` `afterInteractive`. Fire `fbq('track','Lead',{content_name: product})` next to the existing `trackEvent("generate_lead")` in `components/quote-form.tsx`, and `fbq('track','Contact')` in the click listener in `components/analytics.tsx`. Disclose in the cookie policy.
+Standard `fbq('init', id); fbq('track','PageView')` snippet via `next/script` `afterInteractive`. Fire `fbq('track','Lead',{content_name: product})` next to the existing `trackEvent("generate_lead")` in `components/forms/quote-form.tsx`, and `fbq('track','Contact')` in the click listener in `components/analytics/analytics.tsx`. Disclose in the cookie policy.
 
 ### Small fixes
 - `app/favicon.ico` 48×48 (Next serves it automatically).
-- `MobileQuoteBar` (`components/site-header.tsx`): add a WhatsApp icon button → `whatsappLink(...)` from `lib/site-config.ts`.
+- `MobileQuoteBar` (`components/layout/site-header.tsx`): add a WhatsApp icon button → `whatsappLink(...)` from `lib/site-config.ts`.
 - Sitemap lastmod: currently `siteConfig.contentUpdated`; ideally per-product `updatedAt`.
 - IndexNow: `public/<key>.txt` + POST to `https://api.indexnow.org/indexnow` with `host`, `key`, `keyLocation`, `urlList`. Google doesn't use IndexNow — use sitemap + URL Inspection.
 

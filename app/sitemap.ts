@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next"
 import { BASE_URL, productImageUrl } from "@/lib/seo"
-import { productCategories, productsDatabase } from "@/lib/products-data"
-import { industries } from "@/lib/industries"
-import { guides } from "@/lib/guides"
+import { productCategories, productsDatabase } from "@/lib/catalogue"
+import { industries } from "@/lib/content/industries"
+import { guides } from "@/lib/content/guides"
 import { siteConfig } from "@/lib/site-config"
 
 /**

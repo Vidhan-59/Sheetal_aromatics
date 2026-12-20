@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { QuoteForm } from "@/components/quote-form"
-import { HowWeQuote } from "@/components/how-we-quote"
-import { TrustPoints } from "@/components/trust-points"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { QuoteForm } from "@/components/forms/quote-form"
+import { HowWeQuote } from "@/components/sections/how-we-quote"
+import { TrustPoints } from "@/components/sections/trust-points"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig, whatsappLink } from "@/lib/site-config"
-import { productCategories } from "@/lib/products-data"
+import { productCategories } from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
   title: "Request a Quote | Product Enquiry",

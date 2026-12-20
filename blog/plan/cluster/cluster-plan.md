@@ -30,7 +30,7 @@ Rule: 4 or more shared top-10 results means the same intent, so the topics shoul
 | certificate of origin India chemicals (B5) | Indian Chemical Council, CHEMEXCIL, DGFT Appendix 2E, EIC | n/a | Primary sources exist to cite |
 | selenium / diphenyl acetonitrile / TBAB / benzyl acetate supplier queries | IndiaMART, TradeIndia, ChemicalBook, ExportersIndia, Dial4Trade; Muby Chemicals on diphenylacetonitrile | n/a | Marketplace-dominated. A spec-first supplier guide is the gap |
 
-Observation: the SERP for "how to import chemicals from India" mixes in pages about importing *into* India, which is out of scope per BRAND.md. The existing pillar's overseas-buyer angle is correct, so keep it.
+Observation: the SERP for "how to import chemicals from India" mixes in pages about importing *into* India, which is out of scope per docs/BRAND.md. The existing pillar's overseas-buyer angle is correct, so keep it.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ Observation: the SERP for "how to import chemicals from India" mixes in pages ab
 | D3 | Mon 2026-12-21 | bottom | Benzyl Triethyl Ammonium Chloride (TEBAC) supplier from India: grades, packing and documents | TEBAC supplier India | product-review† | low | P, D4, B1, PTC | P, D4 |
 | D4 | Mon 2026-12-28 | bottom | Tetrabutyl Ammonium Bromide (TBAB) exporter in India: grades, packing and documents | TBAB exporter India | product-review† | low | P, D3, B3, PTC | P, D3 |
 
-† Used as a **supplier/product brief**: spec table from `lib/products-data.ts`, packing, documents and how to enquire. It is not a review, and it never states stock, prices, lead times or manufacture.
+† Used as a **supplier/product brief**: spec table from `lib/catalogue/products/`, packing, documents and how to enquire. It is not a review, and it never states stock, prices, lead times or manufacture.
 
 **Totals:** 16 new posts · 70 planned internal links between cluster pages (54 spoke links + 16 pillar-to-spoke patches) · about 21,500 words estimated. All primary keywords are unique and none repeats a `blog/blog-log.csv` keyword. Every spoke has at least 2 incoming links once the pillar patch is applied.
 

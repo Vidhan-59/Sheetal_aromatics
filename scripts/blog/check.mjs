@@ -166,7 +166,7 @@ function checkGuide(g, ctx) {
   }
   if (isValidDate(g.datePublished) && isValidDate(g.dateModified) && g.dateModified < g.datePublished)
     E("dateModified is earlier than datePublished")
-  if (g.author !== undefined && !authors.has(g.author)) E(`author "${g.author}" is not in lib/authors.ts`)
+  if (g.author !== undefined && !authors.has(g.author)) E(`author "${g.author}" is not in lib/content/authors.ts`)
   if (strict && g.author === undefined) W("author not set. The byline will use the default author")
 
   // Structure (GEO)
@@ -215,8 +215,8 @@ function checkGuide(g, ctx) {
   if (dupSrc) E(`duplicate source ${dupSrc}`)
 
   // Internal links
-  for (const p of g.relatedProducts ?? []) if (!products.has(p)) E(`relatedProducts: "${p}" is not a product slug in lib/products-data.ts`)
-  for (const i of g.relatedIndustries ?? []) if (!industries.has(i)) E(`relatedIndustries: "${i}" is not an industry slug in lib/industries.ts`)
+  for (const p of g.relatedProducts ?? []) if (!products.has(p)) E(`relatedProducts: "${p}" is not a product slug in lib/catalogue/products/`)
+  for (const i of g.relatedIndustries ?? []) if (!industries.has(i)) E(`relatedIndustries: "${i}" is not an industry slug in lib/content/industries.ts`)
   for (const c of g.relatedCategories ?? []) if (!categories.has(c)) E(`relatedCategories: "${c}" is not a category slug`)
   const linkCount = (g.relatedProducts?.length ?? 0) + (g.relatedIndustries?.length ?? 0) + (g.relatedCategories?.length ?? 0)
   if (strict && linkCount < 3) W(`only ${linkCount} internal links (aim for 3–5 related products/industries/categories)`)
@@ -275,9 +275,9 @@ function checkGuide(g, ctx) {
 
 export async function runCheck({ files = [], strictAll = false, tsc = true } = {}) {
   const [{ productsDatabase, productCategories }, { industries }, { authors }] = await Promise.all([
-    importTs("lib/products-data.ts"),
-    importTs("lib/industries.ts"),
-    importTs("lib/authors.ts"),
+    importTs("lib/catalogue/index.ts"),
+    importTs("lib/content/industries.ts"),
+    importTs("lib/content/authors.ts"),
   ])
   const base = {
     products: new Map(productsDatabase.map((p) => [p.slug, p])),

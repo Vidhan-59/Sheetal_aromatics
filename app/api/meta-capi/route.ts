@@ -11,8 +11,8 @@
 import { after, type NextRequest } from "next/server"
 import { z } from "zod"
 
-import { capiEnabled, metaCookies, sendCapiEvent } from "@/lib/meta-capi"
-import { clientKey, createLimiter, sameSiteRequest, sameSiteUrl } from "@/lib/request-guard"
+import { capiEnabled, metaCookies, sendCapiEvent } from "@/lib/tracking/meta-capi"
+import { clientKey, createLimiter, sameSiteRequest, sameSiteUrl } from "@/lib/server/request-guard"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"

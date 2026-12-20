@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { logVisit } from "@/lib/logger"
+import { logVisit } from "@/lib/server/logger"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"

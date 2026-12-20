@@ -2,11 +2,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
 import { pageMetadata } from "@/lib/seo"
-import { productImages, type ProductImage } from "@/lib/product-images"
-import { getProductBySlug, productHref, type Product } from "@/lib/products-data"
+import { productImages, type ProductImage } from "@/lib/catalogue/images"
+import { getProductBySlug, productHref, type Product } from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
   title: "Image Credits",

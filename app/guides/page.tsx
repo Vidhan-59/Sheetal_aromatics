@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { CtaBand } from "@/components/cta-band"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { CtaBand } from "@/components/sections/cta-band"
+import { JsonLd } from "@/components/seo/json-ld"
 import { collectionSchema, pageMetadata } from "@/lib/seo"
-import { guides } from "@/lib/guides"
+import { guides } from "@/lib/content/guides"
 import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = pageMetadata({

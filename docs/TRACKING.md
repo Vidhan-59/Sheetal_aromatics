@@ -1,6 +1,6 @@
 # Tracking: GA4, Microsoft Clarity, Meta Pixel and Conversions API
 
-How the site measures visits and enquiries, how to switch on Meta ads tracking, and how to test it. Code: `lib/analytics.ts` (consent and events), `components/analytics.tsx` (banner and loaders), `lib/meta-capi.ts` + `app/api/meta-capi/route.ts` (server events), `lib/attribution.ts` (campaign source), `app/thank-you/page.tsx` (conversion page).
+How the site measures visits and enquiries, how to switch on Meta ads tracking, and how to test it. Code: `lib/tracking/analytics.ts` (consent and events), `components/analytics/analytics.tsx` (banner and loaders), `lib/tracking/meta-capi.ts` + `app/api/meta-capi/route.ts` (server events), `lib/tracking/attribution.ts` (campaign source), `app/thank-you/page.tsx` (conversion page).
 
 ## Consent comes first
 
@@ -72,6 +72,6 @@ Server logs then print each Conversions API payload (`"meta_capi_dry_run": true`
 
 ## What is deliberately not tracked or advertised
 
-- Hazardous and regulated products stay out of Meta ads (owner decision, 13 Dec 2026): Nickel Spent Catalyst, Sodium Metal, Selenium and Iodine. First campaign: Sodium Benzoate, Potassium Sorbate, Calcium Propionate (Sorbitol 70% as alternate), see `AUDIT.md`.
+- Hazardous and regulated products stay out of Meta ads (owner decision, 13 Dec 2026): Nickel Spent Catalyst, Sodium Metal, Selenium and Iodine. First campaign: Sodium Benzoate, Potassium Sorbate, Calcium Propionate (Sorbitol 70% as alternate), see `docs/reports/AUDIT.md`.
 - No advertising cookies or Meta calls without "Accept all"; no plain-text personal data is ever sent to Meta.
 - The Content-Security-Policy (report-only) allows `connect.facebook.net` and `www.facebook.com` for the Pixel.

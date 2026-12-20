@@ -4,8 +4,8 @@ import { Suspense } from "react"
 import { CheckCircle2, MessageCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Container, Section } from "@/components/layout-primitives"
-import { EnquiryReference } from "@/components/enquiry-reference"
+import { Container, Section } from "@/components/layout/layout-primitives"
+import { EnquiryReference } from "@/components/forms/enquiry-reference"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig, whatsappLink } from "@/lib/site-config"
 

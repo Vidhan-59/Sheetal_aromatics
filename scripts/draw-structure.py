@@ -5,9 +5,9 @@ Draw a product's chemical structure in the site palette.
     python scripts/draw-structure.py benzyl-acetate 140-11-4 aromatic-chemicals
 
 Looks the CAS number up on PubChem, prints the formula / molecular weight / CID
-to check against lib/products-data.ts, and writes
+to check against lib/catalogue/products/, and writes
 public/images/structures/<product-slug>.svg. Then add the entry it prints to
-lib/product-images.ts.
+lib/catalogue/images.ts.
 
 Requires RDKit (`pip install rdkit`). On Windows, install it into a virtual
 environment with a short path (e.g. C:\\rdk) — RDKit's DLLs fail to load from
@@ -25,7 +25,7 @@ from rdkit import Chem
 from rdkit.Chem import rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
 
-# Bond colour per category — matches `ink` in components/product-visual.tsx.
+# Bond colour per category — matches `ink` in components/product/product-visual.tsx.
 INK = {
     "aromatic-chemicals": "#12432F",
     "essential-oils": "#1B5A3F",
@@ -98,7 +98,7 @@ def main():
     out = Path(__file__).resolve().parent.parent / "public" / "images" / "structures" / f"{slug}.svg"
     out.write_text(draw(props["SMILES"], INK[category]), encoding="utf-8")
     print(f"Wrote {out}")
-    print(f'Add to lib/product-images.ts:\n  "{slug}": {{ kind: "structure", src: "/images/structures/{slug}.svg", pubchemCid: {props["CID"]} }},')
+    print(f'Add to lib/catalogue/images.ts:\n  "{slug}": {{ kind: "structure", src: "/images/structures/{slug}.svg", pubchemCid: {props["CID"]} }},')
 
 
 if __name__ == "__main__":

@@ -3,11 +3,11 @@ import Link from "next/link"
 import { ArrowRight, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { FaqList } from "@/components/faq-list"
-import { CtaBand } from "@/components/cta-band"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { FaqList } from "@/components/sections/faq-list"
+import { CtaBand } from "@/components/sections/cta-band"
+import { JsonLd } from "@/components/seo/json-ld"
 import { faqSchema, localBusinessSchema, pageMetadata } from "@/lib/seo"
 import {
   addressLines,
@@ -18,7 +18,7 @@ import {
   whatsappLink,
   yearsOfExperience,
 } from "@/lib/site-config"
-import { countByCategory, productCategories, productsDatabase } from "@/lib/products-data"
+import { countByCategory, productCategories, productsDatabase } from "@/lib/catalogue"
 import { pluralize } from "@/lib/utils"
 
 /*

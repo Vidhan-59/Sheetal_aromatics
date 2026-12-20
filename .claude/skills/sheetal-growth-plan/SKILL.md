@@ -11,8 +11,8 @@ You are helping a two-partner B2B chemical supplier in Ahmedabad (est. 2005) tur
 
 ## Step 0 — load context before doing anything
 
-1. Read `BUSINESS-README.md` (repo root) — company facts, full catalogue, buyers, markets, website, SEO state, open decisions. It is the source of truth for business facts.
-2. For website work, also skim `README.md` (developer guide) and `docs/SEO-REPORT.md`.
+1. Read `docs/BUSINESS.md` (repo root) — company facts, full catalogue, buyers, markets, website, SEO state, open decisions. It is the source of truth for business facts.
+2. For website work, also skim `README.md` (developer guide) and `docs/reports/SEO-REPORT.md`.
 3. Open the reference file for the workstream you are on:
    - `references/seo-playbook.md` — keyword map, title/meta patterns, product-page template, page-by-page specs, content calendar, listings
    - `references/outreach-playbook.md` — email streams and sequences, newsletter, LinkedIn routine and scripts, Meta Ads setup, WhatsApp greeting, country email rules
@@ -42,13 +42,13 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 ### Measurement & indexing
 | Item | Status | Notes |
 |---|---|---|
-| GA4 tracking code + events (`generate_lead`, `click_to_call`, `email_click`, `whatsapp_click`) | 🟡 | Built in `components/analytics.tsx`, `lib/analytics.ts`, `components/quote-form.tsx`. Needs a GA4 property and `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (note: **not** `NEXT_PUBLIC_GA_ID` as the plan's sample code says) |
+| GA4 tracking code + events (`generate_lead`, `click_to_call`, `email_click`, `whatsapp_click`) | 🟡 | Built in `components/analytics/analytics.tsx`, `lib/tracking/analytics.ts`, `components/forms/quote-form.tsx`. Needs a GA4 property and `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (note: **not** `NEXT_PUBLIC_GA_ID` as the plan's sample code says) |
 | Cookie policy reflects GA | ✅ | `app/cookie-policy/page.tsx` switches automatically |
-| Consent for analytics and ads (EU/UK, DPDP) | ✅ | Two categories (`lib/analytics.ts`): GA4 + Clarity after analytics consent, Meta Pixel + CAPI only after "Accept all". Banner is server-rendered and hidden pre-paint when a choice is stored (13 Dec 2026) |
+| Consent for analytics and ads (EU/UK, DPDP) | ✅ | Two categories (`lib/tracking/analytics.ts`): GA4 + Clarity after analytics consent, Meta Pixel + CAPI only after "Accept all". Banner is server-rendered and hidden pre-paint when a choice is stored (13 Dec 2026) |
 | Search Console verification | 🟡 | `GOOGLE_SITE_VERIFICATION` env var supported; a DNS TXT token reportedly exists |
 | Sitemap submitted, top-25 URLs inspected | ⬜ | Owner action in GSC |
 | Bing Webmaster import + IndexNow | 🟡 | `BING_SITE_VERIFICATION` supported; IndexNow key file `public/0f97b13c852662cc3c4259cb4f7334d1.txt` added — after each deploy run `npx tsx scripts/indexnow.mts`. Bing import from GSC still to do |
-| llms.txt for AI assistants | ✅ | `/llms.txt` (site map) and `/llms-full.txt` (all product data + FAQs), generated from the catalogue by `lib/llms.ts`. Not a Google feature — nothing to submit in Search Console |
+| llms.txt for AI assistants | ✅ | `/llms.txt` (site map) and `/llms-full.txt` (all product data + FAQs), generated from the catalogue by `lib/seo/llms.ts`. Not a Google feature — nothing to submit in Search Console |
 | Meta Pixel + Conversions API | 🟡 | Built 13 Dec 2026 (PageView, ViewContent, Contact, Lead; browser/server deduplicated; `/thank-you`; UTM/fbclid on every enquiry). Owner: set `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `NEXT_PUBLIC_META_DOMAIN_VERIFICATION` in Vercel and redeploy. See `docs/TRACKING.md` |
 
 ### Trust & consistency
@@ -69,27 +69,27 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 | Canonical www, sitemap, robots, schema, unique titles, alt text, 0 broken links | ✅ | Verified by crawl of 116 URLs (27 Oct) |
 | Denatonium Benzoate + Specialty Chemicals category | ✅ | 12 Nov 2026; forms, pack sizes, solution bases, 9 FAQs. Specs/SDS still to come from owner |
 | Nickel Spent Catalyst (Metals) | ✅ | 13 Dec 2026; owner-supplied assay (Ni 27.331%), HS 2620 99 00, Basel B1120/A2030, HOWM 2016 guidance, 7 FAQs. Owner photo of the lot (13 Dec 2026); form/packing/lot size "on enquiry". Never in Meta ads |
-| Full-site audit + fixes | ✅ | `AUDIT.md` (30 findings, status per commit) and `REPORT.md` (13 Dec 2026) |
+| Full-site audit + fixes | ✅ | `docs/reports/AUDIT.md` (30 findings, status per commit) and `docs/reports/REPORT.md` (13 Dec 2026) |
 | Private labelling vertical (`/private-label`) | ✅ | Landing page, private-label enquiry form mode, nav/footer/home links, Service + FAQ schema |
 | Product FAQs + forms on priority products | ✅ | Benzyl alcohol, sorbitol 70%, sodium benzoate, potassium sorbate, calcium propionate (FAQPage schema) |
 | Website security page + security.txt | ✅ | `/website-security`; security.txt expires 2027-11-12 |
-| Open Graph + Twitter cards on every page | ✅ | `pageMetadata()` in `lib/seo.ts`: brand in shared titles, per-product share images, guides typed `article` with dates |
+| Open Graph + Twitter cards on every page | ✅ | `pageMetadata()` in `lib/seo/index.ts`: brand in shared titles, per-product share images, guides typed `article` with dates |
 | LocalBusiness, Article, ItemList schema; industries + guides pages | ✅ | |
 | Products loading skeleton (`app/products/loading.tsx`) | ✅ | Deleted (25 Oct) |
 | Full product list server-rendered on `/products` | ✅ | "Full product list" section — all product links in the initial HTML |
 | Merge Shilajit 3/5/7% into one page | ✅ | `shilajit-powder`; old URLs 308-redirect (`next.config.mjs`) |
 | Product appearance image for every product | ✅ | All 86: 43 photos + 43 AI-generated illustrative (Figma/Canva, captioned as illustrative). Nasottar is shown as dried turpeth root — confirm with the owner. Optional upgrades of 10 representative plant photos are in `scripts/product-image-queue.json`; add new ones with `npx tsx scripts/add-product-images.mts <manifest.json>` |
-| Ambient motion (hero molecular field, Ken Burns, parallax, image reveals) | ✅ | `components/molecular-field.tsx`, `components/motion.tsx`, motion CSS in `app/globals.css`; all respect reduced motion |
+| Ambient motion (hero molecular field, Ken Burns, parallax, image reveals) | ✅ | `components/sections/molecular-field.tsx`, `components/layout/motion.tsx`, motion CSS in `app/globals.css`; all respect reduced motion |
 | Product `manufacturer` only where true; `madeInHouse` flag | ✅ | Flag exists on `Product`; no product is flagged yet — ask which (if any) are made in-house |
-| Organization `sameAs` (LinkedIn, directories) | ⬜ | After profiles exist; `lib/seo.ts` |
+| Organization `sameAs` (LinkedIn, directories) | ⬜ | After profiles exist; `lib/seo/index.ts` |
 | Product title pattern for international intent | ⬜ | See seo-playbook §Titles — needs owner OK |
 | 20 priority product pages upgraded | ⛔ | Needs typical specs/COAs, packing, HS codes from owner |
 | Category copy (200–400 words) + comparison tables | ⬜ | Data already in product records |
 | favicon.ico | ✅ | `app/favicon.ico` (16/32/48) |
-| WhatsApp button in mobile sticky bar | ✅ | `MobileQuoteBar` in `components/site-header.tsx` |
+| WhatsApp button in mobile sticky bar | ✅ | `MobileQuoteBar` in `components/layout/site-header.tsx` |
 | "Chemical trader in Gujarat" targeting | ✅ | Home title/H1/eyebrow, local section, featured FAQ, About/Contact/Export/Products titles |
-| Form: buyer type, port/Incoterm, file upload, marketing consent | ⬜ | `components/quote-form.tsx` + `app/api/enquiry/route.ts` schema |
-| Persistent lead store | ⬜ | `lib/logger.ts` writes to disk, which doesn't persist on Vercel |
+| Form: buyer type, port/Incoterm, file upload, marketing consent | ⬜ | `components/forms/quote-form.tsx` + `app/api/enquiry/route.ts` schema |
+| Persistent lead store | ⬜ | `lib/server/logger.ts` writes to disk, which doesn't persist on Vercel |
 
 ### Off-site & marketing
 | Item | Status |
@@ -121,17 +121,17 @@ Work top to bottom unless the user asks for something specific. Each workstream 
 
 ### W2 · Trust & consistency (P0)
 1. Ask the owner the open questions (bottom of this file). Do not proceed on blocked items without answers.
-2. Apply answers in `lib/site-config.ts` (tagline, shortDescription, address, `productPortfolio`, `exportCountries`, email) and in copy that repeats them (`app/page.tsx`, `app/about/page.tsx`, `components/site-footer.tsx`, `lib/faqs.ts`, `app/export/page.tsx`). Grep for the old strings to catch every instance.
+2. Apply answers in `lib/site-config.ts` (tagline, shortDescription, address, `productPortfolio`, `exportCountries`, email) and in copy that repeats them (`app/page.tsx`, `app/about/page.tsx`, `components/layout/site-footer.tsx`, `lib/content/faqs.ts`, `app/export/page.tsx`). Grep for the old strings to catch every instance.
 3. Domain email DNS at GoDaddy (Google Workspace example): MX `smtp.google.com`; SPF TXT `v=spf1 include:_spf.google.com ~all`; DKIM 2048-bit from Admin console; replace DMARC with `v=DMARC1; p=none; rua=mailto:dmarc@sheetalaromatics.com; fo=1`, move to `p=quarantine` after 2–4 clean weeks. Keep a **single** SPF record combining all senders (add Resend/newsletter includes as needed). Zoho alternative in seo-playbook.
 **Verify:** an email from sales@ to Gmail shows SPF=PASS and DKIM=PASS in "Show original"; grep shows no remaining "gmail.com" in public copy once switched.
 
 ### W3 · Technical fixes in this repo (P1)
 Follow `references/seo-playbook.md` §Technical for code. Summary:
 1. Delete `app/products/loading.tsx`; if `/products` uses `useSearchParams`, wrap only that client component in `<Suspense fallback={null}>` and render the full product list on the server.
-2. Shilajit: create one product `shilajit-powder` in `lib/products-data.ts` with a grade table (3/5/7% fulvic acid), map its image in `lib/product-images.ts`, remove the three old entries, add redirects for `/products/ayurvedic-products/shilajit-powder-{3,5,7}` in `next.config.mjs`.
+2. Shilajit: create one product `shilajit-powder` in `lib/catalogue/products/` with a grade table (3/5/7% fulvic acid), map its image in `lib/catalogue/images.ts`, remove the three old entries, add redirects for `/products/ayurvedic-products/shilajit-powder-{3,5,7}` in `next.config.mjs`.
 3. Add optional fields to the `Product` interface: `madeInHouse?: boolean`, `hsCode?`, `assay?`, `packing?`, `grades?`, `faqs?: {q, a}[]`; render them on the product page and in `productSchema` (`additionalProperty`, `manufacturer` only when `madeInHouse`). Add FAQPage schema only from real FAQs.
 4. favicon, sticky-bar WhatsApp, form fields + consent checkbox (store consent with the enquiry), Consent Mode v2.
-**Verify after every change:** `npx tsc --noEmit`, `npm run build`, then on the production build: every sitemap URL returns 200, one H1, self-canonical, unique titles, JSON-LD parses, no broken internal links (the crawl approach in `docs/SEO-REPORT.md` §5). For `/products`: `curl -s <url>/products | grep -o 'href="/products/[a-z-]*/[a-z0-9-]*"' | sort -u | wc -l` ≥ number of products.
+**Verify after every change:** `npx tsc --noEmit`, `npm run build`, then on the production build: every sitemap URL returns 200, one H1, self-canonical, unique titles, JSON-LD parses, no broken internal links (the crawl approach in `docs/reports/SEO-REPORT.md` §5). For `/products`: `curl -s <url>/products | grep -o 'href="/products/[a-z-]*/[a-z0-9-]*"' | sort -u | wc -l` ≥ number of products.
 
 ### W4 · Product-page upgrades (P1, the biggest on-page lever)
 1. Get from the owner, per priority product: typical COA values, grades supplied, packing, HS code, UN number/class if DG, shelf life, sample size, documents available.
@@ -142,7 +142,7 @@ Follow `references/seo-playbook.md` §Technical for code. Summary:
 
 ### W5 · Content (P1)
 1. Publish the 12-article calendar in seo-playbook §Content calendar (≈1/week). Each: written or reviewed by someone who knows the chemistry, real numbers, links to 3–5 product pages in the body, author byline (a partner) and "last reviewed" date.
-2. Add guides in `lib/guides.ts` (same shape as existing entries); they appear in the sitemap, nav (Resources menu) and industry pages automatically. Update `dateModified` when edited.
+2. Add guides in `lib/content/guides.ts` (same shape as existing entries); they appear in the sitemap, nav (Resources menu) and industry pages automatically. Update `dateModified` when edited.
 **Verify:** build passes; the guide's `relatedProducts` slugs exist; title + brand ≤ ~65 characters; description ≤ 158.
 
 ### W6 · Listings, entity & backlinks (P1)

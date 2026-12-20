@@ -5,24 +5,24 @@ import { notFound } from "next/navigation"
 import { ArrowRight, BookOpen, FileText, Info, MessageCircle, Package, Phone, TriangleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { FaqList } from "@/components/faq-list"
-import { Container, DataRow, Section } from "@/components/layout-primitives"
-import { MolecularFormula } from "@/components/product-visual"
-import { ProductImage } from "@/components/product-image"
-import { ProductCard } from "@/components/product-card"
-import { QuoteForm } from "@/components/quote-form"
-import { TrackViewItem } from "@/components/track-view-item"
-import { TrustPoints } from "@/components/trust-points"
-import { EmailEnquiryButton } from "@/components/email-enquiry-button"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FaqList } from "@/components/sections/faq-list"
+import { Container, DataRow, Section } from "@/components/layout/layout-primitives"
+import { MolecularFormula } from "@/components/product/product-visual"
+import { ProductImage } from "@/components/product/product-image"
+import { ProductCard } from "@/components/product/product-card"
+import { QuoteForm } from "@/components/forms/quote-form"
+import { TrackViewItem } from "@/components/analytics/track-view-item"
+import { TrustPoints } from "@/components/sections/trust-points"
+import { EmailEnquiryButton } from "@/components/forms/email-enquiry-button"
+import { JsonLd } from "@/components/seo/json-ld"
 import { BASE_URL, faqSchema, pageMetadata, productSchema } from "@/lib/seo"
 import { mailtoLink, productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
-import { productImageFor, productStructureFor } from "@/lib/product-images"
-import { categoryPalette } from "@/components/product-visual"
-import { industriesForProduct, industryHref } from "@/lib/industries"
-import { guidesForProduct } from "@/lib/guides"
-import { productFaqs, productOverview, productSections } from "@/lib/product-content"
+import { productImageFor, productStructureFor } from "@/lib/catalogue/images"
+import { categoryPalette } from "@/components/product/product-visual"
+import { industriesForProduct, industryHref } from "@/lib/content/industries"
+import { guidesForProduct } from "@/lib/content/guides"
+import { productFaqs, productOverview, productSections } from "@/lib/catalogue/content"
 import {
   allProducts,
   getCategory,
@@ -31,7 +31,7 @@ import {
   productSeoDescription,
   productSeoTitle,
   type Product,
-} from "@/lib/products-data"
+} from "@/lib/catalogue"
 
 type Params = Promise<{ category: string; slug: string }>
 

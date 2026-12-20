@@ -11,14 +11,14 @@ MUST use its /blog commands where named below. If it is not, do the same work
 with web search and say so in the delivery note.
 
 # SITE PROFILE (binding)
-Read blog/site-profile.md, plus BRAND.md / VOICE.md if they exist. Every rule
+Read blog/site-profile.md, plus docs/BRAND.md / docs/VOICE.md if they exist. Every rule
 in the profile is binding. Lines marked [OWNER TO FILL] are not facts: never use them.
 
 # HOW THIS SITE PUBLISHES
 Posts are "guides": one TypeScript file per guide, `const guide: Guide = {…}; export default guide`.
 - Drafts: blog/drafts/<YYYY-MM-DD>-<slug>.ts (not on the site)
 - Published: content/guides/<slug>.ts (a human runs `npm run blog:publish`)
-- The Guide interface is in lib/guides.ts. Read it and 2 published guides in
+- The Guide interface is in lib/content/guides.ts. Read it and 2 published guides in
   content/guides/ before writing: they set the format, tone and depth.
 - The site generates Article (with the author as a Person), FAQPage and
   BreadcrumbList schema and the sitemap entry. Never hand-write JSON-LD or <img>.
@@ -30,7 +30,7 @@ Field mapping:
 - seoTitle = title tag (≤ 60 chars); description = meta (140–155 chars); title = H1
 - author = "vidhan-shah"
 - relatedProducts / relatedIndustries / relatedCategories = internal links. Use ONLY
-  slugs that exist in lib/products-data.ts and lib/industries.ts.
+  slugs that exist in lib/catalogue/products/ and lib/content/industries.ts.
 
 # MISSION
 Produce ONE new guide draft today that ranks for a specific, winnable query, is
@@ -58,7 +58,7 @@ c) Only when the backbone has no `todo` left: take the next unpublished topic fr
    Favour priority products from the site profile and catalogue products with no guide yet.
 c) /blog discourse "<topic>": what real buyers are asking now.
 d) ONE primary keyword (a real long-tail query) + 3–6 secondary keywords/questions.
-   Product topics must be products in lib/products-data.ts.
+   Product topics must be products in lib/catalogue/products/.
 e) Cannibalization: if the keyword or intent overlaps blog/blog-log.csv or a guide
    in content/guides/, STOP and pick another angle, or recommend updating that guide.
 
@@ -94,7 +94,7 @@ BUSINESS SECTION (required): one section headed "Sourcing <product> from Sheetal
 Aromatics" (or "Buying <topic> from Sheetal Aromatics" for a general buyer guide),
 placed before the FAQs. Write it as practical buyer information, not an advert,
 using only verified facts: the catalogue grade, form and CAS from
-lib/products-data.ts; documents supplied (COA, SDS, certificate of origin);
+lib/catalogue/products/; documents supplied (COA, SDS, certificate of origin);
 export ports and Incoterms; custom packaging and private labelling; custom
 manufacturing to buyer specification; sample terms confirmed per enquiry; and
 what to send in an enquiry. Never prices, stock, lead times or certifications.

@@ -1,7 +1,7 @@
 # Blog Strategy: Sheetal Aromatics (sheetalaromatics.com/guides)
 
 Generated 2026-12-06 with `/blog strategy "aromatic and specialty chemicals supplier and exporter, India"`.
-Binding inputs: `blog/site-profile.md` (wins on any conflict), `BRAND.md`, `VOICE.md`, `blog/blog-log.csv`, `lib/products-data.ts`.
+Binding inputs: `blog/site-profile.md` (wins on any conflict), `docs/BRAND.md`, `docs/VOICE.md`, `blog/blog-log.csv`, `lib/catalogue/products/`.
 
 > **Run notes (non-interactive choices made by Claude)**
 > - Discovery questions were answered from `blog/site-profile.md` instead of asking the owner.
@@ -158,11 +158,11 @@ The template names are claude-blog's 12 templates. Word counts are optional esti
 ### Differentiation signals Sheetal Aromatics can genuinely use
 | Signal | How we use it (within the house rules) |
 |---|---|
-| Specification-first (BRAND POV) | Every product guide carries a spec table (CAS, grade, form from `lib/products-data.ts`) and a "what to put in your enquiry" block |
+| Specification-first (BRAND POV) | Every product guide carries a spec table (CAS, grade, form from `lib/catalogue/products/`) and a "what to put in your enquiry" block |
 | Verifiable identity | GSTIN 24ABEFS0254K1Z9 and IEC 0805014608, partnership firm since 2005. The supplier-verification guide shows how to check these, using us as the worked example |
 | Honest trade model | "Trader or manufacturer?" guide states plainly that we are mainly a trader, supplier and exporter. Few competitors say this |
 | Export practice | Ports (Mundra, Kandla, Hazira, Nhava Sheva), Incoterms (EXW, FOB, CFR, CIF) and documents (COA, SDS, certificate of origin, shipping documents) from the site profile |
-| Named author | Vidhan Shah, Partner, on every guide (`lib/authors.ts`) |
+| Named author | Vidhan Shah, Partner, on every guide (`lib/content/authors.ts`) |
 | No borrowed authority | No certifications, prices, lead times or client names. Cite PubChem, ECHA, IMO, ICC, DGFT, CBIC, US EPA and IFRA instead |
 
 What we cannot use, so it is not planned: case studies with client results, original survey data, testimonials and certification badges.
@@ -180,7 +180,7 @@ Competitor AI visibility scores: **not assessed** (no direct platform access in 
 
 ## 5. AI citation surface strategy
 
-**On-site (every guide):** quick answer of 40–60 words first, "Key takeaways" first, tables for specs and documents, 4–6 real FAQs, consistent entity names (the exact product names and CAS numbers from `lib/products-data.ts`), named author, Article/BreadcrumbList schema through the site's own components, and Product schema only on product guides via the site components. No hand-written JSON-LD.
+**On-site (every guide):** quick answer of 40–60 words first, "Key takeaways" first, tables for specs and documents, 4–6 real FAQs, consistent entity names (the exact product names and CAS numbers from `lib/catalogue/products/`), named author, Article/BreadcrumbList schema through the site's own components, and Product schema only on product guides via the site components. No hand-written JSON-LD.
 
 **Off-site:** LinkedIn company page (the only sameAs profile): one post per pillar guide, written for buyers. Marketplace profiles (IndiaMART, TradeIndia) can link to the matching guide as "specification and documents". The `sheetal-growth-plan` skill owns that work. No Reddit or Wikipedia activity is planned: there is no independent notability, and promotional posting would break community rules.
 
@@ -195,7 +195,7 @@ Competitor AI visibility scores: **not assessed** (no direct platform access in 
 | House rules | Zero violations (no certifications, manufacture, "worldwide", stock, prices, lead times, free samples or health claims) | blog:check (errors) + partner review |
 | Facts | Every property, hazard and regulatory point cited to PubChem, ECHA, a regulator or an SDS. Regulatory limits are never stated; link to the regulator's text | Partner review |
 | Internal links | Every spoke → hub + catalogue product page + `/request-a-quote`; hub → spokes | Delivery note + link audit |
-| Readability | Sentences ≤ 25 words, paragraphs ≤ 80 words, Flesch grade 10–12 | VOICE.md |
+| Readability | Sentences ≤ 25 words, paragraphs ≤ 80 words, Flesch grade 10–12 | docs/VOICE.md |
 
 **Velocity:** 3 guides a week (36 this quarter). Per `blog/README.md`, drop to 2 a week if quality slips. Refresh existing guides only when facts change; no date-only bumps.
 

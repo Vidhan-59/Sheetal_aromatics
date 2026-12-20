@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { LegalPage } from "@/components/legal-page"
+import { LegalPage } from "@/components/layout/legal-page"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig } from "@/lib/site-config"
 import {
@@ -9,10 +9,10 @@ import {
   consentEnabled,
   gaEnabled,
   metaEnabled,
-} from "@/lib/analytics"
+} from "@/lib/tracking/analytics"
 
 /*
- * Every statement here follows the tools actually configured (lib/analytics.ts),
+ * Every statement here follows the tools actually configured (lib/tracking/analytics.ts),
  * so the policy changes by itself when the Meta Pixel ID is added or removed.
  */
 const description = metaEnabled

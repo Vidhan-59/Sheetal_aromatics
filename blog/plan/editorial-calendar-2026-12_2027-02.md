@@ -1,7 +1,7 @@
 # Quarterly Editorial Plan: Dec 2026 – Feb 2027 (sheetalaromatics.com/guides)
 
 Generated 2026-12-06 with `/blog calendar quarterly "aromatic and specialty chemicals export"`.
-Inputs: `blog/plan/strategy.md`, `blog/plan/cluster/cluster-plan.md`, `blog/site-profile.md`, `BRAND.md`, `VOICE.md`, `blog/blog-log.csv`, `lib/products-data.ts`.
+Inputs: `blog/plan/strategy.md`, `blog/plan/cluster/cluster-plan.md`, `blog/site-profile.md`, `docs/BRAND.md`, `docs/VOICE.md`, `blog/blog-log.csv`, `lib/catalogue/products/`.
 
 **How `/blog-post` uses this file:** on each Mon, Wed or Fri, take the row with today's date (India time). If it is already `published` in `blog/blog-log.csv`, or it fails review, take the next `planned` row of the same funnel stage or a reserve topic. Mon = bottom, Wed = middle, Fri = top or pillar.
 
@@ -21,7 +21,7 @@ Inputs: `blog/plan/strategy.md`, `blog/plan/cluster/cluster-plan.md`, `blog/site
 - Templates: product-review used as a supplier brief (11), faq-knowledge (9), comparison (8), how-to-guide (5), pillar-page (3)
 - Priority products first (owner-approved): Selenium Metal Powder, Diphenyl Acetonitrile, TEBAC and TBAB all get their bottom-of-funnel guide in December
 
-**Column key.** *Cluster*: strategy pillar (P1 Sourcing, P2 Documents & DG, P3 PTC & pharma intermediates, P4 Metals & specialty, P5 Aroma, essential oils & food), plus the cluster-plan ID where there is one. *Products*: slugs from `lib/products-data.ts`. Link to `/products/<category>/<slug>`. *Guides*: existing published guides to link to: `import` = importing-chemicals-from-india, `quote` = chemical-quotation-checklist, `ptc` = phase-transfer-catalysts-selection-guide, `food` = food-preservatives-guide. Every guide also links to `/request-a-quote`. Links to guides from this calendar are added only once those guides are live.
+**Column key.** *Cluster*: strategy pillar (P1 Sourcing, P2 Documents & DG, P3 PTC & pharma intermediates, P4 Metals & specialty, P5 Aroma, essential oils & food), plus the cluster-plan ID where there is one. *Products*: slugs from `lib/catalogue/products/`. Link to `/products/<category>/<slug>`. *Guides*: existing published guides to link to: `import` = importing-chemicals-from-india, `quote` = chemical-quotation-checklist, `ptc` = phase-transfer-catalysts-selection-guide, `food` = food-preservatives-guide. Every guide also links to `/request-a-quote`. Links to guides from this calendar are added only once those guides are live.
 
 ---
 
@@ -129,7 +129,7 @@ Inputs: `blog/plan/strategy.md`, `blog/plan/cluster/cluster-plan.md`, `blog/site
 
 ## Writer notes per topic (binding with the site profile)
 
-- **#1, #8, #21 Selenium:** grade, form and CAS come only from `lib/products-data.ts` (99.9%, powder, CAS 7782-49-2). Hazard class, UN number and packing group come only from a cited SDS, ECHA or PubChem entry; the catalogue states none. Applications are limited to those listed (glass, electronics, metallurgy, laboratory) plus cited sources. The proven export sale may be mentioned only in the general form the site profile allows ("exports to 5+ countries"). Name no buyer and no country except Iran, and only where genuinely relevant.
+- **#1, #8, #21 Selenium:** grade, form and CAS come only from `lib/catalogue/products/` (99.9%, powder, CAS 7782-49-2). Hazard class, UN number and packing group come only from a cited SDS, ECHA or PubChem entry; the catalogue states none. Applications are limited to those listed (glass, electronics, metallurgy, laboratory) plus cited sources. The proven export sale may be mentioned only in the general form the site profile allows ("exports to 5+ countries"). Name no buyer and no country except Iran, and only where genuinely relevant.
 - **#4, #6 Diphenyl Acetonitrile:** before drafting, check the product's status on precursor-control lists from primary sources (INCB, India's NDPS framework, the destination's rules). Never describe a synthesis route to a controlled substance. Emphasise COA, SDS, end-use declaration and documents.
 - **#3, #9, #35, R1 dangerous goods:** cite the IMO (IMDG Code) and the SDS. Give no packing-instruction values or limits as our own claim. Name the regulation and link to it.
 - **#5 CFR vs CIF:** cite ICC Incoterms 2020. Mention only our ports and terms (Mundra, Kandla, Hazira, Nhava Sheva; EXW, FOB, CFR, CIF). Give no transit times. Keep it distinct from the `import` guide's FOB vs CIF FAQ.
@@ -172,7 +172,7 @@ Inputs: `blog/plan/strategy.md`, `blog/plan/cluster/cluster-plan.md`, `blog/site
 | #36 (TSCA) | EPA changes TSCA import certification rules | US EPA | High when triggered | Vidhan Shah |
 | #12, #24 (HS, CoO) | Tariff or certificate-of-origin procedure changes | CBIC, DGFT | Medium | Vidhan Shah |
 | #4, #6 (Diphenyl Acetonitrile) | Change to any precursor-control list covering CAS 86-29-3 | INCB, national lists | High when triggered | Vidhan Shah |
-| All product guides | Catalogue data changes (grade, CAS, slug) in `lib/products-data.ts` | Git diff of products-data | Medium | Vidhan Shah |
+| All product guides | Catalogue data changes (grade, CAS, slug) in `lib/catalogue/products/` | Git diff of products-data | Medium | Vidhan Shah |
 
 Change `dateModified` only after a substantive change. Next quarter, run `/blog decay` once two GSC exports exist.
 

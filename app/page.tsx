@@ -3,18 +3,18 @@ import Link from "next/link"
 import { ArrowRight, FileText, Globe2, Package, PackageSearch, ShieldCheck, Tags } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Container, Eyebrow, Section, SectionHeading } from "@/components/layout-primitives"
-import { Reveal } from "@/components/reveal"
-import { ProductImage } from "@/components/product-image"
-import { MolecularField } from "@/components/molecular-field"
-import { QualityLabVideo, SiteImage } from "@/components/site-media"
-import { CtaBand } from "@/components/cta-band"
-import { FaqList } from "@/components/faq-list"
-import { JsonLd } from "@/components/json-ld"
+import { Container, Eyebrow, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Reveal } from "@/components/layout/reveal"
+import { ProductImage } from "@/components/product/product-image"
+import { MolecularField } from "@/components/sections/molecular-field"
+import { QualityLabVideo, SiteImage } from "@/components/sections/site-media"
+import { CtaBand } from "@/components/sections/cta-band"
+import { FaqList } from "@/components/sections/faq-list"
+import { JsonLd } from "@/components/seo/json-ld"
 import { pageMetadata, localBusinessSchema } from "@/lib/seo"
-import { industries, industryHref } from "@/lib/industries"
+import { industries, industryHref } from "@/lib/content/industries"
 import { siteConfig, yearsOfExperience } from "@/lib/site-config"
-import { featuredFaqs } from "@/lib/faqs"
+import { featuredFaqs } from "@/lib/content/faqs"
 import { pluralize } from "@/lib/utils"
 import {
   categoryCover,
@@ -22,7 +22,7 @@ import {
   getProductBySlug,
   productCategories,
   productsDatabase,
-} from "@/lib/products-data"
+} from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Supplier & Exporter, India | Sheetal Aromatics",

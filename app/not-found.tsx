@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Container, Section } from "@/components/layout-primitives"
-import { productCategories } from "@/lib/products-data"
+import { Container, Section } from "@/components/layout/layout-primitives"
+import { productCategories } from "@/lib/catalogue"
 
 export const metadata = {
   title: "Page not found",

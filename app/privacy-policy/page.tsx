@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
-import { LegalPage } from "@/components/legal-page"
+import { LegalPage } from "@/components/layout/legal-page"
 import { pageMetadata } from "@/lib/seo"
 import { addressSingleLine, siteConfig } from "@/lib/site-config"
-import { analyticsEnabled, analyticsToolNames, clarityEnabled, consentEnabled, gaEnabled, metaEnabled } from "@/lib/analytics"
+import { analyticsEnabled, analyticsToolNames, clarityEnabled, consentEnabled, gaEnabled, metaEnabled } from "@/lib/tracking/analytics"
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",

@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout-primitives"
-import { FaqList } from "@/components/faq-list"
-import { CtaBand } from "@/components/cta-band"
-import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { FaqList } from "@/components/sections/faq-list"
+import { CtaBand } from "@/components/sections/cta-band"
+import { JsonLd } from "@/components/seo/json-ld"
 import { faqSchema, pageMetadata } from "@/lib/seo"
-import { faqs } from "@/lib/faqs"
+import { faqs } from "@/lib/content/faqs"
 
 export const metadata: Metadata = pageMetadata({
   title: "Buyer FAQs | Enquiries, Specs & Export",

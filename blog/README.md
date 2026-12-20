@@ -18,7 +18,7 @@ Guides are TypeScript files, one per guide:
 | `blog/plan/` (other files) | Plugin output: strategy, cluster plan and map, dated calendar Dec 2026 to Feb 2027. Fills slots after the backbone |
 | `blog/blog-log.csv` | Every guide and its primary keyword (prevents repeats and cannibalization) |
 | `.claude/commands/blog-post.md` | The Master Prompt, run as `/blog-post` |
-| `lib/authors.ts` | Bylines (Vidhan Shah by default), shown on the page and in the Article schema |
+| `lib/content/authors.ts` | Bylines (Vidhan Shah by default), shown on the page and in the Article schema |
 
 ## Commands
 

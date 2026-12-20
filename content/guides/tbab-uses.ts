@@ -1,4 +1,4 @@
-import type { Guide } from "@/lib/guides"
+import type { Guide } from "@/lib/content/guides"
 
 /**
  * DRAFT. Not on the site until published with: npm run blog:publish -- tbab-uses

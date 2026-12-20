@@ -19,7 +19,7 @@ const today = todayIST()
 const file = path.join(DRAFTS_DIR, `${today}-${slug}.ts`)
 if (fs.existsSync(file)) fail(`${rel(file)} already exists.`)
 
-const template = `import type { Guide } from "@/lib/guides"
+const template = `import type { Guide } from "@/lib/content/guides"
 
 /**
  * DRAFT. Not on the site until published with: npm run blog:publish -- ${slug}
@@ -54,7 +54,7 @@ const guide: Guide = {
       paragraphs: ["[TODO start with a 1–2 sentence direct answer, then explain]"],
     },
     {
-      /** Required (business anchor rule): verified facts only. Grade/CAS from lib/products-data.ts, documents, ports, Incoterms, packing, samples per enquiry. */
+      /** Required (business anchor rule): verified facts only. Grade/CAS from lib/catalogue/products/, documents, ports, Incoterms, packing, samples per enquiry. */
       heading: "Sourcing [TODO product] from Sheetal Aromatics",
       paragraphs: ["[TODO practical buyer information, then the CTA]"],
     },

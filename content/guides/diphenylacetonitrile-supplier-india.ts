@@ -1,4 +1,4 @@
-import type { Guide } from "@/lib/guides"
+import type { Guide } from "@/lib/content/guides"
 
 const guide: Guide = {
   slug: "diphenylacetonitrile-supplier-india",

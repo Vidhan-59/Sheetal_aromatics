@@ -4,14 +4,14 @@
  *   npx tsx scripts/add-product-images.mts <manifest.json>
  *
  * The manifest is a JSON array of { slug, file, alt, generator }:
- *   - slug:      product slug from lib/products-data.ts
+ *   - slug:      product slug from lib/catalogue/products/
  *   - file:      path to the source image (any size; cropped to 4:3)
  *   - alt:       what the image shows, e.g. "White crystalline powder in a glass petri dish"
  *   - generator: e.g. "Figma AI" or "Canva AI"
  *
  * For each entry it writes public/images/products/<slug>.webp (1200×900),
  * <slug>-800.webp (800×600), <slug>-600.webp (600×450) and og/<slug>.jpg (600×450), then replaces the
- * product's entry in lib/product-images.ts with a "generated" image. The
+ * product's entry in lib/catalogue/images.ts with a "generated" image. The
  * chemical structure stays available through `productStructures`.
  * Finally it removes the product from scripts/product-image-queue.json.
  */
@@ -34,7 +34,7 @@ if (!manifestPath) {
 
 const entries: Entry[] = JSON.parse(readFileSync(manifestPath, "utf8"))
 const OUT = "public/images/products"
-const IMAGES_TS = "lib/product-images.ts"
+const IMAGES_TS = "lib/catalogue/images.ts"
 // Normalise line endings: the file may have CRLF after a Windows checkout.
 let ts = readFileSync(IMAGES_TS, "utf8").replace(/\r\n/g, "\n")
 
@@ -68,7 +68,7 @@ for (const e of entries) {
   const mapStart = ts.indexOf("export const productImages")
   // Keep the last entry's trailing newline inside the map so the patterns below match it too.
   const mapEnd = ts.indexOf("\n}\n", mapStart) + 1
-  if (mapStart < 0 || mapEnd < 1) throw new Error("Could not find the productImages map in lib/product-images.ts")
+  if (mapStart < 0 || mapEnd < 1) throw new Error("Could not find the productImages map in lib/catalogue/images.ts")
   const before = ts.slice(0, mapStart)
   let map = ts.slice(mapStart, mapEnd)
   const after = ts.slice(mapEnd)

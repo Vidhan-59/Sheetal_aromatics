@@ -4,10 +4,10 @@ import nodemailer from "nodemailer"
 import { Resend } from "resend"
 
 import { addressLines, productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
-import { logEnquiry } from "@/lib/logger"
-import { clientKey, createLimiter, sameSiteRequest } from "@/lib/request-guard"
-import { describeTouch } from "@/lib/attribution"
-import { fbcFromClickId, metaCookies, sendCapiEvent } from "@/lib/meta-capi"
+import { logEnquiry } from "@/lib/server/logger"
+import { clientKey, createLimiter, sameSiteRequest } from "@/lib/server/request-guard"
+import { describeTouch } from "@/lib/tracking/attribution"
+import { fbcFromClickId, metaCookies, sendCapiEvent } from "@/lib/tracking/meta-capi"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -58,7 +58,7 @@ const enquirySchema = z
   website: z.string().max(500).optional(),
   /** Milliseconds the form was on screen before submission. */
   elapsed: z.number().int().nonnegative().optional(),
-  /** First- and last-touch campaign data captured in the browser (lib/attribution.ts). */
+  /** First- and last-touch campaign data captured in the browser (lib/tracking/attribution.ts). */
   attribution: z
     .object({ first: touchSchema.optional(), last: touchSchema.optional() })
     .optional(),
@@ -97,7 +97,7 @@ type Enquiry = z.infer<typeof enquirySchema>
 
 /* ------------------------------ Rate limiting ---------------------------- */
 
-/** Submissions per client IP (best-effort; see lib/request-guard.ts). */
+/** Submissions per client IP (best-effort; see lib/server/request-guard.ts). */
 const rateLimited = createLimiter(5, 10 * 60 * 1000)
 /**
  * Acknowledgement emails per recipient address, so the form cannot be used to

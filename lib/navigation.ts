@@ -4,9 +4,9 @@
  * Used by the desktop mega menus and the mobile drawer.
  */
 
-import { countByCategory, getProductBySlug, productCategories, productHref, productsDatabase } from "@/lib/products-data"
-import { industries, industryHref } from "@/lib/industries"
-import { guides } from "@/lib/guides"
+import { countByCategory, getProductBySlug, productCategories, productHref, productsDatabase } from "@/lib/catalogue"
+import { industries, industryHref } from "@/lib/content/industries"
+import { guides } from "@/lib/content/guides"
 
 export interface NavItem {
   label: string

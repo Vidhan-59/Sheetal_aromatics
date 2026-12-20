@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 import { siteConfig, yearsOfExperience } from "@/lib/site-config"
-import { productCategories } from "@/lib/products-data"
+import { productCategories } from "@/lib/catalogue"
 
 export const runtime = "nodejs"
 export const alt = `${siteConfig.name} — chemical and natural product supplier and exporter, Ahmedabad, India`
