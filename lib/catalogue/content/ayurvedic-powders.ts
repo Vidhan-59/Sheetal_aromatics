@@ -190,7 +190,7 @@ export const ayurvedicPowdersContent: ProductContentMap = {
       {
         question: "Is whole dried ginger also available?",
         answer:
-          "Yes. Whole dried ginger is listed as Sunth (Ginger) in our Herbs & Raw Materials range, for buyers who grind in-house, prefer to inspect whole rhizome before processing, or use it as extraction feedstock. The powder suits spice blenders and formulators who want material ready to use.",
+          "Yes. Whole dried ginger is listed as Sunth (Dry Ginger) in our Herbs & Raw Materials range, for buyers who grind in-house, prefer to inspect whole rhizome before processing, or use it as extraction feedstock. The powder suits spice blenders and formulators who want material ready to use.",
       },
       {
         question: "What do food and spice buyers specify for sunth powder?",

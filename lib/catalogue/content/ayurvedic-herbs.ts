@@ -275,7 +275,7 @@ export const ayurvedicHerbsContent: ProductContentMap = {
       {
         question: "How is long pepper used in manufacturing?",
         answer:
-          "Ayurvedic formulation manufacturers use the dried spikes as an ingredient, for example in Trikatu, the classical blend of long pepper, black pepper and dry ginger. Spice traders and blenders use long pepper in spice mixes, and extraction units use it as feedstock for extracts assayed for piperine. Dry ginger is listed separately in our catalogue as Sunth (Ginger).",
+          "Ayurvedic formulation manufacturers use the dried spikes as an ingredient, for example in Trikatu, the classical blend of long pepper, black pepper and dry ginger. Spice traders and blenders use long pepper in spice mixes, and extraction units use it as feedstock for extracts assayed for piperine. Dry ginger is listed separately in our catalogue as Sunth (Dry Ginger).",
       },
       {
         question: "How should Lindi Pepper be stored?",
@@ -287,12 +287,22 @@ export const ayurvedicHerbsContent: ProductContentMap = {
 
   "sunth-ginger": {
     overview:
-      "Sunth, also spelled Sonth, is dried ginger: the rhizome of Zingiber officinale, family Zingiberaceae, known in Sanskrit as Shunthi. Fresh rhizomes are either peeled or left unpeeled before drying, and the trade distinguishes these grades. Buyers include Ayurvedic formulation manufacturers, the spice and food industry and extraction units. When requesting a quote, state whole or cut rhizome, peeled or unpeeled, bleached or unbleached, the quantity and your limits for moisture, foreign matter, total ash and acid-insoluble ash. Spice and extraction buyers often add volatile oil content and heavy metal, microbial and pesticide limits. Sunth Powder is listed separately.",
+      "Sunth is whole dry ginger: the dried rhizome of Zingiber officinale, family Zingiberaceae. The same material is traded as sonth, saunth or soonth, as sukhi adrak (Hindi for dry ginger) and, in Sanskrit, as Shunthi. Sheetal Aromatics supplies it as whole dried rhizomes, the 'fingers' shown in the photographs of our material, to spice and masala manufacturers, food and beverage processors, oleoresin and extract units and Ayurvedic formulation manufacturers, in India and for export. Fresh rhizomes are either peeled or left unpeeled before drying, and the trade distinguishes these grades, as well as bleached and unbleached material. When requesting a quote, state whole or cut rhizome, peeled or unpeeled, bleached or unbleached, the quantity and your limits for moisture, foreign matter, total ash and acid-insoluble ash. Spice and extraction buyers often add volatile oil content and heavy metal, microbial and pesticide limits. The milled form is listed separately as Sunth Powder.",
     faqs: [
       {
         question: "What is the difference between Sunth and fresh ginger?",
         answer:
           "Sunth is the same plant, Zingiber officinale, but sold as the dried rhizome rather than the fresh one. Drying removes most of the water, so the product is lighter, keeps longer and is easier to mill. The Hindi names Sunth and Sonth, the Sanskrit name Shunthi and the English name dry ginger all refer to this dried material.",
+      },
+      {
+        question: "Are sunth, sonth, saunth and sukhi adrak the same product?",
+        answer:
+          "Yes. They are regional spellings and names for the same dried ginger rhizome: sunth and sonth (also written saunth or soonth) in Hindi and Gujarati trade, sukhi adrak meaning 'dry ginger' in Hindi, and Shunthi in Sanskrit texts. In international trade it is called dry ginger or dried ginger.",
+      },
+      {
+        question: "What is the HS code for whole dry ginger?",
+        answer:
+          "Whole dry ginger falls under HS heading 0910.11, ginger neither crushed nor ground; ground ginger falls under 0910.12. The national tariff line, for example the Indian ITC (HS) eight-digit code, is confirmed for each shipment.",
       },
       {
         question: "What should I specify when buying Sunth?",

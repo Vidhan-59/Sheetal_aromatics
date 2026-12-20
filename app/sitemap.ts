@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { BASE_URL, productImageUrl } from "@/lib/seo"
+import { BASE_URL, productImageUrls } from "@/lib/seo"
 import { productCategories, productsDatabase } from "@/lib/catalogue"
 import { industries } from "@/lib/content/industries"
 import { guides } from "@/lib/content/guides"
@@ -39,12 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const productPages: MetadataRoute.Sitemap = productsDatabase.map((product) => {
-    const image = productImageUrl(product)
+    const images = productImageUrls(product)
     return {
       url: `${BASE_URL}/products/${product.category}/${product.slug}`,
       ...(product.updated ? { lastModified: new Date(product.updated) } : {}),
       // Image sitemap entry, so product photos and structures are discoverable in Google Images.
-      ...(image ? { images: [image] } : {}),
+      ...(images.length ? { images } : {}),
     }
   })
 

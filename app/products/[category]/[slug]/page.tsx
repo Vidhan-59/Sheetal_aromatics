@@ -102,13 +102,51 @@ function KeyFactsTable({ product }: { product: Product }) {
   )
 }
 
+/** Further own photographs of the material, as thumbnails linking to the full-size image. */
+function MorePhotos({ product }: { product: Product }) {
+  const image = productImageFor(product.slug)
+  if (image?.kind !== "own" || !image.more?.length) return null
+  return (
+    <div className="grid grid-cols-3 gap-2 border-t border-border bg-card p-2">
+      {image.more.map((photo) => (
+        <a
+          key={photo.src}
+          href={photo.src}
+          target="_blank"
+          rel="noopener"
+          className="relative block aspect-[4/3] overflow-hidden rounded-sm border border-border"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- static WebP renditions, sized by srcSet */}
+          <img
+            src={photo.src.replace(/\.webp$/, "-600.webp")}
+            srcSet={`${photo.src.replace(/\.webp$/, "-600.webp")} 600w, ${photo.src.replace(/\.webp$/, "-800.webp")} 800w`}
+            sizes="200px"
+            alt={photo.alt}
+            width={600}
+            height={450}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </a>
+      ))}
+    </div>
+  )
+}
+
 /** States what the image is and credits it, as the photo licences require. */
 function ImageCaption({ product }: { product: Product }) {
   const image = productImageFor(product.slug)
   const link = "underline underline-offset-2 hover:text-foreground"
 
   if (image?.kind === "own") {
-    return <>Photo: {image.alt}. Material supplied by {siteConfig.name}; appearance can vary from lot to lot.</>
+    return (
+      <>
+        Photo{image.more?.length ? "s" : ""}: {image.alt}
+        {image.more?.length ? `; ${image.more.map((p) => p.alt.charAt(0).toLowerCase() + p.alt.slice(1)).join("; ")}` : ""}. Material
+        supplied by {siteConfig.name}; appearance can vary from lot to lot.
+      </>
+    )
   }
 
   if (image?.kind === "photo") {
@@ -387,6 +425,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                   </span>
                 )}
               </div>
+              <MorePhotos product={product} />
               <figcaption className="border-t border-border bg-card px-4 py-2.5 text-[11px] leading-relaxed text-muted-foreground">
                 <ImageCaption product={product} />
               </figcaption>

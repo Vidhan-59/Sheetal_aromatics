@@ -53,7 +53,13 @@ export type ProductImage =
   | (RasterImage & { kind: "photo"; representative?: boolean; credit: PhotoCredit })
   | (RasterImage & { kind: "generated"; generator: string })
   /** The company's own photograph of material it supplies (supplied by the owner). */
-  | (RasterImage & { kind: "own" })
+  | (RasterImage & { kind: "own"; more?: OwnPhoto[] })
+
+/** A further own photograph of the same material: 1200×900 WebP plus `-800` / `-600` renditions. */
+export interface OwnPhoto {
+  src: string
+  alt: string
+}
 
 export const productImages: Record<string, ProductImage> = {
   "2-2-diphenyl-4-bromo-butyronitrile": {
@@ -811,18 +817,19 @@ export const productImages: Record<string, ProductImage> = {
     alt: "Clear colourless viscous liquid pouring between glass beakers",
     generator: "Canva AI",
   },
+  // Owner's photographs of the material (20 Dec 2026), sides extended with a blurred copy to fit 4:3.
   "sunth-ginger": {
-    kind: "photo",
+    kind: "own",
     src: "/images/products/sunth-ginger.webp",
     srcSmall: "/images/products/sunth-ginger-600.webp",
     og: "/images/products/og/sunth-ginger.jpg",
-    alt: "Dried ginger (sonth) rhizomes in a glass bowl with ginger powder",
-    credit: {
-      author: "Piyush Kothari",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Dry_Ginger_1.jpg",
-    },
+    alt: "A handful of whole dry ginger (sunth) rhizomes over a lot spread out to dry – Sheetal Aromatics",
+    more: [
+      {
+        src: "/images/products/sunth-ginger-2.webp",
+        alt: "Close view of whole dry ginger (sonth) fingers held in the hand",
+      },
+    ],
   },
   "sunth-powder": {
     kind: "photo",

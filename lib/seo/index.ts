@@ -356,18 +356,20 @@ export function productImageSchema(product: Product) {
   }
 
   if (image.kind === "own") {
-    // The company's own photograph of material it supplies.
-    return {
+    // The company's own photographs of material it supplies.
+    const photo = (src: string, caption: string) => ({
       "@type": "ImageObject",
-      contentUrl: `${BASE_URL}${image.src}`,
-      url: `${BASE_URL}${image.src}`,
+      contentUrl: `${BASE_URL}${src}`,
+      url: `${BASE_URL}${src}`,
       encodingFormat: "image/webp",
       width: 1200,
       height: 900,
-      caption: productImageAlt(product, image),
+      caption,
       description: `Photograph of ${product.name} supplied by ${siteConfig.name}.`,
       ...ownImageRights,
-    }
+    })
+    const main = photo(image.src, productImageAlt(product, image))
+    return image.more?.length ? [main, ...image.more.map((p) => photo(p.src, p.alt))] : main
   }
 
   if (image.kind === "generated") {
@@ -401,10 +403,12 @@ export function productImageSchema(product: Product) {
   }
 }
 
-/** Absolute URL of a product's primary image, for sitemaps and share metadata. */
-export function productImageUrl(product: Product): string | undefined {
+/** Absolute URLs of every image on a product page (primary first), for the image sitemap. */
+export function productImageUrls(product: Product): string[] {
   const image = productImageFor(product.slug)
-  return image ? `${BASE_URL}${image.src}` : undefined
+  if (!image) return []
+  const more = image.kind === "own" ? (image.more ?? []).map((p) => `${BASE_URL}${p.src}`) : []
+  return [`${BASE_URL}${image.src}`, ...more]
 }
 
 /**
