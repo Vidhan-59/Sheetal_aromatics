@@ -13,6 +13,7 @@ import guide_ashwagandha_powder_bulk_supplier from "./ashwagandha-powder-bulk-su
 import guide_herbal_powder_specification from "./herbal-powder-specification"
 import guide_shilajit_powder_fulvic_acid from "./shilajit-powder-fulvic-acid"
 import guide_lemongrass_oil_specification from "./lemongrass-oil-specification"
+import guide_clove_leaf_oil_vs_clove_bud_oil from "./clove-leaf-oil-vs-clove-bud-oil"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -26,4 +27,5 @@ export const publishedGuides: Guide[] = [
   guide_herbal_powder_specification,
   guide_shilajit_powder_fulvic_acid,
   guide_lemongrass_oil_specification,
+  guide_clove_leaf_oil_vs_clove_bud_oil,
 ]
