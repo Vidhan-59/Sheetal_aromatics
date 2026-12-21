@@ -61,6 +61,10 @@ export default async function CategoryPage({ params }: { params: Params }) {
   const others = productCategories.filter((c) => c.slug !== category.slug)
   const categoryGuides = guidesForCategory(category.slug)
   const botanicals = products.filter((p) => p.botanicalName)
+  // Buyers search abbreviations (TBAB, TEBAC): show the first one listed, as the product page title does.
+  const abbreviation = (p: (typeof products)[number]) =>
+    p.synonyms?.find((s) => /^[A-Z][A-Z0-9-]{1,7}$/.test(s) && !p.name.includes(s))
+  const showAbbreviations = products.some((p) => abbreviation(p))
 
   return (
     <>
@@ -122,6 +126,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
                 <thead>
                   <tr className="border-b border-border text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     <th scope="col" className="px-4 py-2.5 font-medium">Product</th>
+                    {showAbbreviations && <th scope="col" className="px-4 py-2.5 font-medium">Abbreviation</th>}
                     <th scope="col" className="px-4 py-2.5 font-medium">CAS number</th>
                     <th scope="col" className="px-4 py-2.5 font-medium">Formula</th>
                     <th scope="col" className="px-4 py-2.5 font-medium">Form</th>
@@ -135,6 +140,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
                           {product.name}
                         </Link>
                       </th>
+                      {showAbbreviations && <td className="px-4 py-2.5 font-mono text-xs">{abbreviation(product) ?? "—"}</td>}
                       <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
                         {product.casNumber ?? (product.mixture ? "—, mixture" : "—")}
                       </td>

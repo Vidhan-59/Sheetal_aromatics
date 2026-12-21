@@ -6,6 +6,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "benzyl-triethyl-ammonium-chloride",
     name: "Benzyl Triethyl Ammonium Chloride",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "TEBAC — one of the most widely used quaternary ammonium phase transfer catalysts.",
     overview:
       "Benzyl triethyl ammonium chloride (TEBAC, TEBA) is a quaternary ammonium salt used to carry anions from an aqueous or solid phase into an organic phase, so that alkylation, substitution, carbene and condensation reactions proceed between reagents that would not otherwise mix. It is used across pharmaceutical, agrochemical and fine chemical synthesis and in polymer and resin chemistry. Assay, moisture limit and packing are confirmed against each enquiry.",
@@ -13,7 +14,7 @@ export const phaseTransferCatalysts: Product[] = [
     molecularFormula: "C13H22ClN",
     molecularWeight: "227.77 g/mol",
     physicalForm: "Crystalline powder",
-    synonyms: ["TEBAC", "TEBA", "BTEAC", "Benzyltriethylammonium chloride", "Triethylbenzylammonium chloride"],
+    synonyms: ["TEBAC", "TEBA", "BTEAC", "Benzyltriethylammonium chloride", "Triethylbenzylammonium chloride", "Benzyl triethylammonium chloride"],
     applications: [
       "Phase Transfer Catalysis",
       "Pharmaceutical Synthesis",
@@ -127,6 +128,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "ethyl-triphenyl-phosphonium-bromide",
     name: "Ethyl Triphenyl Phosphonium Bromide",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "Quaternary phosphonium salt used as a Wittig olefination reagent and phase transfer catalyst.",
     overview:
       "Ethyl triphenyl phosphonium bromide (ETPPB) is an organophosphorus quaternary salt widely used as the precursor to the ethylidene ylide in Wittig reactions, converting aldehydes and ketones into alkenes. It also serves as an effective phase transfer catalyst in organic synthesis and as an accelerator or curing catalyst in epoxy resins and powder coatings. Specification, assay and packaging are confirmed per enquiry.",
@@ -137,7 +139,7 @@ export const phaseTransferCatalysts: Product[] = [
     physicalForm: "Crystalline powder",
     appearance: "White to off-white crystalline powder",
     meltingPoint: "203–208 °C",
-    synonyms: ["ETPPB", "Ethyltriphenylphosphonium bromide", "(Ethyl)triphenylphosphonium bromide"],
+    synonyms: ["ETPPB", "Ethyltriphenylphosphonium bromide", "(Ethyl)triphenylphosphonium bromide", "ETPB", "Ethyl triphenylphosphonium bromide"],
     applications: [
       "Wittig Reaction Reagent",
       "Phase Transfer Catalysis",
@@ -158,6 +160,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "ethyl-triphenyl-phosphonium-iodide",
     name: "Ethyl Triphenyl Phosphonium Iodide",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "Quaternary phosphonium iodide used as a Wittig reagent precursor and catalyst in resin curing.",
     overview:
       "Ethyl triphenyl phosphonium iodide is a quaternary phosphonium salt used in organic synthesis, notably in Wittig olefination reactions, and as an active catalyst and promoter in the curing and advancement of phenolic and epoxy resins. Moisture limits, assay and packaging are confirmed against customer enquiry.",
@@ -168,7 +171,7 @@ export const phaseTransferCatalysts: Product[] = [
     physicalForm: "Crystalline powder",
     appearance: "White to off-white crystalline powder",
     meltingPoint: "161–166 °C",
-    synonyms: ["ETPPI", "Ethyltriphenylphosphonium iodide", "(Ethyl)triphenylphosphonium iodide"],
+    synonyms: ["ETPPI", "Ethyltriphenylphosphonium iodide", "(Ethyl)triphenylphosphonium iodide", "ETPI"],
     applications: [
       "Wittig Reaction Reagent",
       "Phase Transfer Catalysis",
@@ -188,6 +191,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "methyl-triphenyl-phosphonium-bromide",
     name: "Methyl Triphenyl Phosphonium Bromide",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "Key precursor to methylenetriphenylphosphorane for Wittig methylenation of carbonyl compounds.",
     overview:
       "Methyl triphenyl phosphonium bromide (MTPPB) is one of the most widely used quaternary phosphonium salts in synthetic organic chemistry. It serves as the direct precursor to the methylidene ylide in Wittig methylenation reactions, converting aldehydes and ketones into terminal alkenes. It also functions as a cationic phase transfer catalyst and building block in pharmaceutical synthesis. Grade, assay and packaging confirmed upon enquiry.",
@@ -198,7 +202,7 @@ export const phaseTransferCatalysts: Product[] = [
     physicalForm: "Crystalline powder",
     appearance: "White to off-white crystalline powder",
     meltingPoint: "230–235 °C",
-    synonyms: ["MTPPB", "Methyltriphenylphosphonium bromide", "(Methyl)triphenylphosphonium bromide"],
+    synonyms: ["MTPPB", "Methyltriphenylphosphonium bromide", "(Methyl)triphenylphosphonium bromide", "Methyl triphenylphosphonium bromide"],
     applications: [
       "Wittig Methylenation",
       "Phase Transfer Catalysis",
@@ -248,6 +252,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "tetrabutyl-ammonium-bromide",
     name: "Tetrabutyl Ammonium Bromide",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "TBAB — the benchmark quaternary ammonium phase transfer catalyst for biphasic organic transformations.",
     overview:
       "Tetrabutyl ammonium bromide (TBAB) is among the most widely used and versatile phase transfer catalysts in commercial and laboratory organic synthesis. Its lipophilic tetrabutyl chains enable rapid migration of anions across aqueous-organic interfaces, accelerating alkylations, oxidations, reductions, nucleophilic substitutions and Heck reactions. It also serves as a molten salt ionic liquid medium. Assay, moisture limit and packaging are confirmed against enquiry.",
@@ -258,7 +263,7 @@ export const phaseTransferCatalysts: Product[] = [
     physicalForm: "Crystalline powder",
     appearance: "White crystalline powder",
     meltingPoint: "103–106 °C",
-    synonyms: ["TBAB", "Tetrabutylammonium bromide", "Tetra-n-butylammonium bromide"],
+    synonyms: ["TBAB", "Tetrabutylammonium bromide", "Tetra-n-butylammonium bromide", "Tetrabutyl ammonium bromide"],
     applications: [
       "Phase Transfer Catalysis",
       "Alkylation Reactions",
@@ -310,6 +315,7 @@ export const phaseTransferCatalysts: Product[] = [
     slug: "tetrabutyl-ammonium-hydrogen-sulphate",
     name: "Tetrabutyl Ammonium Hydrogen Sulphate",
     category: "phase-transfer-catalysts",
+    updated: "2026-12-21",
     summary: "TBAHS — quaternary ammonium phase transfer catalyst and widely used ion-pair chromatography reagent.",
     overview:
       "Tetrabutyl ammonium hydrogen sulphate (TBAHS, tetrabutylammonium bisulfate) is a versatile quaternary ammonium salt used as an efficient phase transfer catalyst in biphasic alkylations, oxidations and esterifications. Because of its lipophilic cation and acidic bisulfate anion, it is also widely employed as an ion-pairing reagent in reverse-phase HPLC and chromatography. Assay, purity grade and packing confirmed upon enquiry.",
@@ -320,7 +326,7 @@ export const phaseTransferCatalysts: Product[] = [
     physicalForm: "Crystalline powder",
     appearance: "White crystalline powder",
     meltingPoint: "169–173 °C",
-    synonyms: ["TBAHS", "Tetrabutylammonium hydrogen sulfate", "Tetrabutylammonium bisulfate"],
+    synonyms: ["TBAHS", "Tetrabutylammonium hydrogen sulfate", "Tetrabutylammonium bisulfate", "TBAHSO4", "Tetrabutylammonium hydrogensulfate", "Tetra-n-butylammonium hydrogen sulfate", "Tetrabutyl ammonium hydrogen sulfate"],
     applications: [
       "Phase Transfer Catalysis",
       "Ion-Pair Chromatography",

@@ -10,11 +10,60 @@ export const productCategories: ProductCategory[] = [
     description:
       "Benzyl esters, aromatic alcohols, salicylates and specialty aroma ingredients for fragrance, flavour, cosmetic and industrial formulations.",
     intro:
-      "Our aromatic chemicals range covers the benzyl and isoamyl ester family, aromatic alcohols, salicylates and specialty crystals used across fragrance houses, flavour compounders, cosmetic manufacturers and industrial formulators. Each enquiry is handled against your own specification sheet — share the grade, purity and packaging you work to and we will respond with availability and a quotation.",
+      "Bulk aroma chemicals for fragrance houses, flavour compounders, soap and detergent makers, cosmetic and oral-care manufacturers, and for importers and distributors. The range covers the benzyl esters (acetate, propionate, butyrate and benzoate) and benzyl alcohol, the isoamyl, ethyl and methyl esters, rose-toned isobutyrates, methyl salicylate, menthol crystals, indole and Nerolin Yara Yara (2-methoxynaphthalene). Each product is identified by its CAS number and quoted against your specification: share the purity, grade and packing you work to, and the end use.",
+    buyerNotes: [
+      {
+        heading: "How to specify an aroma chemical",
+        paragraphs: [
+          "Start with the CAS number, because trade names overlap: \"Nerolin\" is used for both 2-methoxynaphthalene (Yara Yara) and 2-ethoxynaphthalene, and \"banana oil\" is used both for isoamyl acetate and for lacquers made with it. Then state the purity you need, usually as a GC area percentage, and the physical constants you check on receipt, such as specific gravity, refractive index, acid value, water content and colour.",
+          "Name the grade and the reference it must meet: a fragrance or perfumery grade for compounding, a food or flavour grade where the chemical goes into food, or a pharmacopoeia grade (IP, BP, USP or EP) for pharmaceutical use. Odour is part of the specification for fragrance and flavour buyers, so say whether the lot must match your reference sample.",
+        ],
+      },
+      {
+        heading: "Documents, dangerous goods and export",
+        paragraphs: [
+          "A certificate of analysis for the lot, a safety data sheet and a certificate of origin are supplied with the shipping documents. Fragrance and cosmetic buyers often also need an IFRA conformity statement or an allergen declaration for their market: state what you need with the enquiry so it can be confirmed before you order.",
+          "Some aroma chemicals are flammable or harmful to aquatic life and are classed as dangerous goods for transport, so each product's classification is checked against its safety data sheet before packing and booking. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms. Custom packaging and private labelling are available, and sample terms are confirmed for each enquiry.",
+        ],
+      },
+      {
+        heading: "Choosing between related esters",
+        paragraphs: [
+          "Esters of the same alcohol can do quite different jobs. Benzyl acetate is a light, jasmine-like floral ester, while benzyl benzoate is a heavy liquid with a faint balsamic odour used as a fixative and solvent; benzyl propionate and benzyl butyrate sit between them with fruitier notes. Isoamyl acetate gives a banana character and isoamyl butyrate a pear character. If you are replacing one ester with another, tell us the application and we will confirm which product fits.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you supply aroma chemicals in bulk for export?",
+        answer:
+          "Yes. Sheetal Aromatics supplies aroma chemicals in bulk from Ahmedabad, India, to Indian buyers and to importers overseas. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with a certificate of analysis, safety data sheet, certificate of origin and shipping documents.",
+      },
+      {
+        question: "What should I include in an aroma chemical enquiry?",
+        answer:
+          "Include the product name and CAS number, the purity and grade you need, any pharmacopoeia or food-standard reference, the physical constants you test, the quantity, the packing and the destination. Mention the end use, because fragrance, flavour and pharmaceutical buyers check different documents.",
+      },
+      {
+        question: "Can I see a certificate of analysis before ordering?",
+        answer:
+          "Yes. A certificate of analysis for the specific lot offered is shared on request, so you can check it against your specification before you order. Tell us which parameters you test, and whether you also need an IFRA statement or an allergen declaration.",
+      },
+      {
+        question: "Is Nerolin Yara Yara the same as Nerolin Bromelia?",
+        answer:
+          "No. Nerolin Yara Yara is 2-methoxynaphthalene, CAS 93-04-9, which is the product listed in our catalogue. Nerolin Bromelia is 2-ethoxynaphthalene, a different substance with its own CAS number. Quote the CAS number in your enquiry so there is no mix-up.",
+      },
+      {
+        question: "Do you offer private labelling for aroma chemicals?",
+        answer:
+          "Yes. Custom packaging and private labelling are available for buyers who sell under their own brand. Share the pack size, label artwork and market with the enquiry, and packing is confirmed per order.",
+      },
+    ],
     seo: {
-      title: "Aromatic Chemicals Supplier & Exporter, India",
+      title: "Aroma Chemicals Bulk Supplier & Exporter, India",
       description:
-        "Benzyl acetate, benzyl alcohol, benzyl benzoate, isoamyl acetate, methyl salicylate, menthol and more, from Ahmedabad, India. Request a quotation.",
+        "Bulk benzyl acetate, benzyl alcohol, benzyl benzoate, isoamyl acetate, methyl salicylate, menthol and Nerolin Yara Yara, with CAS numbers. Exporter, India.",
     },
   },
   {
@@ -184,11 +233,60 @@ export const productCategories: ProductCategory[] = [
     description:
       "Quaternary ammonium and phosphonium salts including TEBAC, TBAB, TBAF, TBAI, and triphenyl phosphonium salts for synthesis and polymer work.",
     intro:
-      "Our phase transfer catalyst range covers the quaternary ammonium and phosphonium salts used to carry reactants between aqueous and organic phases — in alkylation, substitution and condensation chemistry for pharmaceutical, agrochemical and fine chemical manufacture — along with triphenyl phosphonium salts used as Wittig reagent precursors and curing accelerators. Share the assay, moisture limit and packing you work to and we will respond with availability and a quotation.",
+      "Quaternary ammonium and phosphonium salts in bulk for pharmaceutical, agrochemical and fine-chemical manufacturers, polymer and coatings producers, laboratories and importers. The range covers the phase transfer catalysts TBAB, TEBAC, BTBAC, TBAI and TBAHS, the fluoride source TBAF, the electrolyte salt TEABF4, and triphenylphosphonium salts such as MTPPB, ETPB and BTPPC, used as Wittig reagent precursors and as curing accelerators. Each product is identified by its CAS number and quoted against your specification: share the assay, moisture limit, form and packing you work to, and the reaction or end use.",
+    buyerNotes: [
+      {
+        heading: "Quaternary ammonium salts",
+        paragraphs: [
+          "Quaternary ammonium salts such as TBAB, TEBAC and BTBAC carry an anion from the water phase into the organic phase, so alkylation, substitution and condensation reactions run faster and under milder conditions. The choice between them usually comes down to solubility in your solvent system, thermal stability at your reaction temperature, the counter-ion your chemistry tolerates and cost in use. Our guide to choosing between TEBAC, TBAB and phosphonium salts compares them side by side.",
+          "Some salts in the range do other jobs. TBAI is used where an iodide co-catalyst helps the reaction, TBAHS is used as an ion-pair reagent in HPLC as well as in synthesis, TBAF is a soluble fluoride source, for example to remove silyl protecting groups, and TEABF4 is used as an electrolyte salt.",
+        ],
+      },
+      {
+        heading: "Phosphonium salts and Wittig reagents",
+        paragraphs: [
+          "Triphenylphosphonium salts are the precursors of Wittig ylides: MTPPB is used to add a methylene group, ETPB an ethylidene group, and the methoxymethyl salt to extend an aldehyde or ketone by one carbon. ETPB and related salts are also used as catalysts in epoxy resin chemistry, and BTPPC as an accelerator in fluoroelastomer curing.",
+          "Because ylides are formed with strong bases, moisture in the salt matters: state your water or loss-on-drying limit, and the melting range and halide you expect, so the lot can be checked against them before despatch.",
+        ],
+      },
+      {
+        heading: "Documents, packing and export",
+        paragraphs: [
+          "A certificate of analysis for the lot, a safety data sheet and a certificate of origin are supplied with the shipping documents. Several salts in the range are hygroscopic, so packing is agreed per order with moisture protection in mind. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with each product's transport classification checked against its safety data sheet. Custom packaging and private labelling are available, and sample terms are confirmed for each enquiry.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you supply phase transfer catalysts in bulk for export?",
+        answer:
+          "Yes. Sheetal Aromatics supplies quaternary ammonium and phosphonium salts in bulk from Ahmedabad, India, to Indian buyers and to importers overseas. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with a certificate of analysis, safety data sheet, certificate of origin and shipping documents.",
+      },
+      {
+        question: "Which phase transfer catalyst should I use, TBAB or TEBAC?",
+        answer:
+          "Both are quaternary ammonium salts. TBAB (CAS 1643-19-2) has four butyl groups and is more soluble in many organic solvents, while TEBAC (CAS 56-37-1) is a benzyl triethyl salt widely used in alkylation and carbene chemistry. The right choice depends on your solvent, temperature and counter-ion; our phase transfer catalyst selection guide compares them, or send us the reaction conditions.",
+      },
+      {
+        question: "What should I include in an enquiry for a quaternary ammonium or phosphonium salt?",
+        answer:
+          "Include the product name or abbreviation and the CAS number, the assay, your moisture or loss-on-drying limit, the form (powder, crystals or solution), the quantity, the packing and the destination. Mention the reaction or end use, because it decides which impurities matter.",
+      },
+      {
+        question: "Can I see a certificate of analysis before ordering?",
+        answer:
+          "Yes. A certificate of analysis for the specific lot offered is shared on request, so you can check it against your specification before you order. Tell us which parameters you test, such as assay, water content and melting range.",
+      },
+      {
+        question: "Do you supply tetrabutylammonium salts for HPLC?",
+        answer:
+          "Tetrabutylammonium hydrogen sulphate (TBAHS, CAS 32503-27-8) is in our range, and it is widely used as an ion-pair reagent in HPLC. State the grade and the parameters your method needs, such as assay and UV absorbance, and we will confirm whether a lot meets them before you order.",
+      },
+    ],
     seo: {
-      title: "Phase Transfer Catalysts Supplier, India",
+      title: "Phase Transfer Catalysts Supplier India | TBAB, TEBAC, TBAHS",
       description:
-        "TEBAC, TBAB, TBAF, TBAI, TBAHS and triphenyl phosphonium salts for alkylation, Wittig and polymer chemistry. Supplier and exporter in Ahmedabad, India.",
+        "Bulk TBAB, TEBAC, TBAHS, TBAI, TBAF and triphenylphosphonium salts (MTPPB, ETPB, BTPPC) for synthesis, Wittig and polymer work. Exporter, Ahmedabad, India.",
     },
   },
   {
