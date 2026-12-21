@@ -431,6 +431,12 @@ export function productSchema(product: Product) {
 
   const identifiers = [
     product.casNumber && { "@type": "PropertyValue", propertyID: "CAS", value: product.casNumber },
+    product.botanicalName && {
+      "@type": "PropertyValue",
+      propertyID: "Botanical name",
+      value: product.botanicalName,
+      ...(product.plantPart ? { description: `Plant part: ${product.plantPart}` } : {}),
+    },
     product.hsCode && {
       "@type": "PropertyValue",
       propertyID: "HS code",

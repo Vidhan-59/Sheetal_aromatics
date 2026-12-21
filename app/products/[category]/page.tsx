@@ -9,9 +9,10 @@ import { CategoryGrid } from "@/components/product/category-grid"
 import { FilterableProductList } from "@/components/product/filterable-product-list"
 import { SiteImage, type SiteImageName } from "@/components/sections/site-media"
 import { CtaBand } from "@/components/sections/cta-band"
+import { FaqList } from "@/components/sections/faq-list"
 import { HowWeQuote } from "@/components/sections/how-we-quote"
 import { JsonLd } from "@/components/seo/json-ld"
-import { collectionSchema, pageMetadata } from "@/lib/seo"
+import { collectionSchema, faqSchema, pageMetadata } from "@/lib/seo"
 import { getCategory, getProductsByCategory, productCategories, productHref } from "@/lib/catalogue"
 import { pluralize } from "@/lib/utils"
 import { guidesForCategory } from "@/lib/content/guides"
@@ -59,12 +60,14 @@ export default async function CategoryPage({ params }: { params: Params }) {
   const banner = categoryBanners[category.slug]
   const others = productCategories.filter((c) => c.slug !== category.slug)
   const categoryGuides = guidesForCategory(category.slug)
+  const botanicals = products.filter((p) => p.botanicalName)
 
   return (
     <>
       <JsonLd
         data={collectionSchema(category.name, category.description, `/products/${category.slug}`, products)}
       />
+      {category.faqs?.length ? <JsonLd data={faqSchema(category.faqs)} /> : null}
       <Breadcrumbs
         trail={[
           { name: "Products", href: "/products" },
@@ -146,6 +149,63 @@ export default async function CategoryPage({ params }: { params: Params }) {
         </Section>
       )}
 
+      {/* Botanical counterpart of the CAS table: the identity buyers specify for plant raw materials. */}
+      {botanicals.length > 0 && (
+        <Section tone="paper" spacing="tight">
+          <Container>
+            <h2 className="text-lg font-semibold">{category.name}: botanical names and plant parts</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Name the species and the plant part in every purchase specification. Supplied from Ahmedabad, India for
+              domestic delivery and export; grade and packing are confirmed against your specification.
+            </p>
+            <div className="mt-5 overflow-x-auto rounded-lg border border-border bg-card">
+              <table className="w-full min-w-[36rem] text-left text-sm">
+                <caption className="sr-only">{category.name} with botanical names, plant parts and forms</caption>
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                    <th scope="col" className="px-4 py-2.5 font-medium">Product</th>
+                    <th scope="col" className="px-4 py-2.5 font-medium">Botanical name</th>
+                    <th scope="col" className="px-4 py-2.5 font-medium">Plant part</th>
+                    <th scope="col" className="px-4 py-2.5 font-medium">Form</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {botanicals.map((product) => (
+                    <tr key={product.slug}>
+                      <th scope="row" className="px-4 py-2.5 font-medium">
+                        <Link href={productHref(product)} className="hover:text-primary hover:underline">
+                          {product.name}
+                        </Link>
+                      </th>
+                      <td className="px-4 py-2.5 italic">{product.botanicalName}</td>
+                      <td className="px-4 py-2.5">{product.plantPart ?? "—"}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground">{product.physicalForm ?? "Dried, whole or cut"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {category.buyerNotes?.length ? (
+        <Section tone="muted" spacing="tight">
+          <Container size="narrow">
+            {category.buyerNotes.map((note) => (
+              <div key={note.heading} className="mt-10 first:mt-0">
+                <h2 className="text-xl font-semibold tracking-tight">{note.heading}</h2>
+                {note.paragraphs.map((text) => (
+                  <p key={text.slice(0, 40)} className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {text}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </Container>
+        </Section>
+      ) : null}
+
       <HowWeQuote tone={products.some((p) => p.casNumber) ? "muted" : "paper"} />
 
       {/* Internal linking: buyer guides, then sibling categories */}
@@ -188,6 +248,17 @@ export default async function CategoryPage({ params }: { params: Params }) {
           </ul>
         </Container>
       </Section>
+
+      {category.faqs?.length ? (
+        <Section tone="muted" spacing="tight">
+          <Container size="narrow">
+            <h2 className="text-xl font-semibold tracking-tight">{category.name}: buyer questions</h2>
+            <div className="mt-6">
+              <FaqList items={category.faqs} />
+            </div>
+          </Container>
+        </Section>
+      ) : null}
 
       <CtaBand
         title={`Request a quotation for ${category.name.toLowerCase()}`}

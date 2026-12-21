@@ -74,6 +74,7 @@ function howToQuote(): string[] {
 function productLine(p: Product): string {
   const id = [
     p.casNumber && `CAS ${p.casNumber}`,
+    p.botanicalName && [p.botanicalName, p.plantPart?.toLowerCase()].filter(Boolean).join(", "),
     p.molecularFormula,
     // Mixtures have no CAS: lead with the headline assay instead.
     !p.casNumber && p.mixture && ["mixture", ...(p.highlights ?? []).filter((h) => !/CAS/.test(h.label)).map((h) => `${h.label} ${h.value}`)].join(", "),
@@ -133,6 +134,8 @@ function productDetail(p: Product): string[] {
   const rows: [string, string | undefined][] = [
     ["URL", url(productHref(p))],
     ["CAS number", p.casNumber ?? (p.mixture ? "Not applicable (mixture)" : undefined)],
+    ["Botanical name", p.botanicalName],
+    ["Plant part", p.plantPart],
     ["Molecular formula", p.molecularFormula],
     ["Molecular weight", p.molecularWeight],
     ["Typical grade", p.typicalGrade],

@@ -250,6 +250,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   const specs: { label: string; value: React.ReactNode }[] = [
     { label: "Product name", value: product.name },
+    ...(product.botanicalName ? [{ label: "Botanical name", value: <i>{product.botanicalName}</i> }] : []),
+    ...(product.plantPart ? [{ label: "Plant part", value: product.plantPart }] : []),
     ...(product.casNumber ? [{ label: "CAS number", value: product.casNumber }] : []),
     ...(product.molecularFormula
       ? [{ label: "Molecular formula", value: <MolecularFormula formula={product.molecularFormula} /> }]
@@ -284,6 +286,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   const defaultHighlights: Highlight[] = []
   if (product.casNumber) defaultHighlights.push({ label: "CAS number", value: product.casNumber, mono: true })
   if (product.molecularFormula) defaultHighlights.push({ label: "Formula", value: product.molecularFormula, formula: true })
+  // Botanicals have no CAS or formula: their identity is the botanical name and the plant part traded.
+  if (product.botanicalName) defaultHighlights.push({ label: "Botanical name", value: product.botanicalName })
+  if (product.plantPart) defaultHighlights.push({ label: "Plant part", value: product.plantPart })
   if (defaultHighlights.length && product.physicalForm) defaultHighlights.push({ label: "Form", value: product.physicalForm })
   const highlights: Highlight[] = product.highlights ?? defaultHighlights
 

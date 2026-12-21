@@ -58,6 +58,10 @@ export interface ProductCategory {
   intro: string
   /** Optional sub-grouping shown as filter chips on the category page. */
   groups?: string[]
+  /** Buyer-guide paragraphs shown below the product grid, each under its own H2. Facts only. */
+  buyerNotes?: { heading: string; paragraphs: string[] }[]
+  /** Category-level buyer questions, rendered on the category page with FAQPage schema. Facts only. */
+  faqs?: { question: string; answer: string }[]
   /** Slug of the product whose image represents the category on tiles. Defaults to the first product. */
   cover?: string
   seo: { title: string; description: string }
@@ -75,6 +79,10 @@ export interface Product {
   overview?: string
 
   casNumber?: string
+  /** Accepted botanical (Latin) name of a plant raw material: the botanical counterpart of a CAS number. */
+  botanicalName?: string
+  /** Plant part traded under this listing, e.g. "Root", "Fruit", "Leaf". */
+  plantPart?: string
   molecularFormula?: string
   molecularWeight?: string
   typicalGrade?: string

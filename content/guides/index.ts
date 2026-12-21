@@ -9,6 +9,10 @@ import guide_importing_chemicals_from_india from "./importing-chemicals-from-ind
 import guide_tbab_uses from "./tbab-uses"
 import guide_diphenylacetonitrile_supplier_india from "./diphenylacetonitrile-supplier-india"
 import guide_ship_dangerous_goods_from_india from "./ship-dangerous-goods-from-india"
+import guide_ashwagandha_powder_bulk_supplier from "./ashwagandha-powder-bulk-supplier"
+import guide_herbal_powder_specification from "./herbal-powder-specification"
+import guide_shilajit_powder_fulvic_acid from "./shilajit-powder-fulvic-acid"
+import guide_lemongrass_oil_specification from "./lemongrass-oil-specification"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -18,4 +22,8 @@ export const publishedGuides: Guide[] = [
   guide_tbab_uses,
   guide_diphenylacetonitrile_supplier_india,
   guide_ship_dangerous_goods_from_india,
+  guide_ashwagandha_powder_bulk_supplier,
+  guide_herbal_powder_specification,
+  guide_shilajit_powder_fulvic_acid,
+  guide_lemongrass_oil_specification,
 ]
