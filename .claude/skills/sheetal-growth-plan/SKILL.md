@@ -84,7 +84,7 @@ Legend: ✅ done · 🟡 code ready, needs config/account · ⬜ pending · ⛔ 
 | Organization `sameAs` (LinkedIn, directories) | ⬜ | After profiles exist; `lib/seo/index.ts` |
 | Product title pattern for international intent | ⬜ | See seo-playbook §Titles — needs owner OK |
 | 20 priority product pages upgraded | ⛔ | Needs typical specs/COAs, packing, HS codes from owner |
-| Category copy (200–400 words) + comparison tables | 🟡 | Ayurvedic, Essential Oils and Aromatic Chemicals done 21 Dec 2026: buyer intro, `buyerNotes`, category FAQs (FAQPage schema), botanical-name/plant-part table; botanicals and oils carry `botanicalName`/`plantPart`; trade names and SEO titles added. PTC, pharma intermediates, food & pharma, metals, specialty still to do (the fields work for any category) |
+| Category copy (200–400 words) + comparison tables | 🟡 | Ayurvedic, Essential Oils, Aromatic Chemicals, PTC and Pharma Intermediates done 21 Dec 2026: buyer intro, `buyerNotes`, category FAQs (FAQPage schema), botanical-name/plant-part table; botanicals and oils carry `botanicalName`/`plantPart`; trade names and SEO titles added. food & pharma, metals, specialty still to do (the fields work for any category) |
 | favicon.ico | ✅ | `app/favicon.ico` (16/32/48) |
 | WhatsApp button in mobile sticky bar | ✅ | `MobileQuoteBar` in `components/layout/site-header.tsx` |
 | "Chemical trader in Gujarat" targeting | ✅ | Home title/H1/eyebrow, local section, featured FAQ, About/Contact/Export/Products titles |

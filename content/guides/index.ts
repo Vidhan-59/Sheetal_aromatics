@@ -20,6 +20,7 @@ import guide_coa_aroma_chemicals from "./coa-aroma-chemicals"
 import guide_tbahs_hplc_ion_pair_reagent from "./tbahs-hplc-ion-pair-reagent"
 import guide_wittig_reagent_supplier from "./wittig-reagent-supplier"
 import guide_ethyltriphenylphosphonium_bromide_epoxy from "./ethyltriphenylphosphonium-bromide-epoxy"
+import guide_pharmaceutical_intermediate_documents from "./pharmaceutical-intermediate-documents"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -40,4 +41,5 @@ export const publishedGuides: Guide[] = [
   guide_tbahs_hplc_ion_pair_reagent,
   guide_wittig_reagent_supplier,
   guide_ethyltriphenylphosphonium_bromide_epoxy,
+  guide_pharmaceutical_intermediate_documents,
 ]

@@ -218,11 +218,60 @@ export const productCategories: ProductCategory[] = [
     description:
       "Benzimidazole, diphenyl and related intermediates supplied as building blocks for pharmaceutical and fine chemical synthesis.",
     intro:
-      "Our pharma intermediates range supports customers manufacturing active ingredients and fine chemicals. Enquiries are handled against your specification — share the assay, impurity limits and documentation you require and we will confirm what can be supplied and quote accordingly.",
+      "Pharmaceutical intermediates and building blocks for API and fine-chemical manufacturers, contract manufacturers, research laboratories and importers. The range covers benzimidazole thiols, including 5-methoxy-2-mercaptobenzimidazole (MMBI) and 2-mercaptobenzimidazole (MBI), and diphenyl compounds such as diphenylacetonitrile, diphenylacetic acid, 4-bromo-2,2-diphenylbutyronitrile and benzhydryl thioacetamide, plus 2-phenylbutyric acid. Each product is identified by its CAS number and quoted against your specification: share the assay, impurity limits, residual-solvent and other requirements, and the documents your quality team needs.",
+    buyerNotes: [
+      {
+        heading: "How to specify a pharmaceutical intermediate",
+        paragraphs: [
+          "Start with the CAS number and the assay you need, usually by HPLC, then list the impurity limits that matter for your process: named related substances, any single unknown impurity and total impurities. Add the physical tests you check on receipt, such as melting range, water or loss on drying and residue on ignition.",
+          "If the intermediate goes into an API, say so and name the guidelines your quality team works to, for example ICH Q3C for residual solvents and ICH Q3D for elemental impurities. Stating them up front lets the lot be checked against them before you order, instead of after it arrives.",
+        ],
+      },
+      {
+        heading: "Documents and controls",
+        paragraphs: [
+          "A certificate of analysis for the lot, a safety data sheet and a certificate of origin are supplied with the shipping documents. If you need further statements, such as a method of analysis, a residual-solvent or elemental-impurity statement, a nitrosamine risk statement or a TSE/BSE statement, list them in the enquiry so their availability can be confirmed before you order.",
+          "Some pharmaceutical intermediates, and some substances with similar names, appear on national precursor or control lists. Check the rules of your own country before you order, and expect to be asked for the end use and end user: a responsible supplier asks. Our diphenylacetonitrile guide shows how one product was checked against US, EU and Indian lists.",
+        ],
+      },
+      {
+        heading: "Export and packing",
+        paragraphs: [
+          "Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with each product's transport classification checked against its safety data sheet. Packing is agreed per order, custom packaging and private labelling are available, and sample terms are confirmed for each enquiry, so you can test a sample before committing to a trial lot.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you supply pharmaceutical intermediates for export?",
+        answer:
+          "Yes. Sheetal Aromatics supplies pharmaceutical intermediates from Ahmedabad, India, to Indian buyers and to importers overseas. Export shipments leave from Mundra, Kandla, Hazira or Nhava Sheva on EXW, FOB, CFR or CIF terms, with a certificate of analysis, safety data sheet, certificate of origin and shipping documents.",
+      },
+      {
+        question: "What should I include in an enquiry for a pharmaceutical intermediate?",
+        answer:
+          "Include the product name and CAS number, the assay and method, your impurity limits, any residual-solvent or elemental-impurity requirements, the quantity, the packing and the destination. Say what the intermediate is used for and list the documents your quality team needs, so both can be confirmed before you order.",
+      },
+      {
+        question: "Can I see a certificate of analysis before ordering?",
+        answer:
+          "Yes. A certificate of analysis for the specific lot offered is shared on request, so you can check it against your specification before you order. Tell us which tests you need on it, such as HPLC assay, related substances, water content and melting range.",
+      },
+      {
+        question: "What is 5-methoxy-2-mercaptobenzimidazole used for?",
+        answer:
+          "5-Methoxy-2-mercaptobenzimidazole (MMBI, CAS 37052-78-1) is documented in the published literature as an intermediate in the manufacture of omeprazole and esomeprazole. It is listed in our catalogue as 2-Mercapto-5-Methoxybenzimidazole; the assay, impurity limits and documents are confirmed against your specification on enquiry.",
+      },
+      {
+        question: "Will you ask for an end-use declaration?",
+        answer:
+          "It may be requested. Some pharmaceutical intermediates are watched by national precursor and export-control rules, so the end use and end user can be asked for before an order is confirmed. Including them in your first enquiry speeds things up.",
+      },
+    ],
     seo: {
-      title: "Pharma Intermediates Supplier & Exporter",
+      title: "Pharma Intermediates Supplier India | MMBI, Diphenyl Nitrile",
       description:
-        "2-Mercapto-5-methoxybenzimidazole, diphenyl acetonitrile, diphenyl acetic acid and related building blocks. Ahmedabad, India — request a quotation.",
+        "5-Methoxy-2-mercaptobenzimidazole, 2-mercaptobenzimidazole, diphenylacetonitrile, diphenylacetic acid and more, quoted to your spec. Exporter, India.",
     },
   },
   {
