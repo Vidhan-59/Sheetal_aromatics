@@ -17,6 +17,9 @@ import guide_clove_leaf_oil_vs_clove_bud_oil from "./clove-leaf-oil-vs-clove-bud
 import guide_nerolin_yara_yara from "./nerolin-yara-yara"
 import guide_benzyl_acetate_vs_benzyl_benzoate from "./benzyl-acetate-vs-benzyl-benzoate"
 import guide_coa_aroma_chemicals from "./coa-aroma-chemicals"
+import guide_tbahs_hplc_ion_pair_reagent from "./tbahs-hplc-ion-pair-reagent"
+import guide_wittig_reagent_supplier from "./wittig-reagent-supplier"
+import guide_ethyltriphenylphosphonium_bromide_epoxy from "./ethyltriphenylphosphonium-bromide-epoxy"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -34,4 +37,7 @@ export const publishedGuides: Guide[] = [
   guide_nerolin_yara_yara,
   guide_benzyl_acetate_vs_benzyl_benzoate,
   guide_coa_aroma_chemicals,
+  guide_tbahs_hplc_ion_pair_reagent,
+  guide_wittig_reagent_supplier,
+  guide_ethyltriphenylphosphonium_bromide_epoxy,
 ]
