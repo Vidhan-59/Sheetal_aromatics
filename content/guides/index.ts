@@ -23,6 +23,7 @@ import guide_ethyltriphenylphosphonium_bromide_epoxy from "./ethyltriphenylphosp
 import guide_pharmaceutical_intermediate_documents from "./pharmaceutical-intermediate-documents"
 import guide_5_methoxy_2_mercaptobenzimidazole_supplier from "./5-methoxy-2-mercaptobenzimidazole-supplier"
 import guide_2_mercaptobenzimidazole_uses from "./2-mercaptobenzimidazole-uses"
+import guide_selenium_metal_powder_supplier_india from "./selenium-metal-powder-supplier-india"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -46,4 +47,5 @@ export const publishedGuides: Guide[] = [
   guide_pharmaceutical_intermediate_documents,
   guide_5_methoxy_2_mercaptobenzimidazole_supplier,
   guide_2_mercaptobenzimidazole_uses,
+  guide_selenium_metal_powder_supplier_india,
 ]
