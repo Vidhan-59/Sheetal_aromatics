@@ -150,7 +150,8 @@ export function Analytics() {
                 advertising cookies, and nothing is set unless you accept.{" "}
               </>
             )}
-            <Link href="/cookie-policy" className="underline underline-offset-2 hover:text-foreground">
+            {/* Not prefetched: the banner is on screen at load, so a prefetch would compete with the page itself on mobile. */}
+            <Link href="/cookie-policy" prefetch={false} className="underline underline-offset-2 hover:text-foreground">
               Cookie policy
             </Link>
           </p>

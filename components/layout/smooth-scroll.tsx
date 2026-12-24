@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Lenis from "lenis"
+import type Lenis from "lenis"
 import "lenis/dist/lenis.css"
 import { ArrowUp } from "lucide-react"
 
@@ -19,17 +19,20 @@ export function scrollToTop() {
 /**
  * Inertial smooth scrolling for wheel and trackpad, including in-page anchor
  * links (offset for the sticky header). Skipped entirely for visitors who
- * prefer reduced motion; touch devices keep native scrolling.
+ * prefer reduced motion.
+ *
+ * Lenis only changes wheel and trackpad scrolling, so it is loaded on demand and
+ * only on devices whose main pointer is a mouse or trackpad. Phones never
+ * download or run it, which keeps it off the mobile critical path (LCP). On
+ * touch screens, anchor links use the native smooth scroll and the header
+ * offset set in globals.css (`scroll-behavior`, `scroll-padding-top`).
  */
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
 
-    lenis = new Lenis({
-      autoRaf: true,
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    })
+    let cancelled = false
 
     // Same-page anchor links (e.g. "Request Product Quote" → #enquiry): glide there,
     // clear of the sticky header, instead of the browser's instant jump.
@@ -48,16 +51,26 @@ export function SmoothScroll() {
       lenis?.scrollTo(target)
       history.pushState(null, "", url.hash)
     }
-    document.addEventListener("click", onClick)
 
     // Pause while a dialog or drawer has locked page scroll (Radix sets this attribute).
     const observer = new MutationObserver(() => {
       if (document.body.hasAttribute("data-scroll-locked")) lenis?.stop()
       else lenis?.start()
     })
-    observer.observe(document.body, { attributes: true, attributeFilter: ["data-scroll-locked"] })
+
+    import("lenis").then(({ default: LenisScroll }) => {
+      if (cancelled) return
+      lenis = new LenisScroll({
+        autoRaf: true,
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      })
+      document.addEventListener("click", onClick)
+      observer.observe(document.body, { attributes: true, attributeFilter: ["data-scroll-locked"] })
+    })
 
     return () => {
+      cancelled = true
       document.removeEventListener("click", onClick)
       observer.disconnect()
       lenis?.destroy()
