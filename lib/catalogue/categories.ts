@@ -10,7 +10,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Benzyl esters, aromatic alcohols, salicylates and specialty aroma ingredients for fragrance, flavour, cosmetic and industrial formulations.",
     intro:
-      "Bulk aroma chemicals for fragrance houses, flavour compounders, soap and detergent makers, cosmetic and oral-care manufacturers, and for importers and distributors. The range covers the benzyl esters (acetate, propionate, butyrate and benzoate) and benzyl alcohol, the isoamyl, ethyl and methyl esters, rose-toned isobutyrates, methyl salicylate, menthol crystals, indole and Nerolin Yara Yara (2-methoxynaphthalene). Each product is identified by its CAS number and quoted against your specification: share the purity, grade and packing you work to, and the end use.",
+      "Bulk aroma chemicals for fragrance houses, flavour compounders, soap and detergent makers, cosmetic and oral-care manufacturers, and for importers and distributors. The range covers the benzyl esters (acetate, propionate, butyrate and benzoate) and benzyl alcohol, the isoamyl, ethyl and methyl esters, rose-toned isobutyrates, methyl anthranilate, methyl salicylate, menthol crystals, indole and Nerolin Yara Yara (2-methoxynaphthalene). Each product is identified by its CAS number and quoted against your specification: share the purity, grade and packing you work to, and the end use.",
     buyerNotes: [
       {
         heading: "How to specify an aroma chemical",

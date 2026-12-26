@@ -147,7 +147,7 @@ Every product below has its own page on the website with identifiers, applicatio
 
 Image key: **Structure** = 2D chemical structure drawn from the PubChem record · **Photo** = freely licensed Wikimedia Commons photo (credited on /image-credits) · **Representative** = shows the source plant or comparable material, not supplied stock · **Drawn illustration** = no accurate image available.
 
-### Aromatic Chemicals (15)
+### Aromatic Chemicals (16)
 
 **URL:** `/products/aromatic-chemicals` · **SEO title:** Aromatic Chemicals Supplier in Ahmedabad, India
 
@@ -169,6 +169,7 @@ Our aromatic chemicals range covers the benzyl and isoamyl ester family, aromati
 | [Methyl Salicylate](https://www.sheetalaromatics.com/products/aromatic-chemicals/methyl-salicylate) | 119-36-8 | C8H8O3 | Liquid · 99%+ | Topical Preparations, Oral Care, Flavours, Perfumery | Wintergreen oil (synthetic), Methyl 2-hydroxybenzoate | Structure |
 | [Menthol](https://www.sheetalaromatics.com/products/aromatic-chemicals/menthol) | 89-78-1 | C10H20O | Crystals · 99%+ | Oral Care, Pharmaceutical, Cosmetics, Food Industry, Confectionery | Menthol crystals, 2-Isopropyl-5-methylcyclohexanol | Structure |
 | [Methyl Benzoate](https://www.sheetalaromatics.com/products/aromatic-chemicals/methyl-benzoate) | 93-58-3 | C8H8O2 | Liquid · 99%+ | Perfumery, Flavours, Solvent | — | Structure |
+| [Methyl Anthranilate](https://www.sheetalaromatics.com/products/aromatic-chemicals/methyl-anthranilate) | 134-20-3 | C8H9NO2 · 151.16 g/mol | Liquid or low-melting solid · 99.5% | Flavours, Perfumery, Soaps & Detergents, Cosmetics, Beverages & Confectionery | Methyl 2-aminobenzoate, Anthranilic acid methyl ester | Structure |
 | [Yara Yara Crystal](https://www.sheetalaromatics.com/products/aromatic-chemicals/yara-yara-crystal) | 93-04-9 | C11H10O · 158.20 g/mol | Crystals · High grade | Perfumery, Fine Fragrance, Specialty Compounding | 2-Methoxynaphthalene (Yara Yara), Methyl 2-naphthyl ether, Nerolin Yara Yara | Structure |
 
 ### Essential Oils (12)

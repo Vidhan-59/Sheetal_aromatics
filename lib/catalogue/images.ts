@@ -559,6 +559,7 @@ export const productImages: Record<string, ProductImage> = {
     alt: "Off-white fine powder spilling from a glass beaker",
     generator: "Figma AI",
   },
+  "methyl-anthranilate": { kind: "structure", src: "/images/structures/methyl-anthranilate.svg", pubchemCid: 8635 },
   "methyl-benzoate": {
     kind: "generated",
     src: "/images/products/methyl-benzoate.webp",
@@ -1030,6 +1031,7 @@ export const productStructures: Record<string, { src: string; pubchemCid: number
   "isoamyl-butyrate": { src: "/images/structures/isoamyl-butyrate.svg", pubchemCid: 7795 },
   "menthol": { src: "/images/structures/menthol.svg", pubchemCid: 1254 },
   "methoxymethyl-triphenyl-phosphonium-chloride": { src: "/images/structures/methoxymethyl-triphenyl-phosphonium-chloride.svg", pubchemCid: 2723799 },
+  "methyl-anthranilate": { src: "/images/structures/methyl-anthranilate.svg", pubchemCid: 8635 },
   "methyl-benzoate": { src: "/images/structures/methyl-benzoate.svg", pubchemCid: 7150 },
   "methyl-eugenol": { src: "/images/structures/methyl-eugenol.svg", pubchemCid: 7127 },
   "methyl-salicylate": { src: "/images/structures/methyl-salicylate.svg", pubchemCid: 4133 },

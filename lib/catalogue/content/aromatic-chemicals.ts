@@ -340,4 +340,78 @@ export const aromaticChemicalsContent: ProductContentMap = {
       },
     ],
   },
+  "methyl-anthranilate": {
+    sections: [
+      {
+        heading: "Where methyl anthranilate is used",
+        paragraphs: [
+          "Methyl anthranilate occurs naturally in Concord grapes and in neroli, ylang-ylang and bergamot oils. The main commercial uses follow from that odour.",
+        ],
+        list: [
+          "Flavours: the characteristic note of grape flavour in beverages, confectionery and chewing gum.",
+          "Perfumery: neroli, orange blossom, jasmine and other white-floral accords.",
+          "Soaps, detergents and cosmetics: as part of the fragrance.",
+          "Schiff bases: it reacts with aldehydes to make fragrance materials such as Aurantiol, made with hydroxycitronellal.",
+          "Bird repellents: it is the active ingredient in products registered in the United States. Such products need their own registration in each market.",
+        ],
+      },
+      {
+        heading: "How to specify methyl anthranilate",
+        paragraphs: [
+          "Quote CAS 134-20-3 and the minimum assay by GC, for example 99.5%. Then list the tests you run on receipt. Colour matters most to many buyers, because the material can darken with light, air and age.",
+          "State whether you need BHT-free material. BHT (butylated hydroxytoluene, CAS 128-37-0) is an antioxidant sometimes added in small amounts to slow darkening. The assay alone does not show whether it is present, so ask for it to be declared on the COA.",
+        ],
+        list: [
+          "Assay by GC, with the method",
+          "Colour and appearance, and the temperature at which they are checked",
+          "Melting or solidification point, refractive index and acid value, where you test them",
+          "BHT-free, or BHT added with the level in ppm",
+          "End use: flavour, fragrance or industrial",
+          "Quantity, packing and destination",
+        ],
+        links: [
+          { label: "How to read a COA for aroma chemicals", href: "/guides/coa-aroma-chemicals" },
+          { label: "Chemical quotation checklist", href: "/guides/chemical-quotation-checklist" },
+        ],
+      },
+      {
+        heading: "Colour change and formulation",
+        paragraphs: [
+          "Methyl anthranilate carries a primary amine group, which reacts with aldehydes to form coloured Schiff bases. A blend that also contains aldehydes such as vanillin or hydroxycitronellal can therefore turn yellow to orange, and its odour can shift as it matures. Test colour stability in the finished base before scaling up, especially in white soaps and creams.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is methyl anthranilate used for?",
+        answer:
+          "Methyl anthranilate is used mainly in grape flavours for beverages, confectionery and chewing gum, and in neroli, orange blossom and jasmine fragrances for perfumes, soaps and cosmetics. It is also a starting material for Schiff base fragrance ingredients and the active ingredient in some registered bird repellents.",
+      },
+      {
+        question: "What is the CAS number of methyl anthranilate?",
+        answer:
+          "The CAS number of methyl anthranilate is 134-20-3 and its EC number is 205-132-4. The molecular formula is C8H9NO2 and the molecular weight is 151.16 g/mol. It is also sold as methyl 2-aminobenzoate or anthranilic acid methyl ester.",
+      },
+      {
+        question: "Is methyl anthranilate a liquid or a solid?",
+        answer:
+          "It can be either. Methyl anthranilate melts at about 24 to 25 °C, so it is a liquid in warm conditions and can crystallise in cool storage or during winter transport. Solidifying is a physical change, not a quality defect. Warm the closed container gently until fully melted, then mix it before sampling or use.",
+      },
+      {
+        question: "What is the difference between BHT-free and BHT-stabilised methyl anthranilate?",
+        answer:
+          "BHT-stabilised material contains a small amount of the antioxidant butylated hydroxytoluene to slow darkening. BHT-free material has none, and some flavour, food and cosmetic buyers ask for it to meet their own ingredient rules. Both can have the same assay, so state which one you need in your enquiry and ask for it to be declared on the COA.",
+      },
+      {
+        question: "Is methyl anthranilate approved as a food flavouring?",
+        answer:
+          "Methyl anthranilate is FEMA 2682 and JECFA 1534, and is listed among synthetic flavouring substances in US regulation 21 CFR 182.60. These listings cover the substance, not a particular lot. Permitted use depends on the food and the destination market, so state both in your enquiry and the grade and documents will be confirmed.",
+      },
+      {
+        question: "Is methyl anthranilate the same as dimethyl anthranilate?",
+        answer:
+          "No. Methyl anthranilate is CAS 134-20-3. Dimethyl anthranilate is methyl N-methylanthranilate, CAS 85-91-6, a different substance with a mandarin-like odour. IFRA restricts dimethyl anthranilate in fragrances because of phototoxicity. Quote the CAS number when you enquire so the two are not confused.",
+      },
+    ],
+  },
 }

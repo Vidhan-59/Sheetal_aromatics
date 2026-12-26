@@ -24,6 +24,7 @@ import guide_pharmaceutical_intermediate_documents from "./pharmaceutical-interm
 import guide_5_methoxy_2_mercaptobenzimidazole_supplier from "./5-methoxy-2-mercaptobenzimidazole-supplier"
 import guide_2_mercaptobenzimidazole_uses from "./2-mercaptobenzimidazole-uses"
 import guide_selenium_metal_powder_supplier_india from "./selenium-metal-powder-supplier-india"
+import guide_methyl_anthranilate_uses from "./methyl-anthranilate-uses"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -48,4 +49,5 @@ export const publishedGuides: Guide[] = [
   guide_5_methoxy_2_mercaptobenzimidazole_supplier,
   guide_2_mercaptobenzimidazole_uses,
   guide_selenium_metal_powder_supplier_india,
+  guide_methyl_anthranilate_uses,
 ]
