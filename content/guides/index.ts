@@ -26,6 +26,7 @@ import guide_2_mercaptobenzimidazole_uses from "./2-mercaptobenzimidazole-uses"
 import guide_selenium_metal_powder_supplier_india from "./selenium-metal-powder-supplier-india"
 import guide_methyl_anthranilate_uses from "./methyl-anthranilate-uses"
 import guide_denatonium_benzoate_uses from "./denatonium-benzoate-uses"
+import guide_tebac_supplier_india from "./tebac-supplier-india"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -52,4 +53,5 @@ export const publishedGuides: Guide[] = [
   guide_selenium_metal_powder_supplier_india,
   guide_methyl_anthranilate_uses,
   guide_denatonium_benzoate_uses,
+  guide_tebac_supplier_india,
 ]

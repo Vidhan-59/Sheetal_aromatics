@@ -153,6 +153,7 @@ const guide: Guide = {
     "ethyl-triphenyl-phosphonium-bromide",
     "methyl-triphenyl-phosphonium-bromide",
   ],
+  relatedGuides: ["tebac-supplier-india", "tbab-uses"],
   relatedIndustries: ["chemical-synthesis", "pharmaceutical"],
   relatedCategories: ["phase-transfer-catalysts"],
   sources: [
