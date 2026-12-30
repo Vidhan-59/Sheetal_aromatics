@@ -44,8 +44,12 @@ export function MegaPanel({
         if ((event.target as Element).closest("a")) onNavigate()
       }}
       className={cn(
-        "absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-b border-border bg-card shadow-overlay transition-[opacity,transform,visibility] duration-250",
-        open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0",
+        "absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-b border-border bg-card shadow-overlay duration-250",
+        // `visibility` is animated only on the way out. On the way in the links must be there at once,
+        // or a quick press of Tab after Enter skips the menu.
+        open
+          ? "visible translate-y-0 opacity-100 transition-[opacity,transform]"
+          : "pointer-events-none invisible -translate-y-2 opacity-0 transition-[opacity,transform,visibility]",
       )}
     >
       <div

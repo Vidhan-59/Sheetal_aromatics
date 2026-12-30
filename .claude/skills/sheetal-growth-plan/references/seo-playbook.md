@@ -168,7 +168,7 @@ Standard `fbq('init', id); fbq('track','PageView')` snippet via `next/script` `a
 
 ### Small fixes
 - `app/favicon.ico` 48×48 (Next serves it automatically).
-- `MobileQuoteBar` (`components/layout/site-header.tsx`): add a WhatsApp icon button → `whatsappLink(...)` from `lib/site-config.ts`.
+- `MobileQuoteBar` (`components/layout/header/mobile-quote-bar.tsx`): add a WhatsApp icon button → `whatsappLink(...)` from `lib/site-config.ts`.
 - Sitemap lastmod: currently `siteConfig.contentUpdated`; ideally per-product `updatedAt`.
 - IndexNow: `public/<key>.txt` + POST to `https://api.indexnow.org/indexnow` with `host`, `key`, `keyLocation`, `urlList`. Google doesn't use IndexNow — use sitemap + URL Inspection.
 

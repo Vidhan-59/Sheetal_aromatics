@@ -21,16 +21,16 @@ npm run blog:check    # validates guides in content/guides/
 | Add / edit a product | `lib/catalogue/products/<section>.ts` (field rules: `lib/catalogue/types.ts`) |
 | Long-form product copy | `lib/catalogue/content/<section>.ts`, keyed by slug |
 | Product image or credit | `lib/catalogue/images.ts` (+ files in `public/images/products/`) |
-| Add a category | `lib/catalogue/categories.ts`, new `products/<section>.ts` listed in `lib/catalogue/index.ts`, palette in `components/product/product-visual.tsx` |
+| Add a category | `lib/catalogue/categories.ts`, new `products/<section>.ts` listed in `lib/catalogue/index.ts`, palette in `components/product/product-visual.tsx`; then make its menu picture with `scripts/category-thumbs.mts` |
 | Company facts (address, phone, GST, IEC) | `lib/site-config.ts` — the only place they live |
-| Header / footer menus | `lib/navigation.ts` |
+| Header / footer menus | `lib/navigation.ts` (entries), `components/layout/header/` (header, menus, search, phone bar) |
 | FAQs, industries, authors | `lib/content/faqs.ts`, `lib/content/industries.ts`, `lib/content/authors.ts` |
 | Buyer guides (blog) | `content/guides/<slug>.ts`; workflow in `blog/README.md` |
 | Page titles, meta, JSON-LD | `lib/seo/index.ts`; `/llms.txt` text in `lib/seo/llms.ts` |
 | Product SEO title / description | `productSeoTitle` / `productSeoDescription` in `lib/catalogue/index.ts`, or `seo` on the product |
-| Enquiry form | UI `components/forms/`, handler `app/api/enquiry/route.ts` |
+| Enquiry form | UI `components/forms/`, handler `app/api/enquiry/route.ts`, rules both share `lib/enquiry-rules.ts` |
 | Analytics, consent, Meta Pixel | `lib/tracking/`, `components/analytics/`; see `docs/TRACKING.md` |
-| Colours, fonts, global styles | `app/globals.css`, fonts in `app/layout.tsx` |
+| Any visual change | read `docs/DESIGN-SYSTEM.md` first; styles and tokens in `app/globals.css`, fonts in `app/layout.tsx` |
 
 ## Layout
 
@@ -40,7 +40,7 @@ components/
   layout/               header, footer, breadcrumbs, page primitives, motion
   product/              product cards, images, explorer, search
   forms/                quote form, enquiry buttons
-  sections/             reusable page sections (CTA band, FAQ list, trust points)
+  sections/             reusable page sections (photo hero, CTA band, FAQ list, trust points)
   analytics/            consent banner, tag loaders, view tracking
   seo/                  JSON-LD
   brand/ ui/            logo; shadcn primitives
@@ -53,8 +53,8 @@ lib/
   site-config.ts navigation.ts utils.ts
 content/guides/         published buyer guides
 blog/                   blog drafts, plan and log (not served)
-scripts/                product-image, structure-drawing and blog tooling
-docs/                   business, brand, voice, tracking docs; reports/ is history
+scripts/                product-image, category-picture, structure-drawing and blog tooling
+docs/                   design system, business, brand, voice, tracking docs; reports/ is history
 public/                 images, logos, icons
 ```
 

@@ -11,8 +11,8 @@
   states. See docs/DESIGN-SYSTEM.md for how to use it.
 
   Look: a well-set specification sheet. Deep forest green, warm paper surfaces,
-  charcoal ink, thin rules, monospaced identifiers (CAS, GST, IEC) and one
-  restrained brass accent. The hexagon comes from the logo. The logo colours
+  charcoal ink, thin rules, identifiers (CAS, GST, IEC) in equal-width digits and
+  one restrained brass accent. The hexagon comes from the logo. The logo colours
   (#CC3300 and #6C6CFF) belong to the logo only.
 */
 
@@ -998,7 +998,7 @@
     opacity: 1;
     transform: none;
   }
-  .motion .reveal.reveal-image {
+  .motion .reveal.reveal-image > * {
     clip-path: none;
   }
 
@@ -1026,7 +1026,9 @@
   }
   .motion .reveal {
     opacity: 1 !important;
-    clip-path: none !important;
     transform: none !important;
+  }
+  .motion .reveal.reveal-image > * {
+    clip-path: none !important;
   }
 }

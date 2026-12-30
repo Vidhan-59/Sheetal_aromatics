@@ -34,7 +34,8 @@ export function ProductExplorer({
   // render this whole section on the client and drop the grid from the static HTML.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    setQuery(params.get("q") ?? "")
+    // Anything typed before this script arrived comes first.
+    setQuery((typed) => typed || (params.get("q") ?? ""))
     setCategory(params.get("category") ?? "")
     setReady(true)
     const onQuery = (event: Event) => {

@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { Search, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -21,6 +21,13 @@ export function FilterInput({
   onChange: (value: string) => void
   className?: string
 }) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  // On a slow connection someone can type before this script arrives: apply what is already in the box.
+  useEffect(() => {
+    if (inputRef.current?.value) onChange(inputRef.current.value)
+  }, [onChange])
+
   return (
     <div className={cn("relative", className)}>
       <label htmlFor={id} className="sr-only">
@@ -31,6 +38,7 @@ export function FilterInput({
         className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
       />
       <input
+        ref={inputRef}
         id={id}
         type="search"
         value={value}
