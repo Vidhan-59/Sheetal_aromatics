@@ -3,26 +3,23 @@ import Link from "next/link"
 import { ArrowRight, FileText, Globe2, Package, PackageSearch, ShieldCheck, Tags } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Container, Eyebrow, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { HexIcon } from "@/components/brand/hex-icon"
+import { Container, Eyebrow, Section, SectionHeading, Steps, type Step } from "@/components/layout/layout-primitives"
 import { Reveal } from "@/components/layout/reveal"
-import { ProductImage } from "@/components/product/product-image"
+import { CategoryTile } from "@/components/product/category-tile"
+import { HeroShowcase, type ShowcaseItem } from "@/components/sections/hero-showcase"
+import { IndustryList } from "@/components/sections/industry-list"
 import { MolecularField } from "@/components/sections/molecular-field"
 import { QualityLabVideo, SiteImage } from "@/components/sections/site-media"
 import { CtaBand } from "@/components/sections/cta-band"
 import { FaqList } from "@/components/sections/faq-list"
 import { JsonLd } from "@/components/seo/json-ld"
 import { pageMetadata, localBusinessSchema } from "@/lib/seo"
-import { industries, industryHref } from "@/lib/content/industries"
 import { siteConfig, yearsOfExperience } from "@/lib/site-config"
 import { featuredFaqs } from "@/lib/content/faqs"
-import { pluralize } from "@/lib/utils"
-import {
-  categoryCover,
-  countByCategory,
-  getProductBySlug,
-  productCategories,
-  productsDatabase,
-} from "@/lib/catalogue"
+import { cn } from "@/lib/utils"
+import { categoryName, getProductBySlug, productCategories, productHref, productsDatabase } from "@/lib/catalogue"
+import { productImageAlt, productImageFor } from "@/lib/catalogue/images"
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Supplier & Exporter, India | Sheetal Aromatics",
@@ -49,18 +46,38 @@ export const metadata: Metadata = pageMetadata({
   ],
 })
 
-/* Representative products used for the hero mosaic — one per category so the
-   range is visible at a glance rather than described. */
-const heroSamples = [
-  "clove-oil",
+/* Products shown in the hero panel — from six different groups, so the range is
+   visible at a glance rather than described. */
+const heroItems: ShowcaseItem[] = [
   "benzyl-acetate",
+  "clove-oil",
   "ashwagandha",
   "benzyl-triphenyl-phosphonium-chloride",
   "sodium-metal",
   "2-mercapto-5-methoxybenzimidazole",
 ]
   .map((slug) => getProductBySlug(slug))
-  .filter(Boolean)
+  .flatMap((product) => {
+    const image = product && productImageFor(product.slug)
+    if (!product || !image || image.kind === "structure") return []
+    const rows: ShowcaseItem["rows"] = []
+    if (product.casNumber) rows.push({ label: "CAS number", value: product.casNumber, kind: "ident" })
+    if (product.botanicalName) rows.push({ label: "Botanical name", value: product.botanicalName, kind: "latin" })
+    if (product.molecularFormula) rows.push({ label: "Formula", value: product.molecularFormula, kind: "formula" })
+    if (product.plantPart) rows.push({ label: "Plant part", value: product.plantPart })
+    if (product.physicalForm) rows.push({ label: "Form", value: product.physicalForm })
+    if (product.typicalGrade) rows.push({ label: "Typical grade", value: product.typicalGrade })
+    return [
+      {
+        name: product.name,
+        href: productHref(product),
+        category: categoryName(product.category),
+        rows: rows.slice(0, 3),
+        image: image.srcSmall,
+        alt: productImageAlt(product, image),
+      },
+    ]
+  })
 
 const countWords: Record<number, string> = { 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight" }
 
@@ -85,6 +102,14 @@ const capabilities = [
     title: "Consistent, direct contact",
     body: "The firm is run by its partners. Enquiries are answered by the people who source the material, not routed through a queue.",
   },
+]
+
+const exportSteps: Step[] = [
+  { title: "Enquiry", body: "You send the product, quantity, specification and destination." },
+  { title: "Confirmation", body: "We confirm what can be supplied and against which specification." },
+  { title: "Quotation", body: "Pricing, packing and terms are quoted for your requirement." },
+  { title: "Documentation", body: "Paperwork is prepared for the agreed terms and destination." },
+  { title: "Despatch", body: "Shipment is coordinated and tracked through to delivery." },
 ]
 
 const privateLabelPoints = [
@@ -116,189 +141,129 @@ export default function HomePage() {
       <JsonLd data={[localBusinessSchema()]} />
 
       {/* ------------------------------- Hero ------------------------------ */}
-      <section className="relative overflow-hidden bg-forest-900 text-white">
-        {/* Background photograph, faded under a forest-green wash so the copy stays readable */}
-        {/* Hidden on phones: under the dark wash it adds little, and as a decorative LCP
-            element it held mobile LCP at ~3 s. The heading becomes the LCP there instead. */}
-        <div aria-hidden="true" className="absolute inset-0 hidden md:block">
-          <SiteImage
-            name="plant-exterior"
-            priority
-            kenBurns
-            sizes="(max-width: 767px) 160px, 100vw"
-            className="opacity-50"
-          />
-        </div>
+      <section className="on-dark relative overflow-hidden bg-forest-900 text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-900/80 to-forest-900/45"
+          className="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_78%_30%,rgb(27_90_63/0.55),transparent_70%)]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-forest-950/50" />
-        <MolecularField className="opacity-60 [mask-image:linear-gradient(100deg,transparent_8%,black_55%)]" />
+        <MolecularField className="opacity-70 [mask-image:linear-gradient(100deg,transparent_20%,black_60%)]" />
 
-        <Container className="relative grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-28">
-          <div>
-            <Eyebrow className="text-brass-400">
-              Chemical trader in Gujarat · since {siteConfig.establishedYear}
-            </Eyebrow>
-
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-              Chemical supplier &amp; exporter from Ahmedabad, India
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-100/85">
-              {yearsOfExperience}+ years supplying aromatic chemicals, phase transfer catalysts, pharma intermediates, essential
-              oils, Ayurvedic raw materials, metals, food &amp; pharma ingredients and specialty chemicals to manufacturers,
-              distributors, importers and procurement teams in India and abroad, with custom manufacturing to your own
-              specification.
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="inverted">
-                <Link href="/request-a-quote">Request a Quote</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline-inverted">
-                <Link href="/products">
-                  Explore Products
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-              </Button>
+        <Container className="relative">
+          <div className="grid gap-12 pb-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-18">
+            <div>
+              <Eyebrow>Chemical trader in Gujarat · since {siteConfig.establishedYear}</Eyebrow>
+              <h1 className="mt-4 text-display font-semibold">
+                Chemical supplier &amp; exporter from Ahmedabad, India
+              </h1>
+              <p className="mt-6 max-w-xl text-lead text-forest-100/85">
+                {yearsOfExperience}+ years supplying aromatic chemicals, phase transfer catalysts, pharma intermediates,
+                essential oils, Ayurvedic raw materials, metals, food &amp; pharma ingredients and specialty chemicals to
+                manufacturers, distributors, importers and procurement teams in India and abroad, with custom
+                manufacturing to your own specification.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg" variant="brass">
+                  <Link href="/request-a-quote">
+                    Request a Quote
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline-inverted">
+                  <Link href="/products">Explore Products</Link>
+                </Button>
+              </div>
             </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block font-display text-3xl font-semibold tabular-nums text-white">
-                      {stat.value}
-                    </span>
-                    <span className="mt-1 block text-xs leading-snug text-forest-100/65">{stat.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Product mosaic */}
-          <div className="relative hidden lg:block">
-            <div className="grid grid-cols-3 gap-3">
-              {heroSamples.map((product, i) => (
-                <div key={product!.slug} className={i % 2 === 0 ? "translate-y-5" : undefined}>
-                  <div
-                    className="float-slow zoom-on-hover overflow-hidden rounded-lg border border-white/15 shadow-2xl"
-                    style={{ animationDelay: `${-i * 1.3}s`, animationDuration: `${7 + (i % 3)}s` }}
-                  >
-                    <div className="aspect-square">
-                      {/* Lazy, not priority: the mosaic is hidden below lg, and hidden lazy images are never fetched. */}
-                      <ProductImage product={product!} sizes="180px" />
-                    </div>
-                  </div>
-                </div>
-              ))}
+            {/* Tablets and wider: on phones the category pictures follow directly below. */}
+            <div className="hidden md:block">
+              <HeroShowcase items={heroItems} />
             </div>
           </div>
+
+          <dl className="grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={cn(
+                  "flex flex-col-reverse justify-end border-white/15 py-6 pr-4 lg:py-7",
+                  i % 2 === 1 && "border-l pl-5",
+                  i > 1 && "border-t lg:border-t-0",
+                  i > 0 && "lg:border-l lg:pl-7",
+                )}
+              >
+                <dt className="mt-1 text-sm text-forest-100/75">{stat.label}</dt>
+                <dd className="font-display text-[2rem] font-semibold leading-none tabular-nums tracking-tight">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
-      {/* --------------------------- Trust strip --------------------------- */}
-      <div className="border-b border-border bg-muted">
+      {/* ---------------------------- Registrations ------------------------ */}
+      <section aria-label="Company registration" className="border-b border-border bg-muted">
         <Container>
-          <ul className="grid divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-5 text-sm lg:grid-cols-4">
             {[
               { k: "Constitution", v: `${siteConfig.legalForm}, Gujarat` },
-              { k: "GST", v: siteConfig.registrations[0].value },
-              { k: "IEC", v: siteConfig.registrations[1].value },
+              { k: "GST", v: siteConfig.registrations[0].value, ident: true },
+              { k: "IEC", v: siteConfig.registrations[1].value, ident: true },
               { k: "Enquiries", v: "Export & domestic, B2B only" },
             ].map((item) => (
-              <li key={item.k} className="px-0 py-4 lg:px-6 lg:first:pl-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{item.k}</p>
-                <p className="mt-1 font-medium">{item.v}</p>
-              </li>
+              <div key={item.k}>
+                <dt className="text-caption text-muted-foreground">{item.k}</dt>
+                <dd className={cn("mt-0.5 font-medium", item.ident && "ident")}>{item.v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Container>
-      </div>
+      </section>
 
       {/* ---------------------------- Categories --------------------------- */}
-      <Section tone="paper">
+      <Section>
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
             <SectionHeading
               eyebrow="Product range"
               title={`${countWords[productCategories.length] ?? productCategories.length} product groups, one point of contact`}
               description="Browse the catalogue by category, or search for a product name or CAS number. Every product page carries the identifiers we hold and a direct route to an enquiry."
             />
-            <Link href="/products" className="link-underline pb-2">
+            <Link href="/products" className="link-underline">
               View all products
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
 
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {productCategories.map((category, i) => {
-              const sample = categoryCover(category.slug)
-              return (
-                <Reveal as="li" key={category.slug} delay={i * 60} className="h-full">
-                  <article className="tile group flex h-full flex-col overflow-hidden">
-                    <div className="aspect-[16/9] overflow-hidden border-b border-border">
-                      {sample && (
-                        <ProductImage
-                          product={sample}
-                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 55vw"
-                          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="text-lg font-semibold">
-                          <Link href={`/products/${category.slug}`} className="after:absolute after:inset-0 hover:text-primary">
-                            {category.name}
-                          </Link>
-                        </h3>
-                        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                          {pluralize(countByCategory(category.slug), "product")}
-                        </span>
-                      </div>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                        {category.description}
-                      </p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                        View products
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                        />
-                      </span>
-                    </div>
-                  </article>
-                </Reveal>
-              )
-            })}
-
-            <Reveal as="li" delay={productCategories.length * 60} className="h-full sm:col-span-2 lg:col-span-3">
-              <div className="flex h-full flex-col justify-between gap-6 rounded-lg border border-dashed border-forest-300 bg-forest-50 p-6 dark:bg-secondary md:flex-row md:items-center">
-                <div className="max-w-2xl">
-                  <h3 className="text-lg font-semibold">Looking for something not listed?</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Our catalogue reflects what we supply most often. If you need a related product or a different
-                    grade, send the specification and we will tell you what can be arranged.
-                  </p>
-                </div>
-                <Button asChild variant="outline" className="self-start md:self-center">
-                  <Link href="/request-a-quote">Send a specification</Link>
-                </Button>
-              </div>
-            </Reveal>
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {productCategories.map((category, i) => (
+              <Reveal as="li" key={category.slug} delay={(i % 4) * 60}>
+                <CategoryTile category={category} text={category.description} />
+              </Reveal>
+            ))}
           </ul>
+
+          <Reveal className="mt-5">
+            <div className="flex flex-col justify-between gap-5 rounded-lg bg-forest-100/70 p-6 md:flex-row md:items-center md:px-8">
+              <div className="max-w-2xl">
+                <h3 className="text-item font-semibold">Looking for something not listed?</h3>
+                <p className="mt-1.5 text-body text-muted-foreground">
+                  Our catalogue reflects what we supply most often. If you need a related product or a different grade,
+                  send the specification and we will tell you what can be arranged.
+                </p>
+              </div>
+              <Button asChild variant="outline" className="self-start md:self-center">
+                <Link href="/request-a-quote">Send a specification</Link>
+              </Button>
+            </div>
+          </Reveal>
         </Container>
       </Section>
 
       {/* --------------------------- Capabilities -------------------------- */}
       <Section tone="muted">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <SectionHeading
               eyebrow={`${yearsOfExperience}+ years of trusted product & export experience`}
               title="How we work with buyers"
@@ -310,102 +275,87 @@ export default function HomePage() {
                     paperwork and the questions a serious buyer needs answered before placing an order.
                   </p>
                   <p className="mt-4">
-                    We are a {siteConfig.legalForm.toLowerCase()} run by its partners, {" "}
+                    We are a {siteConfig.legalForm.toLowerCase()} run by its partners,{" "}
                     {siteConfig.partners.map((p) => p.name).join(" and ")}.
                   </p>
                 </>
               }
             />
 
-            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
               {capabilities.map((item, i) => (
-                <Reveal as="li" key={item.title} delay={i * 70}>
-                  <item.icon aria-hidden="true" className="h-6 w-6 text-accent" />
-                  <h3 className="mt-4 text-base font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                <Reveal as="li" key={item.title} delay={i * 60}>
+                  <HexIcon icon={item.icon} />
+                  <h3 className="mt-4 text-item font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-body text-muted-foreground">{item.body}</p>
                 </Reveal>
               ))}
             </ul>
           </div>
 
           <Reveal className="reveal-image mt-14">
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-border shadow-lg lg:aspect-[21/9]">
-              <QualityLabVideo />
+            <figure className="overflow-hidden rounded-xl bg-forest-900 sm:relative sm:aspect-video lg:aspect-[21/9]">
+              <div className="aspect-video sm:absolute sm:inset-0 sm:aspect-auto">
+                <QualityLabVideo />
+              </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-forest-950/10 to-transparent"
+                className="absolute inset-0 hidden bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent sm:block"
               />
-              <p className="absolute bottom-5 left-5 right-5 max-w-xl text-sm font-medium leading-relaxed text-white sm:bottom-7 sm:left-7 sm:text-base">
-                Every enquiry is matched against the specification you work to — grade, assay and documentation
-                confirmed before an order is placed.
-              </p>
-            </div>
+              <figcaption className="p-5 text-white sm:absolute sm:inset-x-8 sm:bottom-7 sm:p-0">
+                <p className="max-w-2xl text-body font-medium sm:text-lead">
+                  Every enquiry is matched against the specification you work to — grade, assay and documentation
+                  confirmed before an order is placed.
+                </p>
+                <p className="mt-1.5 text-xs text-white/80">Representative video</p>
+              </figcaption>
+            </figure>
           </Reveal>
         </Container>
       </Section>
 
       {/* ------------------------------ Export ----------------------------- */}
-      <Section tone="paper">
+      <Section>
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
               <SectionHeading
                 eyebrow="Global supply & export"
                 title="Built around how international buyers actually procure"
                 description="Overseas enquiries need more than a price. They need the specification confirmed, the packing agreed, the paperwork lined up and someone who replies. That is the part we work hardest to get right."
               />
-              <Button asChild variant="outline" className="mt-8">
+              <Button asChild variant="outline" className="mt-7">
                 <Link href="/export">
                   How we handle export enquiries
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <Reveal className="reveal-image mt-10">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border shadow-md">
-                  <SiteImage name="warehouse" kenBurns representative sizes="(min-width: 1024px) 560px, 100vw" />
-                </div>
-              </Reveal>
             </div>
-
-            <ol className="relative space-y-8 border-l border-border pl-8">
-              {[
-                ["Enquiry", "You send the product, quantity, specification and destination."],
-                ["Confirmation", "We confirm what can be supplied and against which specification."],
-                ["Quotation", "Pricing, packing and terms are quoted for your requirement."],
-                ["Documentation", "Paperwork is prepared for the agreed terms and destination."],
-                ["Despatch", "Shipment is coordinated and tracked through to delivery."],
-              ].map(([title, body], i) => (
-                <Reveal as="li" key={title} delay={i * 60} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[2.3rem] top-1 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-[11px] font-semibold tabular-nums text-accent"
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className="text-base font-semibold">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
-                </Reveal>
-              ))}
-            </ol>
+            <Reveal className="reveal-image">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                <SiteImage name="warehouse" kenBurns representative sizes="(min-width: 1024px) 560px, 100vw" />
+              </div>
+            </Reveal>
           </div>
+          <Steps steps={exportSteps} layout="row" className="mt-14" />
         </Container>
       </Section>
 
       {/* ------------------------- Private labelling ----------------------- */}
       <Section tone="muted">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
             <div>
               <SectionHeading
                 eyebrow="Private labelling & custom packaging"
                 title="Your brand. Our chemical supply expertise."
                 description="Distributors, importers and new chemical brands can source products from us under their own name, in the pack sizes and labels they sell."
               />
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Button asChild>
                   <Link href="/private-label">
                     Explore private labelling
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    <ArrowRight aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
@@ -413,15 +363,15 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-            <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 lg:grid-cols-1">
-              {privateLabelPoints.map((point, i) => (
-                <Reveal as="li" key={point.title} delay={i * 60} className="flex gap-4 bg-card p-6">
-                  <point.icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+            <ul className="surface divide-y divide-border">
+              {privateLabelPoints.map((point) => (
+                <li key={point.title} className="flex gap-5 p-6">
+                  <HexIcon icon={point.icon} />
                   <div>
-                    <h3 className="text-base font-semibold">{point.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
+                    <h3 className="text-item font-semibold">{point.title}</h3>
+                    <p className="mt-1 text-body text-muted-foreground">{point.body}</p>
                   </div>
-                </Reveal>
+                </li>
               ))}
             </ul>
           </div>
@@ -429,9 +379,9 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------- Local / industries -------------------- */}
-      <Section tone="paper" spacing="tight">
+      <Section>
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <SectionHeading
               eyebrow="Ahmedabad, Gujarat · India · Export"
               title={`Chemical trader in Gujarat, supplying India and ${siteConfig.exportCountries} countries`}
@@ -443,40 +393,28 @@ export default function HomePage() {
                     your industry to see the materials it typically sources from us.
                   </p>
                   <p className="mt-4">
-                    <Link href="/chemical-supplier-ahmedabad-gujarat" className="link-underline">
+                    <Link href="/chemical-supplier-ahmedabad-gujarat" className="link-underline inline">
                       Buying locally? Office address, hours and how local orders work
                     </Link>
                   </p>
                 </>
               }
             />
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {industries.map((industry) => (
-                <li key={industry.slug}>
-                  <Link
-                    href={industryHref(industry)}
-                    className="group flex h-full flex-col rounded-md border border-border bg-card p-4 transition-colors hover:border-forest-300 hover:bg-secondary"
-                  >
-                    <span className="text-sm font-semibold group-hover:text-primary">{industry.name}</span>
-                    <span className="mt-1 text-xs leading-relaxed text-muted-foreground">{industry.summary}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <IndustryList />
           </div>
         </Container>
       </Section>
 
       {/* -------------------------------- FAQ ------------------------------ */}
-      <Section tone="muted" spacing="tight">
+      <Section tone="muted">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <SectionHeading eyebrow="Before you enquire" title="Questions buyers ask us first" />
             <div>
               <FaqList items={featuredFaqs} />
-              <Link href="/faq" className="link-underline mt-6 inline-flex">
+              <Link href="/faq" className="link-underline mt-6">
                 All buyer FAQs
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
           </div>

@@ -1,15 +1,18 @@
 import type { Metadata } from "next"
-import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
+import { Fragment } from "react"
+import { Navigation } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Container, PageHeader, Section } from "@/components/layout/layout-primitives"
 import { QuoteForm } from "@/components/forms/quote-form"
+import { ContactChannels } from "@/components/sections/contact-channels"
 import { CtaBand } from "@/components/sections/cta-band"
 import { HowWeQuote } from "@/components/sections/how-we-quote"
+import { OfficeMap } from "@/components/sections/office-map"
 import { localBusinessSchema, pageMetadata, webPageSchema } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
-import { addressLines, directionsLink, mapsEmbed, mapsLink, siteConfig, whatsappLink } from "@/lib/site-config"
+import { addressLines, directionsLink, mapsLink, siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Sheetal Aromatics, Ahmedabad, India",
@@ -23,38 +26,6 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default function ContactPage() {
-  const channels = [
-    {
-      icon: Phone,
-      title: "Phone",
-      lines: [
-        {
-          label: `${siteConfig.contact.phonePrimary.display} · ${siteConfig.contact.phonePrimary.contactName}`,
-          href: `tel:${siteConfig.contact.phonePrimary.e164}`,
-        },
-        {
-          label: `${siteConfig.contact.phoneSecondary.display} · ${siteConfig.contact.phoneSecondary.contactName}`,
-          href: `tel:${siteConfig.contact.phoneSecondary.e164}`,
-        },
-      ],
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      lines: [{ label: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` }],
-    },
-    {
-      icon: MessageCircle,
-      title: "WhatsApp",
-      lines: [
-        {
-          label: siteConfig.contact.phonePrimary.display,
-          href: whatsappLink("Hello, I would like to enquire about a product supplied by Sheetal Aromatics."),
-        },
-      ],
-    },
-  ]
-
   return (
     <>
       <JsonLd
@@ -69,148 +40,87 @@ export default function ContactPage() {
       />
       <Breadcrumbs trail={[{ name: "Contact", href: "/contact" }]} />
 
-      <Section tone="paper" spacing="tight">
-        <Container>
-          <SectionHeading
-            as="h1"
-            eyebrow="Get in touch"
-            title="Contact Sheetal Aromatics"
-            description="Enquiries are answered by the partners directly. For a quotation, the form below captures everything we need to reply properly the first time."
-          />
-        </Container>
-      </Section>
+      <PageHeader
+        eyebrow="Get in touch"
+        title="Contact Sheetal Aromatics"
+        description="Enquiries are answered by the partners directly. For a quotation, the form below captures everything we need to reply properly the first time."
+      />
 
       <Section tone="muted" spacing="tight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            {/* Details */}
-            <div className="space-y-8">
-              <div className="rounded-lg border border-border bg-card p-7">
-                <div className="flex gap-4">
-                  <MapPin aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  <div>
-                    <h2 className="text-base font-semibold">Office address</h2>
-                    <address className="mt-2 text-sm not-italic leading-relaxed text-muted-foreground">
-                      {addressLines.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </address>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <Button asChild size="sm">
-                        <a href={directionsLink} target="_blank" rel="noopener noreferrer">
-                          <Navigation aria-hidden="true" className="h-4 w-4" />
-                          Get directions
-                        </a>
-                      </Button>
-                      <Button asChild variant="outline" size="sm">
-                        <a href={mapsLink} target="_blank" rel="noopener noreferrer">
-                          Open in Google Maps
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div className="space-y-9">
+              <div>
+                <h2 className="text-subheading font-semibold">Talk to us directly</h2>
+                <ContactChannels
+                  names
+                  message="Hello, I would like to enquire about a product supplied by Sheetal Aromatics."
+                  className="mt-4 border-y border-border"
+                />
+              </div>
+
+              <div>
+                <h2 className="text-subheading font-semibold">Office address</h2>
+                <address className="mt-3 text-body not-italic text-muted-foreground">
+                  {addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Button asChild variant="outline" size="sm">
+                    <a href={directionsLink} target="_blank" rel="noopener noreferrer">
+                      <Navigation aria-hidden="true" />
+                      Get directions
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" size="sm">
+                    <a href={mapsLink} target="_blank" rel="noopener noreferrer">
+                      Open in Google Maps
+                    </a>
+                  </Button>
                 </div>
               </div>
 
-              {channels.map((channel) => (
-                <div key={channel.title} className="rounded-lg border border-border bg-card p-7">
-                  <div className="flex gap-4">
-                    <channel.icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                    <div className="min-w-0">
-                      <h2 className="text-base font-semibold">{channel.title}</h2>
-                      <ul className="mt-2 space-y-1.5">
-                        {channel.lines.map((line) => (
-                          <li key={line.href}>
-                            <a
-                              href={line.href}
-                              {...(line.href.startsWith("http")
-                                ? { target: "_blank", rel: "noopener noreferrer" }
-                                : {})}
-                              className="break-words text-sm text-muted-foreground transition-colors hover:text-foreground"
-                            >
-                              {line.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
+              <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-[1fr_auto] xl:gap-6">
+                <div>
+                  <h2 className="text-subheading font-semibold">Business hours</h2>
+                  <p className="mt-3 text-body text-muted-foreground">
+                    {siteConfig.businessHours.summary}
+                    <span className="block">{siteConfig.businessHours.closed}</span>
+                  </p>
                 </div>
-              ))}
-
-              <div className="rounded-lg border border-border bg-card p-7">
-                <div className="flex gap-4">
-                  <Clock aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  <div>
-                    <h2 className="text-base font-semibold">Business hours</h2>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {siteConfig.businessHours.summary}
-                      <span className="block">{siteConfig.businessHours.closed}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-border bg-card p-7">
-                <h2 className="text-base font-semibold">Registration</h2>
-                <dl className="mt-3 space-y-2 text-sm">
-                  <div className="flex gap-2">
+                <div>
+                  <h2 className="text-subheading font-semibold">Registration</h2>
+                  <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                     <dt className="text-muted-foreground">Constitution</dt>
                     <dd className="font-medium">{siteConfig.legalForm}</dd>
-                  </div>
-                  {siteConfig.registrations.map((reg) => (
-                    <div key={reg.label} className="flex gap-2">
-                      <dt className="text-muted-foreground">{reg.label}</dt>
-                      <dd className="font-mono font-medium">{reg.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                    {siteConfig.registrations.map((reg) => (
+                      <Fragment key={reg.label}>
+                        <dt className="text-muted-foreground">{reg.label}</dt>
+                        <dd className="ident font-medium">{reg.value}</dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </div>
               </div>
             </div>
 
-            {/* Form */}
             <div>
-              <div className="rounded-lg border border-border bg-card p-6 sm:p-9">
-                <h2 className="text-2xl font-semibold tracking-tight">Send an enquiry</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Fields marked with an asterisk are required. Everything else helps us answer more precisely.
-                </p>
-                <QuoteForm className="mt-8" kind="general" />
-              </div>
+              <h2 className="text-subheading font-semibold">Send an enquiry</h2>
+              <p className="mt-2 text-body text-muted-foreground">
+                Anything you can add beyond the required fields helps us answer more precisely.
+              </p>
+              <QuoteForm className="mt-5" kind="general" />
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* Map */}
       <Section tone="paper" spacing="tight">
         <Container>
-          <h2 className="text-lg font-semibold">Find us</h2>
-          <div className="mt-5 overflow-hidden rounded-lg border border-border">
-            <iframe
-              title={`Map showing the location of ${siteConfig.name} in Ahmedabad, Gujarat`}
-              src={mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[380px] w-full border-0"
-            />
-          </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">
-              Map loaded from Google Maps. Please confirm the exact approach and gate before visiting.
-            </p>
-            <a
-              href={directionsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline text-sm"
-            >
-              <Navigation aria-hidden="true" className="h-3.5 w-3.5" />
-              Get directions
-            </a>
-          </div>
+          <OfficeMap note="Map loaded from Google Maps. Please confirm the exact approach and gate before visiting." />
         </Container>
       </Section>
 

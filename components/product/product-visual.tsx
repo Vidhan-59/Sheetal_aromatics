@@ -51,7 +51,7 @@ export function MolecularFormula({ formula, className }: { formula: string; clas
   return (
     // A single copy of the text (subscripted digits), so screen readers and text
     // extractors both read "C6H7KO2" instead of the formula twice.
-    <span className={cn("font-mono tabular-nums", className)}>
+    <span className={cn("ident", className)}>
       {parts.map((part, i) =>
         /^\d+$/.test(part) ? (
           <sub key={i} className="text-[0.72em]">
@@ -439,17 +439,4 @@ export function ProductVisual({ product, className }: ProductVisualProps) {
 
     </svg>
   )
-}
-
-/** Category tiles reuse the same visual language via a representative product. */
-export function CategoryVisual({
-  sample,
-  className,
-}: {
-  category: CategorySlug
-  sample: Product | undefined
-  className?: string
-}) {
-  if (!sample) return <div className={cn("bg-muted", className)} aria-hidden="true" />
-  return <ProductVisual product={sample} className={className} />
 }

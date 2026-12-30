@@ -1,11 +1,19 @@
 import Link from "next/link"
-import { ArrowRight, TriangleAlert } from "lucide-react"
+import { TriangleAlert } from "lucide-react"
 
 import { MolecularFormula } from "@/components/product/product-visual"
 import { ProductImage } from "@/components/product/product-image"
 import { cn } from "@/lib/utils"
 import { categoryName, productHref, type Product } from "@/lib/catalogue"
 
+/**
+ * Product card: picture, name, one-line summary, then the identifiers a buyer
+ * checks first, set like the rows of a specification sheet. On phones it becomes
+ * a compact row, so a long list stays quick to scan.
+ *
+ * Styles are in globals.css under "Product card": the catalogue page holds 90 of
+ * these, and utility classes repeated on each one made its HTML very heavy.
+ */
 export function ProductCard({
   product,
   showCategory = false,
@@ -19,80 +27,60 @@ export function ProductCard({
   priority?: boolean
 }) {
   return (
-    <div className={cn("tile group flex h-full flex-col overflow-hidden", className)}>
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-muted">
+    <article className={cn("tile pcard", className)}>
+      <div className="tile-media pcard-media">
         <ProductImage
           product={product}
           priority={priority}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 112px"
         />
-        {product.casNumber && (
-          <span className="absolute right-3 top-3 rounded-sm bg-background/90 px-2 py-1 font-mono text-[11px] tabular-nums text-muted-foreground shadow-sm">
-            CAS {product.casNumber}
-          </span>
-        )}
-        {product.molecularFormula && (
-          <MolecularFormula
-            formula={product.molecularFormula}
-            className="absolute bottom-3 left-3 rounded-sm bg-background/90 px-2 py-1 text-[11px] font-medium text-foreground shadow-sm"
-          />
-        )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        {showCategory && (
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-            {categoryName(product.category)}
-          </p>
-        )}
-
-        <h3 className="text-base font-semibold leading-snug">
-          <Link href={productHref(product)} className="after:absolute after:inset-0 hover:text-primary">
+      <div className="pcard-body">
+        {showCategory && <p className="pcard-kicker">{categoryName(product.category)}</p>}
+        <h3 className="tile-title pcard-title">
+          <Link href={productHref(product)} className="cover-link">
             {product.name}
           </Link>
         </h3>
-
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
+        <p className="pcard-summary">{product.summary}</p>
 
         {product.hazard && (
-          <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-destructive">
-            <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>{product.hazard.split(";")[0]}</span>
+          <p className="pcard-hazard">
+            <TriangleAlert aria-hidden="true" />
+            {product.hazard.split(";")[0]}
           </p>
         )}
 
-        {product.physicalForm && (
-          <p className="mt-4 text-xs text-muted-foreground">{product.physicalForm}</p>
-        )}
-
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-          View product
-          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
+        <dl className="pcard-specs">
+          {product.casNumber && (
+            <div>
+              <dt>CAS</dt>
+              <dd className="ident">{product.casNumber}</dd>
+            </div>
+          )}
+          {product.molecularFormula && (
+            <div className="max-sm:hidden">
+              <dt>Formula</dt>
+              <dd>
+                <MolecularFormula formula={product.molecularFormula} />
+              </dd>
+            </div>
+          )}
+          {product.botanicalName && (
+            <div>
+              <dt className="max-sm:sr-only">Botanical</dt>
+              <dd className="italic">{product.botanicalName}</dd>
+            </div>
+          )}
+          {product.physicalForm && (
+            <div className="max-sm:hidden">
+              <dt>Form</dt>
+              <dd>{product.physicalForm}</dd>
+            </div>
+          )}
+        </dl>
       </div>
-    </div>
-  )
-}
-
-/** Compact row used in search results and related-product lists. */
-export function ProductRow({ product }: { product: Product }) {
-  return (
-    <div className="group relative flex items-center gap-4 border-b border-border py-4 last:border-0">
-      <div className="hidden h-16 w-20 shrink-0 overflow-hidden rounded-md border border-border sm:block">
-        <ProductImage product={product} sizes="80px" />
-      </div>
-      <div className="min-w-0 flex-1">
-        <h3 className="text-sm font-semibold">
-          <Link href={productHref(product)} className="after:absolute after:inset-0 hover:text-primary">
-            {product.name}
-          </Link>
-        </h3>
-        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{product.summary}</p>
-      </div>
-      <div className="hidden shrink-0 text-right text-xs text-muted-foreground sm:block">
-        <p>{categoryName(product.category)}</p>
-        {product.casNumber && <p className="mt-1 font-mono">CAS {product.casNumber}</p>}
-      </div>
-    </div>
+    </article>
   )
 }

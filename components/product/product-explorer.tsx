@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
-import { Search, X } from "lucide-react"
+import { X } from "lucide-react"
 
+import { FilterChip, FilterInput } from "@/components/product/filter-controls"
 import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import { applyListFilter, CATALOGUE_QUERY_EVENT } from "@/lib/catalogue/list-filter"
 
 /**
@@ -65,106 +65,63 @@ export function ProductExplorer({
   }
 
   return (
-    <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:max-w-md">
-          <label htmlFor="catalogue-search" className="sr-only">
-            Search products
-          </label>
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <input
-            id="catalogue-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, CAS number, application…"
-            className="h-12 w-full rounded-md border border-input bg-card pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </div>
-
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {shown} of {total} products
-          {filtering && (
-            <button
-              type="button"
-              onClick={clear}
-              className="ml-3 inline-flex items-center gap-1 text-primary underline-offset-2 hover:underline"
-            >
-              <X aria-hidden="true" className="h-3 w-3" />
-              Clear
-            </button>
-          )}
-        </p>
-      </div>
-
-      {/* Category filter */}
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        <FilterChip active={category === ""} onClick={() => setCategory("")}>
-          All categories
-          <Count>{total}</Count>
-        </FilterChip>
-        {categories.map((c) => (
-          <FilterChip key={c.slug} active={category === c.slug} onClick={() => setCategory(c.slug)}>
-            {c.name}
-            <Count>{c.count}</Count>
+    <div className="lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)] lg:gap-x-10">
+      {/* A side column that stays in view on wide screens; a search box and one scrolling row of filters above the list on small ones. */}
+      <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+        <FilterInput
+          id="catalogue-search"
+          label="Search products"
+          placeholder="Name, CAS or application"
+          value={query}
+          onChange={setQuery}
+        />
+        <div className="chip-row filter-list mt-4" role="group" aria-label="Filter by category">
+          <FilterChip active={category === ""} onClick={() => setCategory("")} count={total}>
+            All categories
           </FilterChip>
-        ))}
+          {categories.map((c) => (
+            <FilterChip key={c.slug} active={category === c.slug} onClick={() => setCategory(c.slug)} count={c.count}>
+              {c.name}
+            </FilterChip>
+          ))}
+        </div>
       </div>
 
-      <div ref={listRef} className="mt-10">
-        {children}
-      </div>
-
-      {shown === 0 && (
-        <div className="mt-12 rounded-lg border border-dashed border-border bg-muted p-10 text-center">
-          <h3 className="text-lg font-semibold">No products match “{query.trim()}”</h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Our catalogue lists what we supply most often. If you need a product that is not listed, send us the
-            specification and we will tell you what can be arranged.
+      <div className="mt-5 lg:mt-0">
+        <div className="flex min-h-12 items-center justify-between gap-4 text-sm text-muted-foreground">
+          <p aria-live="polite">
+            {shown} of {total} products
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild>
-              <Link href="/request-a-quote">Send a specification</Link>
-            </Button>
-            <Button variant="outline" onClick={clear}>
+          {filtering && (
+            <Button variant="ghost" size="sm" onClick={clear}>
+              <X aria-hidden="true" />
               Clear filters
             </Button>
-          </div>
+          )}
         </div>
-      )}
+
+        <div ref={listRef} className="mt-2">
+          {children}
+        </div>
+
+        {shown === 0 && (
+          <div className="rounded-lg border border-dashed border-line-strong bg-card px-6 py-14 text-center">
+            <h3 className="text-subheading font-semibold">No products match “{query.trim()}”</h3>
+            <p className="mx-auto mt-3 max-w-md text-body text-muted-foreground">
+              Our catalogue lists what we supply most often. If you need a product that is not listed, send us the
+              specification and we will tell you what can be arranged.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button asChild>
+                <Link href={`/request-a-quote?product=${encodeURIComponent(query.trim())}`}>Send a specification</Link>
+              </Button>
+              <Button variant="outline" onClick={clear}>
+                Clear filters
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
-}
-
-function FilterChip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-        active
-          ? "border-primary bg-primary text-primary-foreground"
-          : "border-border bg-card text-foreground hover:border-forest-300 hover:bg-secondary",
-      )}
-    >
-      {children}
-    </button>
-  )
-}
-
-function Count({ children }: { children: React.ReactNode }) {
-  return <span className="text-xs tabular-nums opacity-65">{children}</span>
 }

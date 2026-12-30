@@ -1,25 +1,25 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
+import { ArrowRight, Clock, MapPin, Phone } from "lucide-react"
 
+import { WhatsAppIcon } from "@/components/brand/whatsapp-icon"
 import { Button } from "@/components/ui/button"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Container, PageHeader, Section, SectionHeading, Steps, type Step } from "@/components/layout/layout-primitives"
+import { CategoryTile } from "@/components/product/category-tile"
 import { FaqList } from "@/components/sections/faq-list"
+import { OfficeMap } from "@/components/sections/office-map"
 import { CtaBand } from "@/components/sections/cta-band"
 import { JsonLd } from "@/components/seo/json-ld"
 import { faqSchema, localBusinessSchema, pageMetadata } from "@/lib/seo"
 import {
   addressLines,
   addressSingleLine,
-  directionsLink,
-  mapsEmbed,
   siteConfig,
   whatsappLink,
   yearsOfExperience,
 } from "@/lib/site-config"
-import { countByCategory, productCategories, productsDatabase } from "@/lib/catalogue"
-import { pluralize } from "@/lib/utils"
+import { productCategories, productsDatabase } from "@/lib/catalogue"
 
 /*
   Local landing page for Ahmedabad and Gujarat buyers. Every statement comes from
@@ -64,11 +64,11 @@ const reasons = [
   },
 ]
 
-const steps = [
-  ["Send the requirement", "Product name or CAS number, quantity, grade and the city or plant it is going to."],
-  ["Specification confirmed", "We confirm what can be supplied against your specification, with documents on request."],
-  ["Quotation", "Price, packing, despatch arrangement and lead time are quoted for that order."],
-  ["Despatch", "Material is packed as agreed and despatched from Ahmedabad, or collection is arranged by discussion."],
+const steps: Step[] = [
+  { title: "Send the requirement", body: "Product name or CAS number, quantity, grade and the city or plant it is going to." },
+  { title: "Specification confirmed", body: "We confirm what can be supplied against your specification, with documents on request." },
+  { title: "Quotation", body: "Price, packing, despatch arrangement and lead time are quoted for that order." },
+  { title: "Despatch", body: "Material is packed as agreed and despatched from Ahmedabad, or collection is arranged by discussion." },
 ]
 
 const faqs = [
@@ -100,79 +100,75 @@ export default function LocalSupplierPage() {
       <JsonLd data={[localBusinessSchema(), faqSchema(faqs)]} />
       <Breadcrumbs trail={[{ name: "Chemical supplier in Ahmedabad", href: path }]} />
 
-      <Section tone="paper" spacing="tight">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <SectionHeading
-              as="h1"
-              eyebrow={`Ahmedabad, Gujarat · since ${siteConfig.establishedYear}`}
-              title="Chemical supplier in Ahmedabad, serving Gujarat and India"
-              description={
-                <>
-                  <p>
-                    {siteConfig.name} is a {siteConfig.legalForm.toLowerCase()} on the Old Ahmedabad–Bhavnagar Highway at
-                    Paldi Kankaj, Tal. Daskroi. For {yearsOfExperience}+ years we have supplied aromatic chemicals,
-                    essential oils, Ayurvedic raw materials, metals, pharma intermediates, phase transfer catalysts, food &amp;
-                    pharma ingredients and specialty chemicals to
-                    manufacturers, formulators and distributors in Ahmedabad, across Gujarat and throughout India.
-                  </p>
-                  <p className="mt-4">
-                    Every order starts from your specification. Tell us the product, grade, quantity and where it needs to
-                    go, and we confirm what can be supplied before quoting.
-                  </p>
-                </>
-              }
-            />
-
-            <aside className="rounded-lg border border-border bg-card p-7">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">Office</h2>
-              <address className="mt-4 flex gap-3 text-sm not-italic leading-relaxed">
-                <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <span>
-                  <span className="block font-medium">{siteConfig.name}</span>
-                  {addressLines.map((line) => (
-                    <span key={line} className="block text-muted-foreground">
-                      {line}
-                    </span>
-                  ))}
-                </span>
-              </address>
-              <p className="mt-4 flex gap-3 text-sm text-muted-foreground">
-                <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <span>
-                  {siteConfig.businessHours.summary}
-                  <span className="block">{siteConfig.businessHours.closed}</span>
-                </span>
-              </p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {[siteConfig.contact.phonePrimary, siteConfig.contact.phoneSecondary].map((phone) => (
-                  <li key={phone.e164} className="flex gap-3">
-                    <Phone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    <a href={`tel:${phone.e164}`} className="hover:text-primary">
-                      {phone.display} <span className="text-muted-foreground">({phone.contactName})</span>
-                    </a>
-                  </li>
+      <PageHeader
+        eyebrow={`Ahmedabad, Gujarat · since ${siteConfig.establishedYear}`}
+        title="Chemical supplier in Ahmedabad, serving Gujarat and India"
+        description={
+          <p>
+            {siteConfig.name} is a {siteConfig.legalForm.toLowerCase()} on the Old Ahmedabad–Bhavnagar Highway at Paldi
+            Kankaj, Tal. Daskroi. For {yearsOfExperience}+ years we have supplied aromatic chemicals, essential oils,
+            Ayurvedic raw materials, metals, pharma intermediates, phase transfer catalysts, food &amp; pharma ingredients
+            and specialty chemicals to manufacturers, formulators and distributors in Ahmedabad, across Gujarat and
+            throughout India.
+          </p>
+        }
+        aside={
+          <div className="surface p-6 text-body sm:p-7 lg:w-[22rem]">
+            <h2 className="text-item font-semibold">Office</h2>
+            <address className="mt-3 flex gap-3 not-italic">
+              <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
+              <span>
+                <span className="block font-medium">{siteConfig.name}</span>
+                {addressLines.map((line) => (
+                  <span key={line} className="block text-muted-foreground">
+                    {line}
+                  </span>
                 ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild>
-                  <Link href="/request-a-quote">Request a quote</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <a
-                    href={whatsappLink("Hello, I am looking for a chemical supplier in Ahmedabad. My requirement is:")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                    WhatsApp
+              </span>
+            </address>
+            <p className="mt-3 flex gap-3 text-muted-foreground">
+              <Clock aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
+              <span>
+                {siteConfig.businessHours.summary}
+                <span className="block">{siteConfig.businessHours.closed}</span>
+              </span>
+            </p>
+            <ul className="mt-2">
+              {[siteConfig.contact.phonePrimary, siteConfig.contact.phoneSecondary].map((phone) => (
+                <li key={phone.e164} className="flex gap-3">
+                  <Phone aria-hidden="true" className="mt-2 size-4 shrink-0 text-accent" />
+                  <a href={`tel:${phone.e164}`} className="py-1 transition-colors hover:text-primary">
+                    {phone.display} <span className="text-muted-foreground">({phone.contactName})</span>
                   </a>
-                </Button>
-              </div>
-            </aside>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </Section>
+        }
+      >
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+          Every order starts from your specification. Tell us the product, grade, quantity and where it needs to go, and
+          we confirm what can be supplied before quoting.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <Link href="/request-a-quote">
+              Request a quote
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a
+              href={whatsappLink("Hello, I am looking for a chemical supplier in Ahmedabad. My requirement is:")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon />
+              WhatsApp
+            </a>
+          </Button>
+        </div>
+      </PageHeader>
 
       <Section tone="muted" spacing="tight">
         <Container>
@@ -181,68 +177,46 @@ export default function LocalSupplierPage() {
             title="What we supply from Ahmedabad"
             description={`${productsDatabase.length} products are listed online; ${siteConfig.productPortfolio} can be sourced on request. Each category page lists the products with CAS numbers and typical grades.`}
           />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {productCategories.map((category) => (
               <li key={category.slug}>
-                <Link
-                  href={`/products/${category.slug}`}
-                  className="group flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-forest-300 hover:bg-secondary"
-                >
-                  <span className="text-sm font-semibold group-hover:text-primary">{category.name}</span>{" "}
-                  <span className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{category.tagline}</span>{" "}
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">
-                    {pluralize(countByCategory(category.slug), "product")}
-                    <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                  </span>
-                </Link>
+                <CategoryTile category={category} text={category.tagline} />
               </li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      <Section tone="paper" spacing="tight">
+      <Section spacing="tight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Why Gujarat buyers work with us</h2>
-              <ul className="mt-6 space-y-6">
+              <h2 className="text-heading font-semibold">Why Gujarat buyers work with us</h2>
+              <ul className="mt-6 divide-y divide-border border-y border-border">
                 {reasons.map((reason) => (
-                  <li key={reason.title}>
-                    <h3 className="text-base font-semibold">{reason.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{reason.body}</p>
+                  <li key={reason.title} className="py-5">
+                    <h3 className="text-item font-semibold">{reason.title}</h3>
+                    <p className="mt-1.5 text-body text-muted-foreground">{reason.body}</p>
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm">
-                <Link href="/private-label" className="link-underline text-sm">
-                  Private labelling
-                </Link>
-                <span className="mx-2 text-muted-foreground">·</span>
-                <Link href="/export" className="link-underline text-sm">
-                  Export from Gujarat
-                </Link>
-                <span className="mx-2 text-muted-foreground">·</span>
-                <Link href="/industries" className="link-underline text-sm">
-                  Industries we supply
-                </Link>
-              </p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">How a local order works</h2>
-              <ol className="mt-6 space-y-px overflow-hidden rounded-lg border border-border bg-border">
-                {steps.map(([title, body], i) => (
-                  <li key={title} className="flex gap-4 bg-card p-5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent/40 font-mono text-xs text-accent">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-semibold">{title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
-                    </div>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {[
+                  { href: "/private-label", label: "Private labelling" },
+                  { href: "/export", label: "Export from Gujarat" },
+                  { href: "/industries", label: "Industries we supply" },
+                ].map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="tag">
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
-              </ol>
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-heading font-semibold">How a local order works</h2>
+              <Steps steps={steps} className="mt-8" />
             </div>
           </div>
         </Container>
@@ -250,39 +224,19 @@ export default function LocalSupplierPage() {
 
       <Section tone="muted" spacing="tight">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Questions from local buyers</h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Anything specific to your order is confirmed with the quotation.
-              </p>
-            </div>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <SectionHeading
+              title="Questions from local buyers"
+              description="Anything specific to your order is confirmed with the quotation."
+            />
             <FaqList items={faqs} />
           </div>
         </Container>
       </Section>
 
-      <Section tone="paper" spacing="tight">
+      <Section spacing="tight">
         <Container>
-          <h2 className="text-2xl font-semibold tracking-tight">Find us</h2>
-          <div className="mt-6 overflow-hidden rounded-lg border border-border">
-            <iframe
-              title={`Map showing the location of ${siteConfig.name} in Ahmedabad, Gujarat`}
-              src={mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[340px] w-full border-0"
-            />
-          </div>
-          <a
-            href={directionsLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline mt-3 text-sm"
-          >
-            <Navigation aria-hidden="true" className="h-3.5 w-3.5" />
-            Get directions
-          </a>
+          <OfficeMap />
         </Container>
       </Section>
 

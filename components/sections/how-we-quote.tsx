@@ -1,6 +1,6 @@
 import { FileCheck2 } from "lucide-react"
 
-import { Container, Section } from "@/components/layout/layout-primitives"
+import { Container, Section, Steps } from "@/components/layout/layout-primitives"
 import { siteConfig } from "@/lib/site-config"
 
 /**
@@ -42,35 +42,22 @@ export function HowWeQuote({ tone = "paper" }: { tone?: "paper" | "muted" }) {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">How quoting works</h2>
-            <ol className="mt-6 space-y-5">
-              {steps.map((step, i) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-primary">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-medium">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <h2 className="text-heading font-semibold">How quoting works</h2>
+            <Steps steps={steps} className="mt-8" />
           </div>
-          <div className="self-start rounded-lg border border-border bg-card p-6">
-            <h3 className="flex items-center gap-2 font-semibold">
-              <FileCheck2 aria-hidden="true" className="h-4 w-4 text-accent" />
+          <div className="surface self-start p-6 sm:p-7">
+            <h3 className="flex items-center gap-2.5 text-item font-semibold">
+              <FileCheck2 aria-hidden="true" className="size-5 text-accent" />
               Documents we provide
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-4 divide-y divide-border text-body text-muted-foreground">
               {documents.map((doc) => (
-                <li key={doc} className="flex items-start gap-2.5">
-                  <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                <li key={doc} className="py-2.5">
                   {doc}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-3 border-t border-border pt-4 text-caption text-muted-foreground">
               Price, minimum order quantity, packing and lead time are confirmed per enquiry; there is no public price
               list.
             </p>

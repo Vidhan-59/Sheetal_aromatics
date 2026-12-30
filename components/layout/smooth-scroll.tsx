@@ -29,6 +29,9 @@ export function scrollToTop() {
  */
 export function SmoothScroll() {
   useEffect(() => {
+    // Tells the inline script in app/layout.tsx that JavaScript is running, so scroll animations stay on.
+    ;(window as Window & { __started?: boolean }).__started = true
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
 
@@ -81,15 +84,29 @@ export function SmoothScroll() {
   return null
 }
 
-/** Floating "back to top" button, shown after the first screen of scrolling. */
+/**
+ * Floating "back to top" button. Shown after the first screens of scrolling and
+ * put away at the footer, which has its own link, so it never covers the links
+ * there.
+ */
 export function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 700)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    let footerInView = false
+    const update = () => setVisible(window.scrollY > 900 && !footerInView)
+    const footer = document.querySelector("footer")
+    const observer = new IntersectionObserver(([entry]) => {
+      footerInView = entry.isIntersecting
+      update()
+    })
+    if (footer) observer.observe(footer)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", update)
+    }
   }, [])
 
   return (
@@ -97,13 +114,25 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      tabIndex={visible ? 0 : -1}
+      inert={!visible}
+      data-no-print=""
       className={cn(
-        "fixed bottom-20 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-forest-300 hover:text-primary lg:bottom-8 lg:right-8",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
+        "btn btn-outline btn-icon fixed right-4 z-40 rounded-full shadow-raised transition-[opacity,transform] duration-300 lg:right-8",
+        "bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-8",
+        visible ? "opacity-100" : "translate-y-3 opacity-0",
       )}
     >
-      <ArrowUp aria-hidden="true" className="h-4 w-4" />
+      <ArrowUp aria-hidden="true" />
+    </button>
+  )
+}
+
+/** Text link version, for the footer. */
+export function BackToTopLink({ className }: { className?: string }) {
+  return (
+    <button type="button" onClick={scrollToTop} className={className}>
+      Back to top
+      <ArrowUp aria-hidden="true" className="size-3.5" />
     </button>
   )
 }

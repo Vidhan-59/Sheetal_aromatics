@@ -3,6 +3,7 @@ import { z } from "zod"
 import nodemailer from "nodemailer"
 import { Resend } from "resend"
 
+import { isUsablePhone, PHONE_MESSAGE } from "@/lib/enquiry-rules"
 import { addressLines, productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
 import { logEnquiry } from "@/lib/server/logger"
 import { clientKey, createLimiter, sameSiteRequest } from "@/lib/server/request-guard"
@@ -34,7 +35,7 @@ const enquirySchema = z
   name: z.string().trim().min(2, "Please enter your name").max(120),
   company: z.string().trim().max(160).optional().or(z.literal("")),
   email: z.string().trim().email("Please enter a valid business email").max(200),
-  phone: z.string().trim().max(60).optional().or(z.literal("")),
+  phone: z.string().trim().max(60).refine(isUsablePhone, PHONE_MESSAGE).optional().or(z.literal("")),
   country: z.string().trim().max(80).optional().or(z.literal("")),
   product: z.string().trim().max(200).optional().or(z.literal("")),
   quantity: z.string().trim().max(120).optional().or(z.literal("")),

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation"
 import { ArrowRight, Check } from "lucide-react"
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Container, PageHeader, Section } from "@/components/layout/layout-primitives"
+import { CasText } from "@/components/product/cas-text"
 import { ProductCard } from "@/components/product/product-card"
 import { CtaBand } from "@/components/sections/cta-band"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -53,58 +54,62 @@ export default async function IndustryPage({ params }: { params: Params }) {
         ]}
       />
 
-      <Section tone="paper" spacing="tight" className="hex-drift">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <div>
-              <SectionHeading
-                as="h1"
-                eyebrow={`${industry.name} · ${pluralize(products.length, "product")}`}
-                title={industry.title}
-                description={
-                  <>
-                    {industry.intro.map((paragraph, i) => (
-                      <p key={i} className={i > 0 ? "mt-4" : undefined}>
-                        {paragraph}
-                      </p>
-                    ))}
-                  </>
-                }
-              />
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link href="/request-a-quote">Discuss Your Requirement</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/contact">Contact Our Sales Team</Link>
-                </Button>
-              </div>
-            </div>
+      <PageHeader
+        eyebrow={`${industry.name} · ${pluralize(products.length, "product")}`}
+        title={industry.title}
+        description={industry.intro[0]}
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <Link href="/request-a-quote">
+              Discuss Your Requirement
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/contact">Contact Our Sales Team</Link>
+          </Button>
+        </div>
+      </PageHeader>
 
-            <aside className="rounded-lg border border-border bg-card p-6 self-start">
-              <h2 className="text-base font-semibold">What to include in your enquiry</h2>
-              <ul className="mt-4 space-y-3">
-                {industry.specify.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                    <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    {item}
-                  </li>
+      <Section spacing="tight">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <div>
+              <div className="space-y-4 leading-relaxed text-muted-foreground">
+                {industry.intro.slice(1).map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
                 ))}
-              </ul>
+              </div>
               {guides.length > 0 && (
-                <div className="mt-6 border-t border-border pt-5">
-                  <h3 className="text-sm font-semibold">Buyer guides</h3>
-                  <ul className="mt-3 space-y-2">
+                <div className={industry.intro.length > 1 ? "mt-9" : undefined}>
+                  <h2 className="text-subheading font-semibold">Buyer guides</h2>
+                  <ul className="mt-3 divide-y divide-border border-y border-border">
                     {guides.map((guide) => (
                       <li key={guide!.slug}>
-                        <Link href={`/guides/${guide!.slug}`} className="link-underline text-sm">
-                          {guide!.title}
+                        <Link href={`/guides/${guide!.slug}`} className="tile-row flex items-start gap-3 py-3.5 text-body leading-snug">
+                          <span className="tile-title flex-1 font-medium">
+                            <CasText>{guide!.title}</CasText>
+                          </span>
+                          <span aria-hidden="true" className="arrow mt-0.5 text-primary" />
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
+            </div>
+
+            <aside className="surface self-start p-6 sm:p-7">
+              <h2 className="text-subheading font-semibold">What to include in your enquiry</h2>
+              <ul className="mt-4 divide-y divide-border">
+                {industry.specify.map((item) => (
+                  <li key={item} className="flex gap-3 py-3 text-body text-muted-foreground">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </aside>
           </div>
         </Container>
@@ -112,16 +117,14 @@ export default async function IndustryPage({ params }: { params: Params }) {
 
       <Section tone="muted" spacing="tight">
         <Container>
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Products for {industry.name.toLowerCase()} manufacturers
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          <h2 className="text-heading font-semibold">Products for {industry.name.toLowerCase()} manufacturers</h2>
+          <p className="mt-3 max-w-3xl text-body text-muted-foreground">
             Listed applications describe where these materials are commonly used. Grade and suitability are confirmed
             against the specification agreed for your order.
           </p>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
-              <li key={product.slug} className="h-full">
+              <li key={product.slug}>
                 <ProductCard product={product} showCategory />
               </li>
             ))}
@@ -129,18 +132,14 @@ export default async function IndustryPage({ params }: { params: Params }) {
         </Container>
       </Section>
 
-      <Section tone="paper" spacing="tight">
+      <Section spacing="tight">
         <Container>
-          <h2 className="text-lg font-semibold">Other industries</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="text-subheading font-semibold">Other industries</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
             {others.map((other) => (
               <li key={other.slug}>
-                <Link
-                  href={industryHref(other)}
-                  className="group flex h-full items-center justify-between gap-3 rounded-md border border-border bg-card p-4 transition-colors hover:border-forest-300 hover:bg-secondary"
-                >
-                  <span className="text-sm font-semibold group-hover:text-primary">{other.name}</span>
-                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
+                <Link href={industryHref(other)} className="tag">
+                  {other.name}
                 </Link>
               </li>
             ))}

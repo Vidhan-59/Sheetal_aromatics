@@ -40,12 +40,27 @@ export const siteImages = {
 
 export type SiteImageName = keyof typeof siteImages
 
+/** Says what a picture is, in its corner; the parent must be `relative`. */
+export function ImageLabel({ side = "left", children }: { side?: "left" | "right"; children: React.ReactNode }) {
+  return (
+    <span
+      className={cn(
+        "pointer-events-none absolute bottom-3 rounded-sm bg-forest-950/75 px-2 py-1 text-xs text-white",
+        side === "left" ? "left-3" : "right-3",
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
 export function SiteImage({
   name,
   sizes = "100vw",
   priority = false,
   kenBurns = false,
   representative = false,
+  labelSide = "left",
   className,
 }: {
   name: SiteImageName
@@ -55,6 +70,7 @@ export function SiteImage({
   kenBurns?: boolean
   /** Shows a "Representative image" label; the parent must be `relative`. */
   representative?: boolean
+  labelSide?: "left" | "right"
   className?: string
 }) {
   const image: { src: string; alt: string; small?: boolean } = siteImages[name]
@@ -77,9 +93,7 @@ export function SiteImage({
   return (
     <>
       {media}
-      <span className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white">
-        Representative image
-      </span>
+      <ImageLabel side={labelSide}>Representative image</ImageLabel>
     </>
   )
 }

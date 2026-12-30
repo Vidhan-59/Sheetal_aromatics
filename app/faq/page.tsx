@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Container, PageHeader, Section } from "@/components/layout/layout-primitives"
+import { ContactChannels } from "@/components/sections/contact-channels"
 import { FaqList } from "@/components/sections/faq-list"
 import { CtaBand } from "@/components/sections/cta-band"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -22,16 +23,20 @@ export default function FaqPage() {
       <JsonLd data={faqSchema(faqs)} />
       <Breadcrumbs trail={[{ name: "Buyer FAQs", href: "/faq" }]} />
 
-      <Section tone="paper" spacing="tight">
+      <PageHeader
+        eyebrow="Buyer FAQs"
+        title="Questions we are asked most"
+        description="If your question is not answered here, ask us directly — we would rather give you a specific answer than a generic one."
+      />
+
+      <Section spacing="tight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-            <SectionHeading
-              as="h1"
-              eyebrow="Buyer FAQs"
-              title="Questions we are asked most"
-              description="If your question is not answered here, ask us directly — we would rather give you a specific answer than a generic one."
-            />
+          <div className="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start lg:gap-16">
             <FaqList items={faqs} />
+            <aside className="surface p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+              <h2 className="text-item font-semibold">Ask us directly</h2>
+              <ContactChannels message="Hello, I have a question about your products." className="mt-2" />
+            </aside>
           </div>
         </Container>
       </Section>

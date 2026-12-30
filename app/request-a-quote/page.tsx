@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Mail, MessageCircle, Phone } from "lucide-react"
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import { Container, PageHeader, Section } from "@/components/layout/layout-primitives"
 import { QuoteForm } from "@/components/forms/quote-form"
+import { ContactChannels } from "@/components/sections/contact-channels"
 import { HowWeQuote } from "@/components/sections/how-we-quote"
 import { TrustPoints } from "@/components/sections/trust-points"
 import { pageMetadata } from "@/lib/seo"
-import { siteConfig, whatsappLink } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 import { productCategories } from "@/lib/catalogue"
 
 export const metadata: Metadata = pageMetadata({
@@ -32,81 +32,54 @@ export default function RequestQuotePage() {
     <>
       <Breadcrumbs trail={[{ name: "Request a Quote", href: "/request-a-quote" }]} />
 
-      <Section tone="paper" spacing="tight">
-        <Container>
-          <SectionHeading
-            as="h1"
-            eyebrow="Quotation request"
-            title="Request a quote"
-            description="Tell us what you need and we will respond with availability, specification confirmation and pricing. Enquiries are answered by the partners directly."
-          />
-          <TrustPoints className="mt-6" />
-        </Container>
-      </Section>
+      <PageHeader
+        eyebrow="Quotation request"
+        title="Request a quote"
+        description="Tell us what you need and we will respond with availability, specification confirmation and pricing. Enquiries are answered by the partners directly."
+      >
+        <TrustPoints layout="row" className="mt-6" />
+      </PageHeader>
 
       <Section tone="muted" spacing="tight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <div className="rounded-lg border border-border bg-card p-6 sm:p-9">
-              {/* ?product= is read in the browser, so this page is served as static HTML. */}
-              <QuoteForm prefillFromUrl />
-            </div>
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-start lg:gap-12">
+            {/* ?product= is read in the browser, so this page is served as static HTML. */}
+            <QuoteForm prefillFromUrl />
 
-            <aside className="space-y-8">
-              <div className="rounded-lg border border-border bg-card p-7">
-                <h2 className="text-base font-semibold">What to include</h2>
-                <dl className="mt-4 divide-y divide-border">
+            <aside className="space-y-8 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+              <div>
+                <h2 className="text-item font-semibold">What to include</h2>
+                <dl className="mt-3 divide-y divide-border border-y border-border text-sm">
                   {helps.map(([term, detail]) => (
-                    <div key={term} className="py-3 first:pt-0 last:pb-0">
-                      <dt className="text-sm font-medium">{term}</dt>
-                      <dd className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{detail}</dd>
+                    <div key={term} className="py-2.5">
+                      <dt className="font-medium">{term}</dt>
+                      <dd className="mt-0.5 leading-relaxed text-muted-foreground">{detail}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <div className="rounded-lg border border-border bg-card p-7">
-                <h2 className="text-base font-semibold">Prefer another channel?</h2>
-                <ul className="mt-4 space-y-3 text-sm">
-                  <li className="flex items-center gap-3">
-                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
-                    <a href={`mailto:${siteConfig.contact.email}`} className="break-all hover:text-primary">
-                      {siteConfig.contact.email}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
-                    <a href={`tel:${siteConfig.contact.phonePrimary.e164}`} className="hover:text-primary">
-                      {siteConfig.contact.phonePrimary.display}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
-                    <a
-                      href={whatsappLink("Hello, I would like to request a quotation from Sheetal Aromatics.")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-primary"
-                    >
-                      WhatsApp
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-lg border border-border bg-card p-7">
-                <h2 className="text-base font-semibold">Browse first</h2>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {productCategories.map((category) => (
-                    <li key={category.slug}>
-                      <Link href={`/products/${category.slug}`} className="text-muted-foreground hover:text-primary">
-                        {category.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div>
+                <h2 className="text-item font-semibold">Prefer another channel?</h2>
+                <ContactChannels
+                  message="Hello, I would like to request a quotation from Sheetal Aromatics."
+                  className="mt-3 border-y border-border"
+                />
               </div>
             </aside>
+          </div>
+
+          <div className="mt-12 border-t border-line-strong pt-8">
+            <h2 className="text-item font-semibold">Browse first</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {productCategories.map((category) => (
+                <li key={category.slug}>
+                  <Link href={`/products/${category.slug}`} className="tag">
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </Section>

@@ -4,9 +4,9 @@ import type { Metadata, Viewport } from "next"
 import { Archivo, Inter, Plus_Jakarta_Sans } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/layout/theme-provider"
-import { SiteHeader, MobileQuoteBar } from "@/components/layout/site-header"
-import { navLinks, navMenus } from "@/lib/navigation"
+import { SiteHeader } from "@/components/layout/header/site-header"
+import { MobileQuoteBar } from "@/components/layout/header/mobile-quote-bar"
+import { navEntries } from "@/lib/navigation"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { JsonLd } from "@/components/seo/json-ld"
 import { VisitorTracker } from "@/components/analytics/visitor-tracker"
@@ -16,16 +16,21 @@ import { BackToTop, SmoothScroll } from "@/components/layout/smooth-scroll"
 import { BASE_URL, organizationSchema, websiteSchema } from "@/lib/seo"
 import { siteConfig } from "@/lib/site-config"
 
+// The fallback faces are defined in globals.css, sized to match these fonts so text does not jump when they load.
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+  adjustFontFallback: false,
+  fallback: ["Inter Fallback Arial", "Inter Fallback Roboto", "system-ui", "sans-serif"],
 })
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-jakarta",
+  adjustFontFallback: false,
+  fallback: ["Jakarta Fallback Arial", "Jakarta Fallback Roboto", "system-ui", "sans-serif"],
 })
 
 /** Wordmark only — the nearest webfont match to the original logo lettering. */
@@ -74,10 +79,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#12432F" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0F0D" },
-  ],
+  themeColor: "#0A241A",
+  colorScheme: "light",
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -88,36 +91,35 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <head>
-        {/* Marks the document as JS-capable so scroll-reveal can hide content
-            safely (without JS the class never lands and everything stays visible),
-            and hides the server-rendered cookie banner before first paint when a
-            choice is already stored. */}
+        {/* Before first paint: marks the page as able to run scripts and animations, and hides
+            the server-rendered cookie banner when a choice is already stored. If the page's own
+            JavaScript has not started after 4 seconds (<SmoothScroll> sets the flag), animations
+            are switched off so no content waits, hidden, for a script that may never arrive. */}
         <script
-          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${consentBootstrapScript}` }}
+          dangerouslySetInnerHTML={{
+            __html: `var d=document.documentElement;d.classList.add('js','motion');setTimeout(function(){window.__started||d.classList.remove('motion')},4000);${consentBootstrapScript}`,
+          }}
         />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        {/* First in the page, so it is the first thing a keyboard reaches. */}
+        <a
+          href="#main"
+          className="btn btn-primary btn-md sr-only z-[100] focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:h-11 focus:px-5"
+        >
+          Skip to content
+        </a>
         <Suspense fallback={null}>
           <VisitorTracker />
         </Suspense>
         <Analytics />
         <SmoothScroll />
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
-          <a
-            href="#main"
-            className="sr-only z-[100] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-          >
-            Skip to content
-          </a>
-          <SiteHeader menus={navMenus} links={navLinks} />
-          <main id="main" className="pb-16 lg:pb-0">
-            {children}
-          </main>
-          <SiteFooter />
-          <MobileQuoteBar />
-          <BackToTop />
-        </ThemeProvider>
+        <SiteHeader entries={navEntries} />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <MobileQuoteBar />
+        <BackToTop />
       </body>
     </html>
   )

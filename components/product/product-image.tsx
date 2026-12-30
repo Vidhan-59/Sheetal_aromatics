@@ -48,26 +48,11 @@ export function ProductImage({
   }
 
   const palette = categoryPalette(product.category)
-  const patternId = `pi-hex-${product.slug}`
   return (
     <div
       className={cn("relative h-full w-full", className)}
       style={{ backgroundImage: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)` }}
     >
-      <svg aria-hidden="true" className="absolute inset-0 h-full w-full">
-        <defs>
-          <pattern id={patternId} width="42" height="48.5" patternUnits="userSpaceOnUse">
-            <path
-              d="M21 0 42 12.1 42 36.4 21 48.5 0 36.4 0 12.1z"
-              fill="none"
-              stroke={palette.ink}
-              strokeWidth="0.7"
-              opacity="0.09"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-      </svg>
       <img
         src={image.src}
         width={800}

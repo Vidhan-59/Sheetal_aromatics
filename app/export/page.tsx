@@ -1,16 +1,17 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Boxes, ClipboardList, FileCheck2, MessageSquare, Ship, TriangleAlert } from "lucide-react"
+import { ArrowRight, MapPin, TriangleAlert } from "lucide-react"
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
-import { SiteImage } from "@/components/sections/site-media"
-import { Parallax } from "@/components/layout/motion"
-import { Reveal } from "@/components/layout/reveal"
+import { HexIcon } from "@/components/brand/hex-icon"
+import { Container, DataRow, Section, SectionHeading, Steps, type Step } from "@/components/layout/layout-primitives"
 import { CtaBand } from "@/components/sections/cta-band"
+import { PhotoHero } from "@/components/sections/photo-hero"
+import { Button } from "@/components/ui/button"
 import { JsonLd } from "@/components/seo/json-ld"
 import { exportServiceSchema, faqSchema, pageMetadata } from "@/lib/seo"
 import { siteConfig, yearsOfExperience, iecNumber } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = pageMetadata({
   title: "Chemical Exporter from India",
@@ -27,29 +28,24 @@ export const metadata: Metadata = pageMetadata({
   ],
 })
 
-const stages = [
+const stages: Step[] = [
   {
-    icon: ClipboardList,
     title: "Enquiry & specification",
     body: "You send the product, quantity, the specification or grade you work to, your required packing and the destination. We confirm what can be supplied against those requirements before quoting.",
   },
   {
-    icon: MessageSquare,
     title: "Commercial discussion",
     body: "Pricing, incoterms, payment terms and lead time are discussed openly. If something in your requirement is going to be a problem, you hear it at this stage rather than later.",
   },
   {
-    icon: Boxes,
     title: "Packing & labelling",
     body: "Packing is agreed for the product, the quantity and the transport mode. Tell us if your side or your destination requires a particular pack size, marking or labelling standard.",
   },
   {
-    icon: FileCheck2,
     title: "Documentation",
     body: "Documentation is prepared according to the product, the destination and the agreed terms. Confirm what your importer, bank or customs broker needs and we will work to that list.",
   },
   {
-    icon: Ship,
     title: "Shipment coordination",
     body: "Despatch is coordinated with your forwarder or ours, and tracked through to delivery. Communication continues after despatch, not just up to it.",
   },
@@ -136,85 +132,51 @@ export default function ExportPage() {
       <JsonLd data={[exportServiceSchema(exportSummary), faqSchema(exportFaqs)]} />
       <Breadcrumbs trail={[{ name: "Export", href: "/export" }]} />
 
-      <section className="relative overflow-hidden bg-forest-900 text-white">
-        <Parallax speed={0.14}>
-          <SiteImage name="warehouse" priority sizes="(max-width: 767px) 480px, 100vw" />
-        </Parallax>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-900/85 to-forest-900/40"
-        />
-        <Container className="relative py-16 sm:py-20 lg:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-brass-400">
-              <span aria-hidden="true" className="h-px w-6 bg-current" />
-              Global supply &amp; export
-            </p>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Supplying international buyers, on their terms
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-forest-100/85">
-              Export business is procurement, not retail. Buyers abroad need the specification confirmed, the packing
-              agreed, the paperwork lined up and a supplier who replies. After {yearsOfExperience}+ years, and with buyers in{" "}
-              {siteConfig.exportCountries} countries, that is the part of the job we have built the business around.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-forest-100/80">{exportSummary}</p>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link href="/products" className="inline-flex items-center gap-1.5 text-white underline-offset-4 hover:underline">
-                Browse the export catalogue
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href="/guides/importing-chemicals-from-india"
-                className="inline-flex items-center gap-1.5 text-white underline-offset-4 hover:underline"
-              >
-                Importer&apos;s checklist
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          <dl className="mt-12 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-forest-100/60">Importer Exporter Code</dt>
-              <dd className="mt-1.5 font-mono text-lg font-medium">{siteConfig.registrations[1].value}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-forest-100/60">GST</dt>
-              <dd className="mt-1.5 font-mono text-lg font-medium">{siteConfig.registrations[0].value}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-forest-100/60">Export reach</dt>
-              <dd className="mt-1.5 text-lg font-medium">
-                {siteConfig.exportCountries} countries, from Ahmedabad
-              </dd>
-            </div>
-          </dl>
-        </Container>
-      </section>
+      <PhotoHero
+        image="warehouse"
+        eyebrow="Global supply & export"
+        title="Supplying international buyers, on their terms"
+        facts={[
+          { label: "Importer Exporter Code", value: siteConfig.registrations[1].value, ident: true },
+          { label: "GST", value: siteConfig.registrations[0].value, ident: true },
+          { label: "Export reach", value: `${siteConfig.exportCountries} countries, from Ahmedabad` },
+        ]}
+      >
+        <p className="mt-6 text-lead text-forest-100/85">
+          Export business is procurement, not retail. Buyers abroad need the specification confirmed, the packing
+          agreed, the paperwork lined up and a supplier who replies. After {yearsOfExperience}+ years, and with buyers in{" "}
+          {siteConfig.exportCountries} countries, that is the part of the job we have built the business around.
+        </p>
+        <p className="mt-4 text-body text-forest-100/80">{exportSummary}</p>
+        <Button asChild size="lg" variant="brass" className="mt-8">
+          <Link href="/request-a-quote">
+            Send an export enquiry
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
+        <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2 text-body">
+          <Link href="/products" className="link-underline">
+            Browse the export catalogue
+          </Link>
+          <Link href="/guides/importing-chemicals-from-india" className="link-underline">
+            Importer&apos;s checklist
+          </Link>
+        </div>
+      </PhotoHero>
 
       {/* Process */}
-      <Section tone="paper">
+      <Section>
         <Container>
-          <SectionHeading
-            eyebrow="How an export enquiry runs"
-            title="Five stages, no surprises"
-            description="Every enquiry follows the same route. It is not complicated, but doing each step properly is what keeps shipments from going wrong."
-          />
-
-          <ol className="mt-14 space-y-px overflow-hidden rounded-lg border border-border bg-border">
-            {stages.map((stage, i) => (
-              <Reveal as="li" key={stage.title} delay={i * 60}>
-                <div className="flex flex-col gap-4 bg-card p-6 sm:flex-row sm:items-start sm:gap-8 sm:p-8">
-                  <div className="flex items-center gap-4 sm:w-56 sm:shrink-0">
-                    <stage.icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
-                    <h3 className="text-base font-semibold">{stage.title}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground sm:flex-1">{stage.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
+              <SectionHeading
+                eyebrow="How an export enquiry runs"
+                title="Five stages, no surprises"
+                description="Every enquiry follows the same route. It is not complicated, but doing each step properly is what keeps shipments from going wrong."
+              />
+            </div>
+            <Steps steps={stages} />
+          </div>
         </Container>
       </Section>
 
@@ -227,36 +189,24 @@ export default function ExportPage() {
             description="What a quotation from us can be based on, where shipments leave India, and the paperwork that travels with them."
           />
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-14">
             <div>
-              <h3 className="text-base font-semibold">Incoterms we quote</h3>
-              <table className="mt-4 w-full text-left text-sm">
-                <caption className="sr-only">Incoterms quoted by Sheetal Aromatics</caption>
-                <thead>
-                  <tr className="border-b border-border text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                    <th scope="col" className="py-2 pr-4 font-medium">Term</th>
-                    <th scope="col" className="py-2 font-medium">What it covers</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {shippingTerms.map(([term, detail]) => (
-                    <tr key={term}>
-                      <th scope="row" className="py-3 pr-4 align-top font-semibold whitespace-nowrap">
-                        {term}
-                      </th>
-                      <td className="py-3 leading-relaxed text-muted-foreground">{detail}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <h3 className="text-subheading font-semibold">Incoterms we quote</h3>
+              <FactTable
+                caption="Incoterms quoted by Sheetal Aromatics"
+                columns={["Term", "What it covers"]}
+                rows={shippingTerms}
+                className="mt-4"
+              />
 
-              <h3 className="mt-10 text-base font-semibold">Ports of loading</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <h3 className="mt-10 text-subheading font-semibold">Ports of loading</h3>
+              <p className="mt-2 text-body text-muted-foreground">
                 Shipments leave from India&apos;s west coast, from the port that suits each order:
               </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {ports.map((port) => (
-                  <li key={port} className="rounded-full border border-border bg-card px-3 py-1 text-sm">
+                  <li key={port} className="tag gap-2">
+                    <MapPin aria-hidden="true" className="size-3.5 text-accent" />
                     {port}
                   </li>
                 ))}
@@ -264,30 +214,17 @@ export default function ExportPage() {
             </div>
 
             <div>
-              <h3 className="text-base font-semibold">Export documents</h3>
-              <table className="mt-4 w-full text-left text-sm">
-                <caption className="sr-only">Documents supplied with export shipments</caption>
-                <thead>
-                  <tr className="border-b border-border text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                    <th scope="col" className="py-2 pr-4 font-medium">Document</th>
-                    <th scope="col" className="py-2 font-medium">Purpose</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {exportDocuments.map(([doc, purpose]) => (
-                    <tr key={doc}>
-                      <th scope="row" className="py-3 pr-4 align-top font-semibold">
-                        {doc}
-                      </th>
-                      <td className="py-3 leading-relaxed text-muted-foreground">{purpose}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              <h3 className="text-subheading font-semibold">Export documents</h3>
+              <FactTable
+                caption="Documents supplied with export shipments"
+                columns={["Document", "Purpose"]}
+                rows={exportDocuments}
+                className="mt-4"
+              />
+              <p className="mt-4 text-body text-muted-foreground">
                 New buyers usually move from a <strong className="font-semibold text-foreground">sample</strong> to a{" "}
                 <strong className="font-semibold text-foreground">trial lot</strong> and then to regular orders. The{" "}
-                <Link href="/guides/importing-chemicals-from-india" className="link-underline">
+                <Link href="/guides/importing-chemicals-from-india" className="link-underline inline">
                   importer&apos;s checklist
                 </Link>{" "}
                 explains how these documents are used at customs.
@@ -297,36 +234,28 @@ export default function ExportPage() {
         </Container>
       </Section>
 
-      {/* Checklist */}
-      <Section tone="paper">
+      {/* Checklist and honest limits */}
+      <Section>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <SectionHeading
               eyebrow="Before you write"
               title="Six details that get you a real quotation"
               description="Send these with your first message and you will get availability and pricing back, rather than a round of clarifying questions."
             />
-            <dl className="divide-y divide-border border-y border-border">
+            <dl className="border-y border-border">
               {checklist.map(([term, detail]) => (
-                <div key={term} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-8">
-                  <dt className="text-sm font-semibold">{term}</dt>
-                  <dd className="text-sm leading-relaxed text-muted-foreground">{detail}</dd>
-                </div>
+                <DataRow key={term} label={term} value={detail} />
               ))}
             </dl>
           </div>
-        </Container>
-      </Section>
 
-      {/* Honest limits */}
-      <Section tone="paper" spacing="tight">
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
-            <div className="flex gap-4 rounded-lg border border-border bg-card p-7">
-              <TriangleAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+          <div className="mt-14 grid gap-5 lg:grid-cols-2">
+            <div className="surface flex items-start gap-5 p-6 sm:p-7">
+              <HexIcon icon={TriangleAlert} />
               <div>
-                <h2 className="text-base font-semibold">Restricted and hazardous materials</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <h2 className="text-item font-semibold">Restricted and hazardous materials</h2>
+                <p className="mt-2 text-body text-muted-foreground">
                   Some products in our range — sodium metal in particular — are reactive or classified as dangerous
                   goods for transport. These enquiries are handled individually, and handling, packing and transport
                   arrangements are confirmed before any despatch. Certain destinations and end uses may not be
@@ -335,16 +264,20 @@ export default function ExportPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-border bg-card p-7">
-              <h2 className="text-base font-semibold">Ask about your destination</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                We currently supply buyers in {siteConfig.exportCountries} countries. Whether we can supply your
-                product to your destination depends on the material, its regulatory status there and the terms you
-                need. Tell us where you are and what you need, and you will get a direct answer.
-              </p>
-              <Link href="/request-a-quote" className="link-underline mt-5 inline-flex text-sm">
-                Send an export enquiry
-              </Link>
+            <div className="surface flex items-start gap-5 p-6 sm:p-7">
+              <HexIcon icon={MapPin} />
+              <div>
+                <h2 className="text-item font-semibold">Ask about your destination</h2>
+                <p className="mt-2 text-body text-muted-foreground">
+                  We currently supply buyers in {siteConfig.exportCountries} countries. Whether we can supply your
+                  product to your destination depends on the material, its regulatory status there and the terms you
+                  need. Tell us where you are and what you need, and you will get a direct answer.
+                </p>
+                <Link href="/request-a-quote" className="link-underline mt-4 text-sm">
+                  Send an export enquiry
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </Container>
@@ -358,11 +291,11 @@ export default function ExportPage() {
             title="Buying from India: questions overseas buyers ask"
             description="Short, direct answers about shipping, documents and samples. Anything not covered here is answered at enquiry stage."
           />
-          <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          <div className="mt-10 grid gap-x-14 md:grid-cols-2">
             {exportFaqs.map((faq) => (
-              <div key={faq.question}>
-                <h3 className="text-base font-semibold">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+              <div key={faq.question} className="border-t border-line-strong py-6">
+                <h3 className="text-item font-semibold">{faq.question}</h3>
+                <p className="mt-2 text-body text-muted-foreground">{faq.answer}</p>
               </div>
             ))}
           </div>
@@ -374,5 +307,45 @@ export default function ExportPage() {
         description="Product, quantity, specification, packing and destination — that is all we need to come back with something useful."
       />
     </>
+  )
+}
+
+/** Two-column reference table: a term and what it means. */
+function FactTable({
+  caption,
+  columns,
+  rows,
+  className,
+}: {
+  caption: string
+  columns: [string, string]
+  rows: string[][]
+  className?: string
+}) {
+  return (
+    <div className={cn("surface overflow-hidden", className)}>
+      <table className="table-site">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([term, detail]) => (
+            <tr key={term}>
+              <th scope="row" className="w-[38%]">
+                {term}
+              </th>
+              <td className="text-muted-foreground">{detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }

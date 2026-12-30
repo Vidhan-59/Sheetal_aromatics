@@ -1,8 +1,17 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Phone } from "lucide-react"
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { Container, Section, SectionHeading } from "@/components/layout/layout-primitives"
+import {
+  Container,
+  DataRow,
+  PageHeader,
+  Section,
+  SectionHeading,
+  Steps,
+  type Step,
+} from "@/components/layout/layout-primitives"
 import { SiteImage } from "@/components/sections/site-media"
 import { Reveal } from "@/components/layout/reveal"
 import { CtaBand } from "@/components/sections/cta-band"
@@ -28,30 +37,30 @@ export const metadata: Metadata = pageMetadata({
   Only two dates are on record — the year the firm was established and today —
   so inventing a year for each step would be fabrication.
 */
-const timeline = [
+const timeline: Step[] = [
   {
-    phase: "Established",
-    period: String(siteConfig.establishedYear),
+    label: String(siteConfig.establishedYear),
+    title: "Established",
     body: "Sheetal Aromatics is founded in Ahmedabad, Gujarat, as a partnership firm trading in aromatic chemicals and related products.",
   },
   {
-    phase: "Industry experience",
-    period: "Early years",
+    label: "Early years",
+    title: "Industry experience",
     body: "Steady work with fragrance compounders, flavour houses and formulators builds the product knowledge and supplier relationships the firm still runs on.",
   },
   {
-    phase: "Product expansion",
-    period: "Growth phase",
+    label: "Growth phase",
+    title: "Product expansion",
     body: "The range widens beyond aromatic chemicals into essential oils, Ayurvedic herbs and powders, high-purity metals and pharma intermediates.",
   },
   {
-    phase: "Export focus",
-    period: "Ongoing",
+    label: "Ongoing",
+    title: "Export focus",
     body: `An Importer Exporter Code (${siteConfig.registrations[1].value}) supports enquiries from buyers outside India alongside continued domestic supply.`,
   },
   {
-    phase: "Today",
-    period: `${yearsOfExperience}+ years on`,
+    label: `${yearsOfExperience}+ years on`,
+    title: "Today",
     body: `${productsDatabase.length} products across ${productCategories.length} categories, handled directly by the partners for B2B and export customers.`,
   },
 ]
@@ -87,104 +96,82 @@ export default function AboutPage() {
       />
       <Breadcrumbs trail={[{ name: "About Us", href: "/about" }]} />
 
-      <Section tone="paper" spacing="tight">
+      <PageHeader
+        eyebrow={`Established ${siteConfig.establishedYear}`}
+        title="Over two decades in chemical trading, supply and export"
+        description={
+          <p>
+            Sheetal Aromatics is a {siteConfig.legalForm.toLowerCase()} based in Ahmedabad, Gujarat. Since{" "}
+            {siteConfig.establishedYear} we have been sourcing, supplying and exporting aromatic chemicals, essential oils,
+            Ayurvedic products, metals, pharma intermediates, phase transfer catalysts, food &amp; pharma ingredients and
+            specialty chemicals to manufacturers, formulators, distributors and importers across India and in{" "}
+            {siteConfig.exportCountries} export countries.
+          </p>
+        }
+      />
+
+      <Section spacing="tight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
-              <SectionHeading
-                as="h1"
-                eyebrow={`Established ${siteConfig.establishedYear}`}
-                title="Over two decades in chemical trading, supply and export"
-                description={
-                  <>
-                    <p>
-                      Sheetal Aromatics is a {siteConfig.legalForm.toLowerCase()} based in Ahmedabad, Gujarat. Since{" "}
-                      {siteConfig.establishedYear} we have been sourcing, supplying and exporting aromatic chemicals, essential oils, Ayurvedic
-                      products, metals, pharma intermediates, phase transfer catalysts, food &amp; pharma ingredients and specialty
-                      chemicals to manufacturers, formulators, distributors and importers across India and in{" "}
-                      {siteConfig.exportCountries} export countries.
-                    </p>
-                    <p className="mt-4">
-                      The firm is run directly by its partners, {siteConfig.partners.map((p) => p.name).join(" and ")}. That
-                      matters more than it sounds: the people who manage sourcing and custom manufacturing are the people who answer your
-                      enquiry, which is why specifications get confirmed before quoting and technical questions get straight answers.
-                    </p>
-                    <p className="mt-4">
-                      We are a trading firm, not a marketplace. The catalogue on this site reflects the materials we source and
-                      supply regularly, with the COA and SDS confirmed before an order, and when a buyer needs a product made to
-                      their own specification we take it up as custom manufacturing. Where we cannot help, we would rather tell you
-                      than take the order.{" "}
-                      <Link href="/products" className="link-underline">
-                        Browse the {productsDatabase.length}-product catalogue
-                      </Link>{" "}
-                      or read how we handle{" "}
-                      <Link href="/export" className="link-underline">
-                        export enquiries
-                      </Link>
-                      .
-                    </p>
-                  </>
-                }
-              />
+              <h2 className="text-heading font-semibold">Run directly by its partners</h2>
+              <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
+                <p>
+                  The firm is run directly by its partners, {siteConfig.partners.map((p) => p.name).join(" and ")}. That
+                  matters more than it sounds: the people who manage sourcing and custom manufacturing are the people who
+                  answer your enquiry, which is why specifications get confirmed before quoting and technical questions get
+                  straight answers.
+                </p>
+                <p>
+                  We are a trading firm, not a marketplace. The catalogue on this site reflects the materials we source and
+                  supply regularly, with the COA and SDS confirmed before an order, and when a buyer needs a product made to
+                  their own specification we take it up as custom manufacturing. Where we cannot help, we would rather tell
+                  you than take the order.
+                </p>
+                <p>
+                  <Link href="/products" className="link-underline inline">
+                    Browse the {productsDatabase.length}-product catalogue
+                  </Link>{" "}
+                  or read how we handle{" "}
+                  <Link href="/export" className="link-underline inline">
+                    export enquiries
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
 
-            <div className="lg:pt-24">
-              <div className="rounded-lg border border-border bg-card p-7">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">Company details</h2>
-                <dl className="mt-5 space-y-4 text-sm">
-                  <div>
-                    <dt className="text-muted-foreground">Legal name</dt>
-                    <dd className="mt-0.5 font-medium">{siteConfig.legalName}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Constitution</dt>
-                    <dd className="mt-0.5 font-medium">{siteConfig.legalForm}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Established</dt>
-                    <dd className="mt-0.5 font-medium">{siteConfig.establishedYear}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Partners</dt>
-                    <dd className="mt-0.5 font-medium">
-                      {siteConfig.partners.map((p) => (
-                        <span key={p.name} className="block">
-                          {p.name}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                  {siteConfig.registrations.map((reg) => (
-                    <div key={reg.label}>
-                      <dt className="text-muted-foreground">{reg.label}</dt>
-                      <dd className="mt-0.5 font-mono font-medium">{reg.value}</dd>
-                    </div>
-                  ))}
-                  <div>
-                    <dt className="text-muted-foreground">Office</dt>
-                    <dd className="mt-0.5 font-medium not-italic">
+            <div>
+              <h2 className="text-heading font-semibold">Company details</h2>
+              <dl className="surface mt-5 px-5 py-1 sm:px-6">
+                <DataRow label="Legal name" value={siteConfig.legalName} />
+                <DataRow label="Constitution" value={siteConfig.legalForm} />
+                <DataRow label="Established" value={siteConfig.establishedYear} />
+                <DataRow label="Partners" value={siteConfig.partners.map((p) => p.name).join(", ")} />
+                {siteConfig.registrations.map((reg) => (
+                  <DataRow key={reg.label} label={reg.label} value={<span className="ident">{reg.value}</span>} />
+                ))}
+                <DataRow
+                  label="Office"
+                  value={
+                    <>
                       {addressLines.map((line) => (
-                        <span key={line} className="block font-normal">
+                        <span key={line} className="block">
                           {line}
                         </span>
                       ))}
-                      <a
-                        href={directionsLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-underline mt-2 text-sm"
-                      >
+                      <a href={directionsLink} target="_blank" rel="noopener noreferrer" className="link-underline mt-1.5 text-sm">
                         Get directions
                       </a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+                    </>
+                  }
+                />
+              </dl>
             </div>
           </div>
 
           <Reveal className="reveal-image mt-14">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border shadow-lg lg:aspect-[21/9]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl lg:aspect-[21/8]">
               <SiteImage name="plant" kenBurns representative sizes="(min-width: 1280px) 1200px, 100vw" />
             </div>
           </Reveal>
@@ -199,21 +186,12 @@ export default function AboutPage() {
             title={`From ${siteConfig.establishedYear} to today`}
             description="A straightforward progression: build product knowledge, widen the range as customers asked for more, then support the buyers who needed material shipped abroad."
           />
-
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-5">
-            {timeline.map((item, i) => (
-              <Reveal as="li" key={item.phase} delay={i * 70} className="flex flex-col bg-card p-6">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{item.period}</span>
-                <h3 className="mt-3 text-base font-semibold">{item.phase}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <Steps steps={timeline} layout="row" numbered={false} className="mt-12" />
         </Container>
       </Section>
 
       {/* Principles */}
-      <Section tone="paper">
+      <Section>
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
@@ -222,23 +200,17 @@ export default function AboutPage() {
                 title="Four things we do not compromise on"
                 description="None of this is unusual. It is simply what a buyer is entitled to expect from a supplier that has been trading for two decades."
               />
-              <Reveal className="reveal-image mt-10">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border shadow-md">
+              <Reveal className="reveal-image mt-8">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
                   <SiteImage name="qc-lab" kenBurns representative sizes="(min-width: 1024px) 480px, 100vw" />
                 </div>
               </Reveal>
             </div>
-            <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            <ul className="border-t border-border">
               {principles.map((principle, i) => (
-                <Reveal as="li" key={principle.title} delay={i * 70}>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block font-mono text-xs font-semibold tabular-nums text-accent"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 text-base font-semibold">{principle.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{principle.body}</p>
+                <Reveal as="li" key={principle.title} delay={i * 60} className="border-b border-border py-6">
+                  <h3 className="text-item font-semibold">{principle.title}</h3>
+                  <p className="mt-2 text-body text-muted-foreground">{principle.body}</p>
                 </Reveal>
               ))}
             </ul>
@@ -249,28 +221,33 @@ export default function AboutPage() {
       {/* Partners */}
       <Section tone="muted" spacing="tight">
         <Container>
-          <SectionHeading eyebrow="Leadership" title="The partners" />
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
-            {siteConfig.partners.map((partner) => (
-              <li key={partner.name} id={partner.slug} className="scroll-mt-28 rounded-lg border border-border bg-card p-7">
-                <h3 className="text-lg font-semibold">{partner.name}</h3>
-                <p className="mt-1 text-sm font-medium text-accent">{partner.role}</p>
-                <a
-                  href={`tel:${partner.phone.replace(/\s/g, "")}`}
-                  className="mt-4 inline-block text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {partner.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Both partners are directly reachable. For product enquiries, the{" "}
-            <Link href="/request-a-quote" className="link-underline text-sm">
-              quotation form
-            </Link>{" "}
-            is usually fastest, since it captures the details needed to reply properly the first time.
-          </p>
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+            <SectionHeading
+              eyebrow="Leadership"
+              title="The partners"
+              description={
+                <p>
+                  Both partners are directly reachable. For product enquiries, the{" "}
+                  <Link href="/request-a-quote" className="link-underline inline">
+                    quotation form
+                  </Link>{" "}
+                  is usually fastest, since it captures the details needed to reply properly the first time.
+                </p>
+              }
+            />
+            <ul className="grid gap-5 self-start sm:grid-cols-2">
+              {siteConfig.partners.map((partner) => (
+                <li key={partner.name} id={partner.slug} className="surface p-6">
+                  <h3 className="text-subheading font-semibold">{partner.name}</h3>
+                  <p className="mt-1 text-sm font-medium text-accent">{partner.role}</p>
+                  <a href={`tel:${partner.phone.replace(/\s/g, "")}`} className="link-underline mt-4 min-h-8">
+                    <Phone aria-hidden="true" className="size-4" />
+                    {partner.phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </Section>
 

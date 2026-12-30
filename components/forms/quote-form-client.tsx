@@ -3,10 +3,11 @@
 import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CheckCircle2, Loader2, Send, TriangleAlert } from "lucide-react"
+import { ArrowRight, CheckCircle2, ChevronDown, TriangleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { isUsablePhone, looksLikeEmail, PHONE_MESSAGE } from "@/lib/enquiry-rules"
 import { productEnquiryMessage, siteConfig, whatsappLink } from "@/lib/site-config"
 import { adsConsentGranted, newEventId, trackLead } from "@/lib/tracking/analytics"
 import { readAttribution } from "@/lib/tracking/attribution"
@@ -71,6 +72,12 @@ const initial = {
 
 type Field = keyof typeof initial
 
+/** Fields that can be rejected, in the order they appear on screen. */
+const FIELD_ORDER: Field[] = [
+  "name", "company", "email", "phone", "country", "product", "quantity", "packaging", "specification", "incoterm",
+  "destination", "branding", "message",
+]
+
 export function QuoteFormClient({
   defaultProduct = "",
   defaultMessage = "",
@@ -119,18 +126,41 @@ export function QuoteFormClient({
     setStatus("error")
     setFieldErrors(errors)
     setFeedback(Object.keys(errors).length > 1 ? "Please correct the highlighted fields." : summary)
-    const first = Object.keys(errors)[0]
+    // Move to the first problem in the order the fields appear on screen.
+    const first = FIELD_ORDER.find((key) => errors[key]) ?? Object.keys(errors)[0]
     if (first) document.getElementById(`${uid}-${first}`)?.focus()
+  }
+
+  /** The same rules as the API, so problems show next to the field without a round trip. */
+  function findErrors(): Record<string, string> {
+    const errors: Record<string, string> = {}
+    if (values.name.trim().length < 2) errors.name = "Please enter your name"
+    if (!looksLikeEmail(values.email)) errors.email = "Please enter a valid business email"
+    if (!isUsablePhone(values.phone)) errors.phone = PHONE_MESSAGE
+    if (quote && !values.country) errors.country = "Please select your country"
+    if (quote && values.country === OTHER_COUNTRY && !values.countryOther.trim()) errors.country = "Please enter your country"
+    if (privateLabel && values.branding.trim().length < 10) {
+      errors.branding = "Please describe your branding requirements in a sentence or two"
+    }
+    if (!privateLabel && values.message.trim().length < 10) {
+      errors.message = "Please describe your requirement in a sentence or two"
+    }
+    // A quote with the pre-filled message left as is and no quantity gives the team nothing to price.
+    const untouched = prefill.current.message.trim() !== "" && values.message.trim() === prefill.current.message.trim()
+    if (quote && untouched && !values.quantity.trim()) {
+      errors.quantity = "Please add the quantity you need, or describe your requirement in the message"
+    }
+    return errors
   }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (status === "sending") return
 
-    // A quote with the pre-filled message left as is and no quantity gives the team nothing to price.
-    const untouched = prefill.current.message.trim() !== "" && values.message.trim() === prefill.current.message.trim()
-    if (quote && untouched && !values.quantity.trim()) {
-      const message = "Please add the quantity you need, or describe your requirement in the message"
-      showFieldErrors({ quantity: message }, message)
+    const errors = findErrors()
+    const [message] = Object.values(errors)
+    if (message) {
+      showFieldErrors(errors, message)
       return
     }
 
@@ -187,45 +217,69 @@ export function QuoteFormClient({
 
   if (status === "sent") {
     return (
-      <div className={cn("card-quiet p-8 text-center", className)} role="status">
-        <CheckCircle2 aria-hidden="true" className="mx-auto h-10 w-10 text-primary" />
-        <h3 className="mt-4 text-lg font-semibold">Enquiry received</h3>
-        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{feedback}</p>
+      <div className={cn("surface p-8 text-center sm:p-10", className)} role="status">
+        <CheckCircle2 aria-hidden="true" className="mx-auto size-10 text-forest-500" />
+        <h3 className="mt-4 text-subheading font-semibold">Enquiry received</h3>
+        <p className="mx-auto mt-2 max-w-sm text-body text-muted-foreground">{feedback}</p>
         {reference && (
-          <p className="mx-auto mt-4 inline-block rounded-md border border-border bg-muted px-3 py-1.5 text-sm">
-            Your reference: <span className="font-mono font-semibold tabular-nums">{reference}</span>
+          <p className="mx-auto mt-5 inline-block rounded-md border border-border bg-muted px-4 py-2 text-sm">
+            Your reference: <span className="ident font-semibold">{reference}</span>
           </p>
         )}
-        <Button variant="outline" className="mt-6" onClick={() => setStatus("idle")}>
-          Send another enquiry
-        </Button>
+        <div className="mt-6">
+          <Button variant="outline" onClick={() => setStatus("idle")}>
+            Send another enquiry
+          </Button>
+        </div>
       </div>
     )
   }
 
-  const field =
-    "h-11 w-full rounded-md border border-input bg-card px-3 text-base outline-none sm:text-sm transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 aria-invalid:border-destructive"
-  const textarea =
-    "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2.5 text-base outline-none sm:text-sm transition-colors placeholder:text-muted-foreground focus:border-forest-400 focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
-  const labelClass = "block text-sm font-medium text-foreground"
-
-  /** aria-invalid / aria-describedby for a field the server (or the pre-submit check) flagged. */
-  const errorProps = (key: string) =>
-    fieldErrors[key] ? { "aria-invalid": true as const, "aria-describedby": `${uid}-${key}-error` } : {}
-  const fieldError = (key: string) =>
-    fieldErrors[key] ? (
-      <p id={`${uid}-${key}-error`} className="mt-1.5 text-xs text-destructive">
-        {fieldErrors[key]}
-      </p>
-    ) : null
+  /** Value, change handler and error state for one control. */
+  const bind = (key: Field) => ({
+    id: `${uid}-${key}`,
+    className: "field",
+    value: values[key],
+    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      update(key, event.target.value),
+    ...(fieldErrors[key] ? { "aria-invalid": true as const, "aria-describedby": `${uid}-${key}-error` } : {}),
+  })
+  /** Label, id and error message for the wrapper around that control. */
+  const wrap = (key: Field, label: string) => ({ id: `${uid}-${key}`, label, error: fieldErrors[key] })
   const hasFieldErrors = Object.keys(fieldErrors).length > 0
+  const sending = status === "sending"
+
+  const specification = (
+    <FormField {...wrap("specification", "Required specification")}>
+      <input {...bind("specification")} placeholder="Grade, assay, packing" />
+    </FormField>
+  )
+  const shipping = (
+    <>
+      <FormField {...wrap("incoterm", "Incoterm")}>
+        <select {...bind("incoterm")}>
+          <option value="">Select (optional)</option>
+          {INCOTERMS.map((term) => (
+            <option key={term} value={term}>
+              {term}
+            </option>
+          ))}
+        </select>
+      </FormField>
+      <FormField {...wrap("destination", "Destination port or city")}>
+        <input {...bind("destination")} maxLength={160} placeholder="e.g. Jebel Ali, Rotterdam, Houston" />
+      </FormField>
+    </>
+  )
 
   return (
     <form
       onSubmit={onSubmit}
       aria-label={privateLabel ? "Private label enquiry" : quote ? "Request a quote" : "General enquiry"}
-      className={cn("space-y-5", className)}
-      noValidate={false}
+      data-enquiry-form=""
+      className={cn("surface p-5 sm:p-8", className)}
+      // The browser's own bubbles show one problem at a time and vanish; the form lists them next to the fields.
+      noValidate
     >
       {/* Honeypot: hidden from users and assistive tech, attractive to bots. `inert` also keeps
           AI browsing agents (which read the accessibility tree) from filling it in. No visible
@@ -239,93 +293,30 @@ export function QuoteFormClient({
           autoComplete="off"
           aria-label="Website"
           value={values.website}
-          onChange={(e) => update("website", e.target.value)}
+          onChange={(event) => update("website", event.target.value)}
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-name`}>
-            Name <span className="text-destructive">*</span>
-          </label>
-          <input
-            id={`${uid}-name`}
-            className={cn(field, "mt-1.5")}
-            required
-            autoComplete="name"
-            value={values.name}
-            onChange={(e) => update("name", e.target.value)}
-            {...errorProps("name")}
-          />
-          {fieldError("name")}
-        </div>
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-company`}>
-            Company name
-          </label>
-          <input
-            id={`${uid}-company`}
-            className={cn(field, "mt-1.5")}
-            autoComplete="organization"
-            value={values.company}
-            onChange={(e) => update("company", e.target.value)}
-            {...errorProps("company")}
-          />
-          {fieldError("company")}
-        </div>
-      </div>
+      <p className="mb-5 text-caption text-muted-foreground">
+        Fields marked <span className="text-destructive">*</span> are required.
+      </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-email`}>
-            Business email <span className="text-destructive">*</span>
-          </label>
-          <input
-            id={`${uid}-email`}
-            type="email"
-            className={cn(field, "mt-1.5")}
-            required
-            autoComplete="email"
-            inputMode="email"
-            value={values.email}
-            onChange={(e) => update("email", e.target.value)}
-            {...errorProps("email")}
-          />
-          {fieldError("email")}
-        </div>
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-phone`}>
-            Phone / WhatsApp
-          </label>
-          <input
-            id={`${uid}-phone`}
-            type="tel"
-            className={cn(field, "mt-1.5")}
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="Include country code"
-            value={values.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            {...errorProps("phone")}
-          />
-          {fieldError("phone")}
-        </div>
-      </div>
+        <FormField {...wrap("name", "Name")} required>
+          <input {...bind("name")} required autoComplete="name" />
+        </FormField>
+        <FormField {...wrap("company", "Company name")}>
+          <input {...bind("company")} autoComplete="organization" />
+        </FormField>
+        <FormField {...wrap("email", "Business email")} required>
+          <input {...bind("email")} type="email" required autoComplete="email" inputMode="email" />
+        </FormField>
+        <FormField {...wrap("phone", "Phone / WhatsApp")}>
+          <input {...bind("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="Include country code" />
+        </FormField>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-country`}>
-            Country {quote && <span className="text-destructive">*</span>}
-          </label>
-          <select
-            id={`${uid}-country`}
-            className={cn(field, "mt-1.5")}
-            required={quote}
-            autoComplete="country-name"
-            value={values.country}
-            onChange={(e) => update("country", e.target.value)}
-            {...errorProps("country")}
-          >
+        <FormField {...wrap("country", "Country")} required={quote}>
+          <select {...bind("country")} required={quote} autoComplete="country-name">
             <option value="">Select your country</option>
             {COUNTRIES.map((country) => (
               <option key={country} value={country}>
@@ -335,36 +326,18 @@ export function QuoteFormClient({
             <option value={OTHER_COUNTRY}>Other</option>
           </select>
           {values.country === OTHER_COUNTRY && (
-            <>
-              <label className="sr-only" htmlFor={`${uid}-country-other`}>
-                Country name
-              </label>
-              <input
-                id={`${uid}-country-other`}
-                className={cn(field, "mt-2")}
-                required={quote}
-                maxLength={80}
-                placeholder="Your country"
-                value={values.countryOther}
-                onChange={(e) => update("countryOther", e.target.value)}
-              />
-            </>
+            <input
+              {...bind("countryOther")}
+              aria-label="Country name"
+              className="field mt-2"
+              required={quote}
+              maxLength={80}
+              placeholder="Your country"
+            />
           )}
-          {fieldError("country")}
-        </div>
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-product`}>
-            {privateLabel ? "Product requirement" : "Product"}
-          </label>
-          <input
-            id={`${uid}-product`}
-            className={cn(field, "mt-1.5")}
-            list={`${uid}-products`}
-            placeholder="Start typing, or describe what you need"
-            value={values.product}
-            onChange={(e) => update("product", e.target.value)}
-            {...errorProps("product")}
-          />
+        </FormField>
+        <FormField {...wrap("product", privateLabel ? "Product requirement" : "Product")}>
+          <input {...bind("product")} list={`${uid}-products`} placeholder="Start typing, or describe what you need" />
           {/* datalist takes flat options — optgroup is not supported inside it. The category goes in
               `label` rather than as text, so the page text doesn't repeat category names 87 times. */}
           <datalist id={`${uid}-products`}>
@@ -372,33 +345,12 @@ export function QuoteFormClient({
               <option key={option.name} value={option.name} label={option.group} />
             ))}
           </datalist>
-          {fieldError("product")}
-        </div>
-      </div>
+        </FormField>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-quantity`}>
-            {privateLabel ? "Estimated quantity" : "Quantity required"}
-          </label>
-          <div className="mt-1.5 flex gap-2">
-            <input
-              id={`${uid}-quantity`}
-              className={cn(field, "min-w-0 flex-1")}
-              placeholder="e.g. 500"
-              value={values.quantity}
-              onChange={(e) => update("quantity", e.target.value)}
-              {...errorProps("quantity")}
-            />
-            <label className="sr-only" htmlFor={`${uid}-quantity-unit`}>
-              Quantity unit
-            </label>
-            <select
-              id={`${uid}-quantity-unit`}
-              className={cn(field, "w-24 shrink-0")}
-              value={values.quantityUnit}
-              onChange={(e) => update("quantityUnit", e.target.value)}
-            >
+        <FormField {...wrap("quantity", privateLabel ? "Estimated quantity" : "Quantity required")}>
+          <div className="flex gap-2">
+            <input {...bind("quantity")} className="field min-w-0 flex-1" placeholder="e.g. 500" />
+            <select {...bind("quantityUnit")} aria-label="Quantity unit" className="field w-24 shrink-0">
               {QUANTITY_UNITS.map((unit) => (
                 <option key={unit} value={unit}>
                   {unit}
@@ -406,196 +358,74 @@ export function QuoteFormClient({
               ))}
             </select>
           </div>
-          {fieldError("quantity")}
-        </div>
+        </FormField>
         {privateLabel ? (
-          <div>
-            <label className={labelClass} htmlFor={`${uid}-packaging`}>
-              Packaging preference
-            </label>
-            <input
-              id={`${uid}-packaging`}
-              className={cn(field, "mt-1.5")}
-              placeholder="e.g. 1 kg jars, 25 kg bags, 200 L drums"
-              value={values.packaging}
-              onChange={(e) => update("packaging", e.target.value)}
-              {...errorProps("packaging")}
+          <FormField {...wrap("packaging", "Packaging preference")}>
+            <input {...bind("packaging")} placeholder="e.g. 1 kg jars, 25 kg bags, 200 L drums" />
+          </FormField>
+        ) : (
+          !compact && specification
+        )}
+
+        {quote && !compact && shipping}
+
+        {privateLabel && (
+          <FormField {...wrap("branding", "Branding requirements")} required className="sm:col-span-2">
+            <textarea
+              {...bind("branding")}
+              rows={3}
+              required
+              placeholder="Your brand name, label content, languages and any regulatory text your market needs."
             />
-            {fieldError("packaging")}
-          </div>
-        ) : compact ? null : (
-          <div>
-            <label className={labelClass} htmlFor={`${uid}-specification`}>
-              Required specification
-            </label>
-            <input
-              id={`${uid}-specification`}
-              className={cn(field, "mt-1.5")}
-              placeholder="Grade, assay, packing"
-              value={values.specification}
-              onChange={(e) => update("specification", e.target.value)}
-              {...errorProps("specification")}
-            />
-            {fieldError("specification")}
-          </div>
+          </FormField>
+        )}
+
+        <FormField
+          {...wrap("message", privateLabel ? "Additional details" : "Message")}
+          required={!privateLabel}
+          className="sm:col-span-2"
+        >
+          <textarea
+            {...bind("message")}
+            rows={privateLabel ? 3 : 5}
+            required={!privateLabel}
+            placeholder={
+              privateLabel
+                ? "Target market, timelines, samples you need, or anything else we should know."
+                : "Tell us about your requirement, intended application and destination."
+            }
+          />
+        </FormField>
+
+        {compact && !privateLabel && (
+          <details
+            className="accordion group rounded-md border border-border bg-muted/60 sm:col-span-2"
+            open={Boolean(
+              values.specification || values.incoterm || values.destination ||
+                fieldErrors.specification || fieldErrors.incoterm || fieldErrors.destination,
+            )}
+          >
+            <summary className="px-4 !py-3 text-sm !items-center">
+              Add grade, Incoterm and destination (optional)
+              <ChevronDown
+                aria-hidden="true"
+                className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+              />
+            </summary>
+            <div className="grid gap-5 border-t border-border p-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">{specification}</div>
+              {quote && shipping}
+            </div>
+          </details>
         )}
       </div>
 
-      {quote && !compact && (
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label className={labelClass} htmlFor={`${uid}-incoterm`}>
-              Incoterm
-            </label>
-            <select
-              id={`${uid}-incoterm`}
-              className={cn(field, "mt-1.5")}
-              value={values.incoterm}
-              onChange={(e) => update("incoterm", e.target.value)}
-              {...errorProps("incoterm")}
-            >
-              <option value="">Select (optional)</option>
-              {INCOTERMS.map((term) => (
-                <option key={term} value={term}>
-                  {term}
-                </option>
-              ))}
-            </select>
-            {fieldError("incoterm")}
-          </div>
-          <div>
-            <label className={labelClass} htmlFor={`${uid}-destination`}>
-              Destination port or city
-            </label>
-            <input
-              id={`${uid}-destination`}
-              className={cn(field, "mt-1.5")}
-              maxLength={160}
-              placeholder="e.g. Jebel Ali, Rotterdam, Houston"
-              value={values.destination}
-              onChange={(e) => update("destination", e.target.value)}
-              {...errorProps("destination")}
-            />
-            {fieldError("destination")}
-          </div>
-        </div>
-      )}
-
-      {privateLabel && (
-        <div>
-          <label className={labelClass} htmlFor={`${uid}-branding`}>
-            Branding requirements <span className="text-destructive">*</span>
-          </label>
-          <textarea
-            id={`${uid}-branding`}
-            rows={3}
-            required
-            minLength={10}
-            className={textarea}
-            placeholder="Your brand name, label content, languages and any regulatory text your market needs."
-            value={values.branding}
-            onChange={(e) => update("branding", e.target.value)}
-            {...errorProps("branding")}
-          />
-          {fieldError("branding")}
-        </div>
-      )}
-
-      <div>
-        <label className={labelClass} htmlFor={`${uid}-message`}>
-          {privateLabel ? "Additional details" : "Message"}
-          {!privateLabel && <span className="text-destructive"> *</span>}
-        </label>
-        <textarea
-          id={`${uid}-message`}
-          rows={privateLabel ? 3 : 5}
-          required={!privateLabel}
-          minLength={privateLabel ? undefined : 10}
-          className={textarea}
-          placeholder={
-            privateLabel
-              ? "Target market, timelines, samples you need, or anything else we should know."
-              : "Tell us about your requirement, intended application and destination."
-          }
-          value={values.message}
-          onChange={(e) => update("message", e.target.value)}
-          {...errorProps("message")}
-        />
-        {fieldError("message")}
-      </div>
-
-      {compact && !privateLabel && (
-        <details
-          className="group rounded-md border border-border bg-card/60 px-4 py-3"
-          open={Boolean(
-            values.specification || values.incoterm || values.destination ||
-              fieldErrors.specification || fieldErrors.incoterm || fieldErrors.destination,
-          )}
-        >
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-foreground">
-            Add grade, Incoterm and destination (optional)
-          </summary>
-          <div className="mt-3 grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label className={labelClass} htmlFor={`${uid}-specification`}>
-                Required specification
-              </label>
-              <input
-                id={`${uid}-specification`}
-                className={cn(field, "mt-1.5")}
-                placeholder="Grade, assay, packing"
-                value={values.specification}
-                onChange={(e) => update("specification", e.target.value)}
-                {...errorProps("specification")}
-              />
-              {fieldError("specification")}
-            </div>
-            {quote && (
-              <>
-                <div>
-                  <label className={labelClass} htmlFor={`${uid}-incoterm`}>
-                    Incoterm
-                  </label>
-                  <select
-                    id={`${uid}-incoterm`}
-                    className={cn(field, "mt-1.5")}
-                    value={values.incoterm}
-                    onChange={(e) => update("incoterm", e.target.value)}
-                    {...errorProps("incoterm")}
-                  >
-                    <option value="">Select (optional)</option>
-                    {INCOTERMS.map((term) => (
-                      <option key={term} value={term}>
-                        {term}
-                      </option>
-                    ))}
-                  </select>
-                  {fieldError("incoterm")}
-                </div>
-                <div>
-                  <label className={labelClass} htmlFor={`${uid}-destination`}>
-                    Destination port or city
-                  </label>
-                  <input
-                    id={`${uid}-destination`}
-                    className={cn(field, "mt-1.5")}
-                    maxLength={160}
-                    placeholder="e.g. Jebel Ali, Rotterdam, Houston"
-                    value={values.destination}
-                    onChange={(e) => update("destination", e.target.value)}
-                    {...errorProps("destination")}
-                  />
-                  {fieldError("destination")}
-                </div>
-              </>
-            )}
-          </div>
-        </details>
-      )}
-
       {status === "error" && (
-        <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+        <div
+          role="alert"
+          className="mt-5 flex items-start gap-2.5 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+        >
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <p>
             {feedback}
             {/* Delivery failures (not field errors): offer WhatsApp as the direct fallback. */}
@@ -616,21 +446,18 @@ export function QuoteFormClient({
         </div>
       )}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={status === "sending"}>
-          {status === "sending" ? (
-            <>
-              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
-              Sending…
-            </>
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <Button type="submit" size="lg" loading={sending} className="sm:min-w-48">
+          {sending ? (
+            "Sending…"
           ) : (
             <>
-              <Send aria-hidden="true" className="h-4 w-4" />
               {quote ? "Request a Quote" : privateLabel ? "Send Private-Label Enquiry" : "Send Enquiry"}
+              <ArrowRight aria-hidden="true" />
             </>
           )}
         </Button>
-        <p className="text-xs leading-relaxed text-muted-foreground sm:max-w-xs">
+        <p className="text-caption text-muted-foreground">
           Your details are used only to answer this enquiry. See our{" "}
           <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-foreground">
             privacy policy
@@ -639,5 +466,42 @@ export function QuoteFormClient({
         </p>
       </div>
     </form>
+  )
+}
+
+/** Label, control and error message, spaced and linked the same way for every field. */
+function FormField({
+  id,
+  label,
+  required = false,
+  error,
+  className,
+  children,
+}: {
+  id: string
+  label: string
+  required?: boolean
+  error?: string
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
+        {label}
+        {required && (
+          <span aria-hidden="true" className="text-destructive">
+            {" "}
+            *
+          </span>
+        )}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-caption text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }

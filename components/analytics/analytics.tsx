@@ -136,7 +136,7 @@ export function Analytics() {
           role="dialog"
           aria-label="Cookie preferences"
           data-consent-banner=""
-          className="fixed inset-x-4 bottom-[5.25rem] z-50 mx-auto max-w-xl rounded-lg border border-border bg-card p-5 shadow-lg lg:bottom-6"
+          className="fixed inset-x-4 bottom-[5.25rem] z-50 mx-auto max-w-xl rounded-lg border border-border bg-card p-5 shadow-overlay lg:bottom-6"
         >
           <p className="text-sm leading-relaxed text-muted-foreground">
             {metaEnabled ? (

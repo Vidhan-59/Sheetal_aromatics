@@ -1,19 +1,87 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* The site is light only. Keeps any dark: utility inert instead of following the visitor's system theme. */
 @custom-variant dark (&:is(.dark *));
 
 /*
   Sheetal Aromatics — design system
   ---------------------------------
-  Palette direction: deep forest green (chemistry + nature + stability),
-  warm off-white surfaces (paper, not screen-white), charcoal ink and a
-  restrained brass accent. The logo orange (#CC3300) is reserved for the
-  brand mark only so it never competes with interface accents.
+  One place for colour, type, spacing, radius, elevation, motion and component
+  states. See docs/DESIGN-SYSTEM.md for how to use it.
+
+  Look: a well-set specification sheet. Deep forest green, warm paper surfaces,
+  charcoal ink, thin rules, monospaced identifiers (CAS, GST, IEC) and one
+  restrained brass accent. The hexagon comes from the logo. The logo colours
+  (#CC3300 and #6C6CFF) belong to the logo only.
 */
 
+/* -------------------------------------------------------------- 1. Fallback fonts
+   Shown for the moment before Inter and Plus Jakarta Sans arrive. Each is scaled to
+   the width of the real font, measured on this site's own headings and paragraphs,
+   so text does not re-wrap and push the page around when the fonts swap in.
+   Arial covers Windows, macOS and iOS; Roboto covers Android. */
+
+@font-face {
+  font-family: "Inter Fallback Arial";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400 500;
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  size-adjust: 101.3%;
+  ascent-override: 95.6%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+  size-adjust: 107.2%;
+  ascent-override: 90.4%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 107.7%;
+  ascent-override: 90%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jakarta Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 400 900;
+  size-adjust: 100.4%;
+  ascent-override: 103.4%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jakarta Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 400 900;
+  size-adjust: 106.8%;
+  ascent-override: 97.2%;
+  descent-override: 20.8%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------ 2. Colour tokens */
+
 :root {
-  /* --- Brand scale --------------------------------------------------- */
+  color-scheme: light;
+
   --forest-950: #06180F;
   --forest-900: #0A241A;
   --forest-800: #0E3324;
@@ -30,6 +98,7 @@
   --brass-600: #A67A2E;
   --brass-500: #B98A3C;
   --brass-400: #CBA467;
+  --brass-300: #DDC08F;
   --brass-100: #F4EBDA;
 
   --ink-900: #14181A;
@@ -37,108 +106,66 @@
   --ink-700: #333B3E;
   --ink-600: #4C5559;
   --ink-500: #6B7478;
-  --ink-400: #909899;
 
   --paper: #FBFAF7;
   --paper-2: #F4F2ED;
   --line: #E4E2DB;
+  --line-strong: #CFCCC2;
 
-  /* Logo-only colours (do not use for UI) */
-  --brand-logo-red: #CC3300;
-  --brand-logo-violet: #6C6CFF;
-
-  /* --- Semantic tokens ------------------------------------------------ */
+  /* Semantic tokens: components use these, not the raw scales, wherever one fits. */
   --background: var(--paper);
   --foreground: var(--ink-900);
   --card: #FFFFFF;
   --card-foreground: var(--ink-900);
   --popover: #FFFFFF;
   --popover-foreground: var(--ink-900);
-
   --primary: var(--forest-700);
   --primary-foreground: #FFFFFF;
-
   --secondary: var(--forest-50);
   --secondary-foreground: var(--forest-800);
-
   --muted: var(--paper-2);
   --muted-foreground: var(--ink-600);
-
   /* brass-700, not 600: 600 fails WCAG AA contrast for small text and for white text on it. */
   --accent: var(--brass-700);
   --accent-foreground: #FFFFFF;
-
   --destructive: #A32718;
   --destructive-foreground: #FFFFFF;
-
   --border: var(--line);
   /* Form-control borders need >=3:1 against the white card (WCAG 1.4.11); --line is ~1.3:1. ink-500 is ~4.7:1. */
   --input: var(--ink-500);
   --ring: var(--forest-500);
 
-  --chart-1: var(--forest-700);
-  --chart-2: var(--forest-500);
-  --chart-3: var(--forest-300);
-  --chart-4: var(--brass-500);
-  --chart-5: var(--ink-500);
+  /* Colours that change on dark green. .on-dark sets them for a section; .on-light puts them back
+     for a white card inside it. */
+  --link: var(--forest-700);
+  --label: var(--brass-700);
+  --hex-fill: var(--forest-100);
+  --hex-ink: var(--forest-700);
 
-  --radius: 0.375rem;
-
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: var(--ink-900);
-  --sidebar-primary: var(--forest-700);
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: var(--forest-50);
-  --sidebar-accent-foreground: var(--forest-800);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--forest-500);
+  /* Height of the sticky header bar; anchors and sticky side panels keep clear of it. */
+  --header-h: 4rem;
 }
 
-.dark {
-  --background: #0B0F0D;
-  --foreground: #ECEFEC;
-  --card: #121816;
-  --card-foreground: #ECEFEC;
-  --popover: #121816;
-  --popover-foreground: #ECEFEC;
+.on-dark {
+  /* On dark green the green focus ring disappears; brass keeps it visible. */
+  --ring: var(--brass-400);
+  --link: #FFFFFF;
+  --label: var(--brass-400);
+  --hex-fill: rgb(255 255 255 / 0.1);
+  --hex-ink: var(--brass-400);
+}
+.on-light {
+  --ring: var(--forest-500);
+  --link: var(--forest-700);
+  --label: var(--brass-700);
+  --hex-fill: var(--forest-100);
+  --hex-ink: var(--forest-700);
+}
 
-  --primary: #63B08C;
-  --primary-foreground: #06180F;
-
-  --secondary: #16211C;
-  --secondary-foreground: #D5E3DB;
-
-  --muted: #16201C;
-  --muted-foreground: #9AA8A1;
-
-  --accent: var(--brass-400);
-  --accent-foreground: #1A1305;
-
-  --destructive: #E06A5A;
-  --destructive-foreground: #1A0A07;
-
-  --border: #23302A;
-  --input: #6B7A73;
-  --ring: #63B08C;
-
-  --chart-1: #63B08C;
-  --chart-2: #4A9375;
-  --chart-3: #86B8A0;
-  --chart-4: var(--brass-400);
-  --chart-5: #9AA8A1;
-
-  --paper: #0B0F0D;
-  --paper-2: #121816;
-  --line: #23302A;
-
-  --sidebar: #121816;
-  --sidebar-foreground: #ECEFEC;
-  --sidebar-primary: #63B08C;
-  --sidebar-primary-foreground: #06180F;
-  --sidebar-accent: #16211C;
-  --sidebar-accent-foreground: #D5E3DB;
-  --sidebar-border: #23302A;
-  --sidebar-ring: #63B08C;
+@media (width >= 64rem) {
+  :root {
+    --header-h: 4.75rem;
+  }
 }
 
 @theme inline {
@@ -161,11 +188,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
 
   --color-forest-950: var(--forest-950);
   --color-forest-900: var(--forest-900);
@@ -182,6 +204,7 @@
   --color-brass-600: var(--brass-600);
   --color-brass-500: var(--brass-500);
   --color-brass-400: var(--brass-400);
+  --color-brass-300: var(--brass-300);
   --color-brass-100: var(--brass-100);
   --color-ink-900: var(--ink-900);
   --color-ink-800: var(--ink-800);
@@ -191,39 +214,72 @@
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 6px);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
+  /* ---------------------------------------------------------------- 3. Typography
+     Headings scale smoothly between phone and desktop, so no page needs its own
+     breakpoint sizes. Names must also be listed in lib/utils.ts (class merging). */
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
-  --font-serif: var(--font-jakarta);
   /* Wordmark only — closest available match to the original Arial Black Italic artwork */
   --font-logo: var(--font-archivo);
+
+  --text-display: clamp(2.375rem, 1.72rem + 2.8vw, 3.75rem);
+  --text-display--line-height: 1.07;
+  --text-display--letter-spacing: -0.028em;
+  --text-title: clamp(2.125rem, 1.7rem + 1.9vw, 3.125rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-subheading: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+  --text-subheading--line-height: 1.3;
+  --text-subheading--letter-spacing: -0.014em;
+  --text-item: 1.0625rem;
+  --text-item--line-height: 1.35;
+  --text-item--letter-spacing: -0.008em;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.65;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* ---------------------------------------------------------------- 4. Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+
+  /* ---------------------------------------------------------------- 5. Elevation
+     Green-tinted, soft and layered. rest = cards, raised = hover, overlay = menus and dialogs. */
+  --shadow-rest: 0 1px 2px rgb(10 36 26 / 0.05);
+  --shadow-raised: 0 2px 4px rgb(10 36 26 / 0.04), 0 16px 32px -18px rgb(10 36 26 / 0.32);
+  --shadow-overlay: 0 4px 12px rgb(10 36 26 / 0.05), 0 36px 64px -28px rgb(10 36 26 / 0.4);
+
+  /* ---------------------------------------------------------------- 6. Motion
+     150 ms colour, 200 ms controls, 300 ms panels, 600 ms section entrances. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ------------------------------------------------------------------------ 7. Base */
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   html {
     /* Native fallback when Lenis is not running (it overrides this while active). */
     scroll-behavior: smooth;
     /* Keeps in-page anchors clear of the sticky header. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: calc(var(--header-h) + 1.25rem);
     -webkit-text-size-adjust: 100%;
+    /* Lets the FAQ accordion animate to its natural height where the browser supports it. */
+    interpolate-size: allow-keywords;
   }
 
   body {
@@ -236,13 +292,21 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    /* Jakarta's word space is narrow; with negative tracking, words ran together ("suppliedfrom"). */
+    word-spacing: 0.06em;
     text-wrap: balance;
   }
 
   p {
     text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary,
+  [role="button"] {
+    cursor: pointer;
   }
 
   :focus-visible {
@@ -251,58 +315,573 @@
     border-radius: 3px;
   }
 
+
   ::selection {
     background: var(--forest-200);
     color: var(--forest-900);
   }
 }
 
+/* ------------------------------------------------------------------ 8. Components */
+
 @layer components {
-  /* Editorial eyebrow label used above section headings */
+  /* --- Buttons ------------------------------------------------------------------
+     Used through <Button> (components/ui/button.tsx). Every button on the site has
+     the same shape and the same hover, focus, pressed, disabled and loading states. */
+  .btn {
+    @apply relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-medium;
+    transition:
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  .btn svg {
+    @apply pointer-events-none size-4 shrink-0;
+  }
+  .btn:focus-visible {
+    @apply rounded-md;
+  }
+  .btn:active {
+    transform: scale(0.985);
+    transition-duration: 60ms;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-60 shadow-none;
+    transform: none;
+  }
+  .btn[aria-busy="true"] {
+    @apply cursor-progress opacity-80;
+  }
+
+  .btn-sm {
+    @apply h-9 px-3.5 text-caption;
+  }
+  .btn-md {
+    @apply h-11 px-5 text-sm;
+  }
+  .btn-lg {
+    @apply h-12 px-6 text-[0.9375rem];
+  }
+  .btn-icon {
+    @apply size-11 p-0;
+  }
+  .btn-icon svg {
+    @apply size-5;
+  }
+
+  .btn-primary {
+    @apply bg-forest-700 text-white shadow-rest;
+  }
+  .btn-secondary {
+    @apply bg-forest-100 text-forest-800;
+  }
+  .btn-outline {
+    @apply border-line-strong bg-card text-foreground;
+  }
+  .btn-ghost {
+    @apply text-foreground;
+  }
+  .btn-destructive {
+    @apply bg-destructive text-white shadow-rest;
+  }
+  /* Primary action on dark green surfaces. */
+  .btn-brass {
+    @apply bg-brass-400 text-forest-950 shadow-rest;
+  }
+  .btn-inverted {
+    @apply bg-white text-forest-800 shadow-rest;
+  }
+  .btn-outline-inverted {
+    @apply border-white/35 text-white;
+  }
+
+  .btn-primary:active {
+    @apply bg-forest-800;
+  }
+
+  @media (hover: hover) {
+    .btn:not(:disabled, [aria-disabled="true"]):hover {
+      transform: translateY(-1px);
+    }
+    .btn:not(:disabled, [aria-disabled="true"]):active {
+      transform: scale(0.985);
+    }
+    .btn-primary:hover {
+      @apply bg-forest-600 shadow-raised;
+    }
+    .btn-secondary:hover {
+      @apply bg-forest-200/70;
+    }
+    .btn-outline:hover {
+      @apply border-forest-400 bg-forest-50 text-forest-800;
+    }
+    .btn-ghost:hover {
+      @apply bg-forest-100/70 text-forest-800;
+    }
+    .btn-destructive:hover {
+      @apply bg-destructive/90 shadow-raised;
+    }
+    .btn-brass:hover {
+      @apply bg-brass-300 shadow-raised;
+    }
+    .btn-inverted:hover {
+      @apply bg-forest-50 shadow-raised;
+    }
+    .btn-outline-inverted:hover {
+      @apply border-white/70 bg-white/10;
+    }
+  }
+
+  /* --- Header navigation ----------------------------------------------------------
+     Text on a soft pill, with a brass rule that grows from the left along the bottom
+     edge of the header. data-active: "true" = current section; "narrow" = current
+     section only below 1280 px, where the page's own link is not in the bar. */
+  .nav-item {
+    @apply relative isolate inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-sm font-medium text-ink-700 xl:px-3;
+    transition: color 150ms var(--ease-out);
+  }
+  .nav-item::before {
+    content: "";
+    @apply absolute inset-x-0.5 top-1/2 -z-10 h-9 -translate-y-1/2 rounded-md bg-forest-100/80 opacity-0;
+    transition: opacity 150ms var(--ease-out);
+  }
+  .nav-item::after {
+    content: "";
+    @apply absolute inset-x-2.5 -bottom-px h-0.5 origin-left bg-brass-500 xl:inset-x-3;
+    transform: scaleX(0);
+    transition: transform 250ms var(--ease-out);
+  }
+  .nav-item:focus-visible {
+    outline-offset: -6px;
+    @apply rounded-lg;
+  }
+  .nav-item[data-active="true"],
+  .nav-item[aria-expanded="true"] {
+    @apply text-forest-700;
+  }
+  .nav-item[data-active="true"]::after,
+  .nav-item[aria-expanded="true"]::after {
+    transform: scaleX(1);
+  }
+  .nav-item[aria-expanded="true"]::before {
+    opacity: 1;
+  }
+  @media (width < 80rem) {
+    .nav-item[data-active="narrow"] {
+      @apply text-forest-700;
+    }
+    .nav-item[data-active="narrow"]::after {
+      transform: scaleX(1);
+    }
+  }
+  @media (hover: hover) {
+    .nav-item:hover {
+      @apply text-forest-700;
+    }
+    .nav-item:hover::before {
+      opacity: 1;
+    }
+    .nav-item:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Disclosure arrows turn over when their button is open. */
+  .chevron {
+    transition: transform 250ms var(--ease-out);
+  }
+  [aria-expanded="true"] > .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* --- Text links ---------------------------------------------------------------- */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 font-medium;
+    color: var(--link);
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left bg-current;
+    transform: scaleX(0);
+    transition: transform 250ms var(--ease-out);
+  }
+
+  /* Arrow icons move a little in the direction they point, everywhere. */
+  .lucide-arrow-right,
+  .lucide-arrow-up-right,
+  .arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+  /* The same arrow drawn by CSS, for lists where an inline SVG per item would bloat the page. */
+  .arrow {
+    @apply inline-block size-4 shrink-0 bg-current;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  @media (hover: hover) {
+    .link-underline:hover::after {
+      transform: scaleX(1);
+    }
+    :is(.btn, .link-underline, .tile, .tile-row, .arrow-nudge):hover :is(.lucide-arrow-right, .arrow) {
+      transform: translateX(3px);
+    }
+    :is(.btn, .link-underline, .tile, .tile-row, .arrow-nudge):hover .lucide-arrow-up-right {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /* --- Labels -------------------------------------------------------------------- */
+  /* Small label above a heading, marked with the logo's hexagon. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent;
+    @apply inline-flex items-center gap-2 text-caption font-semibold;
+    color: var(--label);
+  }
+  .eyebrow::before,
+  .hex-bullet::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 0.625rem;
+    aspect-ratio: 1.155;
+    background: currentColor;
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   }
 
-  /* Thin rule used to separate editorial blocks */
-  .hairline {
-    @apply border-t border-border;
+  /* Icon on a hexagon, for the points in a list (components/brand/hex-icon.tsx). */
+  .hex-icon {
+    @apply relative isolate inline-flex h-11 w-[3.175rem] shrink-0 items-center justify-center;
+    color: var(--hex-ink);
+  }
+  .hex-icon::before {
+    content: "";
+    @apply absolute inset-0 -z-10;
+    background: var(--hex-fill);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  }
+  .hex-icon svg {
+    @apply size-5;
   }
 
-  /* Subtle blueprint grid used behind dark hero panels */
+  /* Heading of a column, list or specification block. */
+  .label {
+    @apply text-caption font-semibold text-muted-foreground;
+  }
+
+  /* Identifiers (CAS, GST, IEC, HS codes): equal-width digits and a slashed zero, so a number
+     can be checked character by character and a 0 is never taken for an O. */
+  .ident {
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: 0.01em;
+  }
+
+  /* Bullet list with the brand hexagon. */
+  .dot-list {
+    @apply space-y-2;
+  }
+  .dot-list > li {
+    @apply relative pl-5;
+  }
+  .dot-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.4375rem;
+    aspect-ratio: 1.155;
+    background: var(--brass-500);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  }
+
+  /* Small facts in a row: synonyms, solution bases, industries. */
+  .tag {
+    @apply inline-flex min-h-8 items-center rounded-md border border-border bg-card px-2.5 text-caption text-ink-700;
+  }
+  a.tag {
+    transition:
+      border-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
+  }
+  a.tag:hover {
+    @apply border-forest-400 text-primary;
+  }
+
+  /* --- Surfaces ------------------------------------------------------------------ */
+  .surface {
+    @apply rounded-lg border border-border bg-card;
+  }
+
+  /* A card that is a link: the border firms up, it lifts slightly and gains a soft shadow. */
+  .tile {
+    @apply relative rounded-lg border border-border bg-card;
+    transition:
+      border-color 250ms var(--ease-out),
+      box-shadow 250ms var(--ease-out),
+      transform 250ms var(--ease-out);
+  }
+  .tile .tile-media img {
+    transition: transform 600ms var(--ease-out);
+  }
+  .tile .tile-title {
+    transition: color 150ms var(--ease-out);
+  }
+
+  /* A list row that is a link. */
+  .tile-row {
+    @apply relative;
+    transition: background-color 150ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .tile:hover {
+      @apply border-forest-300 shadow-raised;
+      transform: translateY(-2px);
+    }
+    .tile:hover .tile-media img {
+      transform: scale(1.035);
+    }
+    :is(.tile, .tile-row):hover .tile-title {
+      @apply text-primary;
+    }
+    .tile-row:hover {
+      @apply bg-forest-50;
+    }
+  }
+  .tile:active {
+    transform: none;
+  }
+
+  /* The whole card or row is clickable through its one real link. */
+  .cover-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .cover-link:focus-visible {
+    outline: none;
+  }
+  .cover-link:focus-visible::after {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 0.625rem;
+  }
+
+  /* --- Product card ------------------------------------------------------------------
+     A compact row on phones, a full card from 640 px. */
+  .pcard {
+    @apply flex h-full gap-4 p-3 sm:flex-col sm:gap-0 sm:p-0;
+  }
+  .pcard-media {
+    @apply size-28 shrink-0 overflow-hidden rounded-md bg-muted sm:aspect-[4/3] sm:size-auto sm:rounded-none sm:rounded-t-[0.5625rem];
+  }
+  .pcard-body {
+    @apply flex min-w-0 flex-1 flex-col sm:p-5;
+    /* Long chemical names may break, so they never push a card past the edge of a phone. */
+    overflow-wrap: anywhere;
+  }
+  .pcard-kicker {
+    @apply mb-0.5 text-xs text-accent sm:mb-1.5 sm:text-caption;
+  }
+  .pcard-title {
+    @apply text-body font-semibold leading-snug sm:text-item;
+  }
+  .pcard-summary {
+    @apply mt-1 line-clamp-2 text-caption text-muted-foreground sm:mt-2 sm:line-clamp-3 sm:text-sm sm:leading-relaxed;
+  }
+  .pcard-hazard {
+    @apply mt-2 flex items-start gap-1.5 text-xs leading-snug text-destructive max-sm:hidden sm:mt-3;
+  }
+  .pcard-hazard svg {
+    @apply mt-px size-3.5 shrink-0;
+  }
+  .pcard-specs {
+    @apply mt-auto pt-1.5 text-caption sm:pt-4;
+  }
+  .pcard-specs > div {
+    @apply flex gap-2 sm:justify-between sm:gap-4 sm:border-t sm:border-border sm:py-1.5 sm:last:pb-0;
+  }
+  .pcard-specs dt {
+    @apply shrink-0 text-muted-foreground;
+  }
+  .pcard-specs dd {
+    @apply sm:text-right;
+  }
+
+  /* --- Specification rows ---------------------------------------------------------- */
+  .spec-row {
+    @apply grid gap-1 border-b border-border py-3 text-sm last:border-b-0 sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-6;
+  }
+  .spec-row > dt {
+    @apply text-muted-foreground;
+  }
+  .spec-row > dd {
+    @apply font-medium text-foreground;
+  }
+
+  /* --- Tables ----------------------------------------------------------------------- */
+  .table-site {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .table-site :is(th, td) {
+    @apply border-t border-border px-4 py-3 align-top sm:px-5;
+  }
+  .table-site thead th {
+    @apply border-t-0 bg-muted text-caption font-semibold text-muted-foreground;
+  }
+  .table-site tbody th {
+    @apply font-medium text-foreground;
+  }
+  .table-site td {
+    @apply text-ink-700;
+  }
+  .table-site a {
+    @apply underline-offset-4 hover:text-primary hover:underline;
+  }
+  @media (hover: hover) {
+    .table-site tbody tr:hover {
+      @apply bg-forest-50/70;
+    }
+  }
+
+  /* --- Form controls ----------------------------------------------------------------
+     16px text on every device: smaller text makes iPhones zoom the page on focus. */
+  .field {
+    @apply block w-full rounded-md border border-input bg-card px-3.5 text-base text-foreground;
+    transition:
+      border-color 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out);
+  }
+  input.field,
+  select.field {
+    @apply h-12;
+  }
+  textarea.field {
+    @apply py-3 leading-relaxed;
+  }
+  .field::placeholder {
+    @apply text-ink-500;
+  }
+  .field:hover {
+    @apply border-ink-700;
+  }
+  .field:focus-visible {
+    @apply border-forest-600 rounded-md;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(38 116 83 / 0.28);
+  }
+  .field[aria-invalid="true"] {
+    @apply border-destructive;
+  }
+  .field[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px rgb(163 39 24 / 0.22);
+  }
+
+  /* --- Filter chips ------------------------------------------------------------------ */
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-4 text-sm font-medium text-foreground sm:min-h-10;
+    transition:
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
+  }
+  .chip:focus-visible {
+    border-radius: 999px;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-forest-700 bg-forest-700 text-white;
+  }
+  @media (hover: hover) {
+    .chip[aria-pressed="false"]:hover {
+      @apply border-forest-400 bg-forest-50;
+    }
+  }
+
+  .chip-count {
+    @apply text-xs tabular-nums opacity-70;
+  }
+  /* One scrolling row on phones, wrapping rows from 640 px. */
+  .chip-row {
+    @apply -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0;
+    scrollbar-width: none;
+  }
+  .chip-row > .chip {
+    @apply shrink-0;
+  }
+  /* The catalogue's side column on wide screens: the same choices as a plain list. */
+  @media (width >= 64rem) {
+    .filter-list {
+      @apply flex-col flex-nowrap gap-0.5 p-0;
+    }
+    .filter-list > .chip {
+      @apply w-full justify-between rounded-md border-transparent bg-transparent px-3 text-left font-normal;
+    }
+    .filter-list > .chip:focus-visible {
+      @apply rounded-md;
+    }
+    .filter-list > .chip[aria-pressed="true"] {
+      @apply bg-forest-700 font-medium text-white;
+    }
+  }
+
+  /* --- Accordion (native <details>) ----------------------------------------------------- */
+  .accordion > summary {
+    @apply flex list-none items-start justify-between gap-6 py-5 text-left font-medium;
+    transition: color 150ms var(--ease-out);
+  }
+  .accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordion > summary:hover {
+    @apply text-primary;
+  }
+  .accordion::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 300ms var(--ease-out),
+      opacity 300ms var(--ease-out),
+      content-visibility 300ms allow-discrete;
+  }
+  .accordion[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* --- Dark sections -------------------------------------------------------------------- */
   .grid-texture {
     background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
-  .card-quiet {
-    @apply rounded-lg border border-border bg-card;
+  /* Long-form text: buyer guides, policies and product notes. */
+  .prose-site {
+    @apply text-base leading-[1.75] text-ink-700;
   }
-
-  /* Product / category tiles: restrained lift, no scale-jumping */
-  .tile {
-    @apply relative rounded-lg border border-border bg-card transition-[border-color,box-shadow,transform] duration-300;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  .prose-site a:not(.btn) {
+    @apply font-medium text-primary underline decoration-forest-300 underline-offset-[3px];
+    transition: text-decoration-color 150ms var(--ease-out);
   }
-
-  .tile:hover {
-    @apply border-forest-300 shadow-[0_18px_40px_-22px_rgb(10_36_26_/_0.5)];
-    transform: translateY(-3px);
+  .prose-site a:not(.btn):hover {
+    @apply decoration-primary;
   }
-
-  .link-underline {
-    @apply relative inline-flex items-center gap-1.5 font-medium text-primary;
+  .prose-site h2 {
+    @apply text-heading font-semibold text-foreground;
   }
-
-  .link-underline::after {
-    content: "";
-    @apply absolute bottom-0 left-0 h-px w-0 bg-current transition-[width] duration-200 ease-out;
+  .prose-site h3 {
+    @apply text-subheading font-semibold text-foreground;
   }
-
-  .link-underline:hover::after {
-    @apply w-full;
+  .prose-site ul {
+    @apply list-disc space-y-2 pl-5 marker:text-brass-500;
   }
 }
+
+/* ---------------------------------------------------------------------- 9. Utilities */
 
 @layer utilities {
   /*
@@ -317,129 +896,71 @@
   }
 
   /*
-    Scroll reveal. Hidden only once the inline bootstrap script has added the
-    `js` class to <html>, so content stays visible without JavaScript and for
-    crawlers that do not execute it.
+    Scroll reveal. Hidden only while <html> has the `motion` class. The inline script
+    in app/layout.tsx adds it, and takes it away again if the page's JavaScript has not
+    started within a few seconds, so content can never stay hidden: not without
+    JavaScript, not for crawlers, and not when a script fails to load.
   */
-  .js .reveal {
+  .motion .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    /* Expo-out: quick to start, long gentle settle — reads as "smooth". */
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(14px);
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
   }
-
-  .js .reveal.is-visible {
+  .motion .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
 
-  /* ---------------------------------------------------------- Ambient motion
-     All transform/opacity/clip-path only (compositor-friendly). Ken Burns runs
-     only inside an <InViewMotion> wrapper that is on screen. */
+  /* Photography wipes in from the top as it enters the viewport (with .reveal). */
+  .motion .reveal.reveal-image {
+    clip-path: inset(0 0 100% 0 round 0.875rem);
+    transform: none;
+    transition:
+      clip-path 900ms var(--ease-out),
+      opacity 500ms ease-out;
+  }
+  .motion .reveal.reveal-image.is-visible {
+    clip-path: inset(0 0 0 0 round 0.875rem);
+  }
 
+  /* Slow drift on large photographs. Runs only inside an on-screen <InViewMotion>. */
   .ken-burns {
     transform-origin: 62% 42%;
     animation: ken-burns 28s ease-in-out infinite alternate;
     will-change: transform;
   }
-
   [data-motion="paused"] .ken-burns {
     animation-play-state: paused;
   }
-
   @keyframes ken-burns {
     from {
-      transform: scale(1.03) translate3d(0, 0, 0);
+      transform: scale(1.02);
     }
     to {
-      transform: scale(1.13) translate3d(-1.6%, -1.2%, 0);
+      transform: scale(1.1) translate3d(-1.4%, -1%, 0);
     }
   }
 
-  /* Hero product tiles bob gently, out of phase with one another. */
-  .float-slow {
-    animation: float-y 8s ease-in-out infinite alternate;
-  }
-
-  @keyframes float-y {
-    from {
-      transform: translate3d(0, -7px, 0);
-    }
-    to {
-      transform: translate3d(0, 7px, 0);
-    }
-  }
-
-  /* Soft light that wanders across dark sections. */
-  .glow-drift {
-    animation: glow-drift 24s ease-in-out infinite alternate;
-  }
-
-  @keyframes glow-drift {
-    from {
-      transform: translate3d(0, -50%, 0) scale(1);
-      opacity: 0.85;
-    }
-    to {
-      transform: translate3d(-14%, -38%, 0) scale(1.15);
-      opacity: 1;
-    }
-  }
-
-  /* Barely-there honeycomb drifting behind light page headers. */
-  .hex-drift {
+  /* Honeycomb behind light page headers: the logo's hexagon, barely there. */
+  .hex-field {
     position: relative;
     isolation: isolate;
     overflow: hidden;
   }
-
-  .hex-drift::before {
+  .hex-field::before {
     content: "";
     position: absolute;
-    inset: -100px -56px;
+    inset: 0;
     z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2312432F' stroke-opacity='0.06'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%2312432F' stroke-opacity='0.045'/%3E%3C/svg%3E");
-    mask-image: radial-gradient(ellipse 70% 90% at 85% 30%, black, transparent 75%);
-    animation: hex-drift 70s linear infinite;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='58'%3E%3Cpath d='M0 29h17l16-29M33 0h34l16 29h17M83 29L67 58H33L17 29' fill='none' stroke='%2312432F' stroke-opacity='0.085'/%3E%3C/svg%3E");
+    mask-image: radial-gradient(ellipse 62% 105% at 92% 18%, black, transparent 72%);
     pointer-events: none;
   }
-
-  .dark .hex-drift::before {
-    filter: invert(1);
-  }
-
-  @keyframes hex-drift {
-    to {
-      transform: translate3d(56px, 100px, 0);
-    }
-  }
-
-  /* Photography wipes in from the top as it enters the viewport (with .reveal). */
-  .js .reveal.reveal-image {
-    clip-path: inset(0 0 100% 0 round 0.75rem);
-    transform: scale(1.04);
-    transition:
-      clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.6s ease-out;
-  }
-
-  .js .reveal.reveal-image.is-visible {
-    clip-path: inset(0 0 0 0 round 0.75rem);
-    transform: none;
-  }
-
-  /* Photo cards: slow zoom on hover. */
-  .zoom-on-hover img,
-  .zoom-on-hover video {
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .zoom-on-hover:hover img,
-  .zoom-on-hover:hover video {
-    transform: scale(1.05);
-  }
 }
+
+/* ----------------------------------------------------------------- 10. Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -448,25 +969,47 @@
 
   *,
   *::before,
-  *::after {
+  *::after,
+  *::details-content {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 
-  .js .reveal {
+  .motion .reveal {
     opacity: 1;
     transform: none;
   }
-
-  .js .reveal.reveal-image {
+  .motion .reveal.reveal-image {
     clip-path: none;
   }
 
-  .ken-burns,
-  .float-slow,
-  .glow-drift,
-  .hex-drift::before {
+  .ken-burns {
     animation: none !important;
+  }
+  .btn:hover,
+  .tile:hover,
+  .tile:hover .tile-media img {
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------- 11. Print
+   Buyers print product pages for their files: keep the facts, drop the furniture. */
+
+@media print {
+  header,
+  footer,
+  aside[data-quote-bar],
+  [data-consent-banner],
+  [data-no-print],
+  form {
+    display: none !important;
+  }
+  .motion .reveal {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
   }
 }
