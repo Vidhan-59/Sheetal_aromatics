@@ -6,7 +6,7 @@ import { X } from "lucide-react"
 
 import { FilterChip, FilterInput } from "@/components/product/filter-controls"
 import { Button } from "@/components/ui/button"
-import { applyListFilter, CATALOGUE_QUERY_EVENT } from "@/lib/catalogue/list-filter"
+import { afterPaint, applyListFilter, CATALOGUE_QUERY_EVENT } from "@/lib/catalogue/list-filter"
 
 /**
  * Catalogue browser: free-text search plus a category filter over a
@@ -47,16 +47,18 @@ export function ProductExplorer({
   }, [])
 
   useEffect(() => {
-    if (!ready || !listRef.current) return
-    setShown(applyListFilter(listRef.current, { query, attr: "category", value: category }))
-    // Start from the current query string so campaign parameters (utm_*, gclid) survive for GA's page_location.
-    const params = new URLSearchParams(window.location.search)
-    if (query.trim()) params.set("q", query.trim())
-    else params.delete("q")
-    if (category) params.set("category", category)
-    else params.delete("category")
-    const qs = params.toString()
-    window.history.replaceState(window.history.state, "", qs ? `/products?${qs}` : "/products")
+    if (!ready) return
+    return afterPaint(() => {
+      if (listRef.current) setShown(applyListFilter(listRef.current, { query, attr: "category", value: category }))
+      // Start from the current query string so campaign parameters (utm_*, gclid) survive for GA's page_location.
+      const params = new URLSearchParams(window.location.search)
+      if (query.trim()) params.set("q", query.trim())
+      else params.delete("q")
+      if (category) params.set("category", category)
+      else params.delete("category")
+      const qs = params.toString()
+      window.history.replaceState(window.history.state, "", qs ? `/products?${qs}` : "/products")
+    })
   }, [query, category, ready])
 
   const filtering = Boolean(query.trim() || category)

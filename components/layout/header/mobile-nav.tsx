@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { startTransition, useEffect, useId, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react"
 
@@ -33,7 +33,8 @@ export function MobileNav({
   const ownRow = new Set(entries.filter((entry) => entry.kind === "link").map((entry) => entry.href))
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    // Opening is a transition: the tap is answered first, then the panel is built, which takes a slow phone a moment.
+    <Sheet open={open} onOpenChange={(next) => (next ? startTransition(() => setOpen(true)) : setOpen(false))}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Open menu" className="-mr-2.5 lg:hidden">
           <Menu aria-hidden="true" className="size-6" />

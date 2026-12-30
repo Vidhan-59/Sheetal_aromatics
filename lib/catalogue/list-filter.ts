@@ -57,3 +57,18 @@ export function applyListFilter(
   }
   return shown
 }
+
+/**
+ * Runs `work` once the browser has drawn the current change, so a pressed button or a
+ * typed letter shows at once and the long list follows. Returns a function that cancels it.
+ */
+export function afterPaint(work: () => void) {
+  let timer: number | undefined
+  const frame = requestAnimationFrame(() => {
+    timer = window.setTimeout(work)
+  })
+  return () => {
+    cancelAnimationFrame(frame)
+    window.clearTimeout(timer)
+  }
+}

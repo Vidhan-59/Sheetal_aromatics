@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { FilterChip, FilterInput } from "@/components/product/filter-controls"
 import { Button } from "@/components/ui/button"
-import { applyListFilter } from "@/lib/catalogue/list-filter"
+import { afterPaint, applyListFilter } from "@/lib/catalogue/list-filter"
 import { pluralize } from "@/lib/utils"
 
 /**
@@ -36,9 +36,13 @@ export function CategoryGrid({
   const [query, setQuery] = useState("")
   const [shown, setShown] = useState(total)
 
-  useEffect(() => {
-    if (listRef.current) setShown(applyListFilter(listRef.current, { query, attr: "group", value: group }))
-  }, [query, group])
+  useEffect(
+    () =>
+      afterPaint(() => {
+        if (listRef.current) setShown(applyListFilter(listRef.current, { query, attr: "group", value: group }))
+      }),
+    [query, group],
+  )
 
   const hasGroups = (groups?.length ?? 0) > 0
   const filtering = Boolean(query.trim() || group)
