@@ -99,15 +99,36 @@ export function QuoteFormClient({
   const [feedback, setFeedback] = useState("")
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [reference, setReference] = useState("")
+  /** False until this script runs. An earlier press of the send button would only reload the page. */
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (!prefillFromUrl) return
-    const product = new URLSearchParams(window.location.search).get("product")?.slice(0, 200)
-    if (!product) return
-    const message = productEnquiryMessage(product)
-    prefill.current = { product, message }
-    setValues((prev) => ({ ...prev, product, message }))
-  }, [prefillFromUrl])
+    // On a slow connection a buyer can fill in the form before this script arrives. The text is in the
+    // fields, but React does not know it and would erase it on the next change, so take it over.
+    const start = { ...initial, ...prefill.current }
+    const typed: Partial<typeof initial> = {}
+    for (const field of [...FIELD_ORDER, "quantityUnit"] as Field[]) {
+      const control = document.getElementById(`${uid}-${field}`)
+      if (
+        (control instanceof HTMLInputElement ||
+          control instanceof HTMLTextAreaElement ||
+          control instanceof HTMLSelectElement) &&
+        control.value &&
+        control.value !== start[field]
+      ) {
+        typed[field] = control.value
+      }
+    }
+    // They have been here since the page opened: counting from now, a quick send would look like a bot.
+    if (Object.keys(typed).length > 0) mountedAt.current = Math.round(performance.timeOrigin)
+
+    const product = prefillFromUrl
+      ? new URLSearchParams(window.location.search).get("product")?.slice(0, 200)
+      : undefined
+    if (product) prefill.current = { product, message: productEnquiryMessage(product) }
+    setValues((prev) => ({ ...prev, ...prefill.current, ...typed }))
+    setReady(true)
+  }, [prefillFromUrl, uid])
 
   function update(field: Field, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }))
@@ -447,7 +468,7 @@ export function QuoteFormClient({
       )}
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <Button type="submit" size="lg" loading={sending} className="sm:min-w-48">
+        <Button type={ready ? "submit" : "button"} size="lg" loading={sending} className="sm:min-w-48">
           {sending ? (
             "Sending…"
           ) : (
@@ -465,6 +486,15 @@ export function QuoteFormClient({
           .
         </p>
       </div>
+      <noscript>
+        <p className="mt-4 text-sm text-destructive">
+          This form needs JavaScript. Please write to{" "}
+          <a href={`mailto:${siteConfig.contact.email}`} className="underline underline-offset-2">
+            {siteConfig.contact.email}
+          </a>{" "}
+          instead.
+        </p>
+      </noscript>
     </form>
   )
 }

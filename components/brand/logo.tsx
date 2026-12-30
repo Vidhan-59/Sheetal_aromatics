@@ -62,7 +62,8 @@ export function Logo({
       <span className={cn("flex items-center", s.gap)}>
         <span
           className={cn(
-            "font-logo font-black italic tracking-tight",
+            // Fixed width: the hexagons and the menu stay put while the wordmark font loads.
+            "w-[6.78em] whitespace-nowrap font-logo font-black italic tracking-tight",
             s.word,
             inverted ? "text-white" : "text-[#CC3300]",
           )}

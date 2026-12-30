@@ -103,15 +103,7 @@ export default function LocalSupplierPage() {
       <PageHeader
         eyebrow={`Ahmedabad, Gujarat · since ${siteConfig.establishedYear}`}
         title="Chemical supplier in Ahmedabad, serving Gujarat and India"
-        description={
-          <p>
-            {siteConfig.name} is a {siteConfig.legalForm.toLowerCase()} on the Old Ahmedabad–Bhavnagar Highway at Paldi
-            Kankaj, Tal. Daskroi. For {yearsOfExperience}+ years we have supplied aromatic chemicals, essential oils,
-            Ayurvedic raw materials, metals, pharma intermediates, phase transfer catalysts, food &amp; pharma ingredients
-            and specialty chemicals to manufacturers, formulators and distributors in Ahmedabad, across Gujarat and
-            throughout India.
-          </p>
-        }
+        description={`${siteConfig.name} is a ${siteConfig.legalForm.toLowerCase()} on the Old Ahmedabad–Bhavnagar Highway at Paldi Kankaj, Tal. Daskroi. For ${yearsOfExperience}+ years we have supplied aromatic chemicals, essential oils, Ayurvedic raw materials, metals, pharma intermediates, phase transfer catalysts, food & pharma ingredients and specialty chemicals to manufacturers, formulators and distributors in Ahmedabad, across Gujarat and throughout India.`}
         aside={
           <div className="surface p-6 text-body sm:p-7 lg:w-[22rem]">
             <h2 className="text-item font-semibold">Office</h2>

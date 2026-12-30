@@ -23,9 +23,8 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>Who we are</h2>
         <p>
-          {siteConfig.legalName} is a {siteConfig.legalForm.toLowerCase()} with its office at {addressSingleLine}. We
-          decide how the information described here is used. For any question about this policy or your information,
-          write to {email}.
+          {`${siteConfig.legalName} is a ${siteConfig.legalForm.toLowerCase()} with its office at ${addressSingleLine}. We decide how the information described here is used. For any question about this policy or your information, write to `}
+          {email}.
         </p>
       </section>
 
@@ -54,10 +53,8 @@ export default function PrivacyPolicyPage() {
           </li>
           {analyticsEnabled && (
             <li>
-              <strong>Analytics, only with your consent.</strong> If you accept analytics cookies, {analyticsToolNames}{" "}
-              {gaEnabled && clarityEnabled ? "record" : "records"} how the site is used, such as pages viewed, which
-              contact options are clicked and, with Clarity, clicks and scrolling on a page. Text typed into forms is
-              not recorded by these tools.
+              <strong>Analytics, only with your consent.</strong>
+              {` If you accept analytics cookies, ${analyticsToolNames} ${gaEnabled && clarityEnabled ? "record" : "records"} how the site is used, such as pages viewed, which contact options are clicked and, with Clarity, clicks and scrolling on a page. Text typed into forms is not recorded by these tools.`}
             </li>
           )}
           {metaEnabled && (
@@ -70,8 +67,9 @@ export default function PrivacyPolicyPage() {
           )}
         </ul>
         <p>
-          We do not ask for or store payment details, identity documents or account passwords on this website
-          {metaEnabled ? ", and we use advertising cookies only if you accept them." : ", and we do not use advertising cookies."}
+          {`We do not ask for or store payment details, identity documents or account passwords on this website, ${
+            metaEnabled ? "and we use advertising cookies only if you accept them." : "and we do not use advertising cookies."
+          }`}
         </p>
       </section>
 

@@ -99,15 +99,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow={`Established ${siteConfig.establishedYear}`}
         title="Over two decades in chemical trading, supply and export"
-        description={
-          <p>
-            Sheetal Aromatics is a {siteConfig.legalForm.toLowerCase()} based in Ahmedabad, Gujarat. Since{" "}
-            {siteConfig.establishedYear} we have been sourcing, supplying and exporting aromatic chemicals, essential oils,
-            Ayurvedic products, metals, pharma intermediates, phase transfer catalysts, food &amp; pharma ingredients and
-            specialty chemicals to manufacturers, formulators, distributors and importers across India and in{" "}
-            {siteConfig.exportCountries} export countries.
-          </p>
-        }
+        description={`Sheetal Aromatics is a ${siteConfig.legalForm.toLowerCase()} based in Ahmedabad, Gujarat. Since ${siteConfig.establishedYear} we have been sourcing, supplying and exporting aromatic chemicals, essential oils, Ayurvedic products, metals, pharma intermediates, phase transfer catalysts, food & pharma ingredients and specialty chemicals to manufacturers, formulators, distributors and importers across India and in ${siteConfig.exportCountries} export countries.`}
       />
 
       <Section spacing="tight">
@@ -117,10 +109,7 @@ export default function AboutPage() {
               <h2 className="text-heading font-semibold">Run directly by its partners</h2>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
-                  The firm is run directly by its partners, {siteConfig.partners.map((p) => p.name).join(" and ")}. That
-                  matters more than it sounds: the people who manage sourcing and custom manufacturing are the people who
-                  answer your enquiry, which is why specifications get confirmed before quoting and technical questions get
-                  straight answers.
+                  {`The firm is run directly by its partners, ${siteConfig.partners.map((p) => p.name).join(" and ")}. That matters more than it sounds: the people who manage sourcing and custom manufacturing are the people who answer your enquiry, which is why specifications get confirmed before quoting and technical questions get straight answers.`}
                 </p>
                 <p>
                   We are a trading firm, not a marketplace. The catalogue on this site reflects the materials we source and

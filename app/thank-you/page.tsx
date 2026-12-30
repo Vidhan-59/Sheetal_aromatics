@@ -7,7 +7,7 @@ import { HexIcon } from "@/components/brand/hex-icon"
 import { WhatsAppIcon } from "@/components/brand/whatsapp-icon"
 import { Button } from "@/components/ui/button"
 import { Container, Section, Steps } from "@/components/layout/layout-primitives"
-import { EnquiryReference } from "@/components/forms/enquiry-reference"
+import { EnquiryReference, EnquiryReferencePlaceholder } from "@/components/forms/enquiry-reference"
 import { pageMetadata } from "@/lib/seo"
 import { siteConfig, whatsappLink } from "@/lib/site-config"
 
@@ -48,7 +48,7 @@ export default function ThankYouPage() {
           <p className="mt-4 text-lead text-muted-foreground">
             Your enquiry has reached our team. Any confirmation email we send you quotes the same reference number.
           </p>
-          <Suspense fallback={null}>
+          <Suspense fallback={<EnquiryReferencePlaceholder />}>
             <EnquiryReference />
           </Suspense>
 

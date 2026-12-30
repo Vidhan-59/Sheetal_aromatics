@@ -53,6 +53,8 @@ function Button({ className, variant, size, asChild = false, loading = false, ch
   }
   return (
     <button
+      // A form's own button passes type="submit"; no other button may send a form by accident.
+      type="button"
       className={classes}
       aria-busy={loading || undefined}
       aria-disabled={loading || undefined}
