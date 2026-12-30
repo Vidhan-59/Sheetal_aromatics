@@ -225,6 +225,7 @@ const guide: Guide = {
     "2-phenyl-butyric-acid",
   ],
   relatedGuides: [
+    "benzhydryl-thioacetamide-supplier-india",
     "chemical-quotation-checklist",
     "coa-aroma-chemicals",
     "importing-chemicals-from-india",

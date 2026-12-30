@@ -132,7 +132,7 @@ const guide: Guide = {
     },
   ],
   relatedProducts: ["sodium-benzoate", "potassium-sorbate", "calcium-propionate", "sorbitol-70-solution"],
-  relatedGuides: ["sorbitol-70-crystallising-vs-non-crystallising", "chemical-quotation-checklist"],
+  relatedGuides: ["potassium-sorbate-e202-specification", "sorbitol-70-crystallising-vs-non-crystallising", "chemical-quotation-checklist"],
   relatedIndustries: ["food-and-beverage", "cosmetics-and-personal-care", "pharmaceutical"],
   relatedCategories: ["food-pharma-ingredients"],
   sources: [

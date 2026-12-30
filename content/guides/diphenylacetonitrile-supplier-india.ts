@@ -253,6 +253,7 @@ const guide: Guide = {
     },
   ],
   relatedProducts: ["diphenyl-acetonitrile", "diphenyl-acetic-acid", "2-2-diphenyl-4-bromo-butyronitrile"],
+  relatedGuides: ["benzhydryl-thioacetamide-supplier-india", "pharmaceutical-intermediate-documents"],
   relatedIndustries: ["pharmaceutical", "chemical-synthesis"],
   relatedCategories: ["pharma-intermediates"],
   sources: [

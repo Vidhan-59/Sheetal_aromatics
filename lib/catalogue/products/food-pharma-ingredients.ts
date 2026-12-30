@@ -56,6 +56,7 @@ export const foodPharmaIngredients: Product[] = [
     slug: "potassium-sorbate",
     name: "Potassium Sorbate",
     category: "food-pharma-ingredients",
+    updated: "2026-12-30",
     summary: "Mould and yeast inhibitor (E202) for bakery, dairy, beverages, wine and personal care.",
     overview:
       "Potassium sorbate is the potassium salt of sorbic acid, used to inhibit moulds and yeasts in baked goods, cheese, beverages, wine, dried fruit and cosmetic formulations. Grade, form (granular or powder) and documentation are confirmed against each enquiry.",
@@ -63,9 +64,11 @@ export const foodPharmaIngredients: Product[] = [
     molecularFormula: "C6H7KO2",
     molecularWeight: "150.22 g/mol",
     physicalForm: "Granules / Powder",
-    synonyms: ["E202", "Sorbic acid potassium salt", "Potassium (E,E)-hexa-2,4-dienoate"],
+    hazard: "Causes serious eye irritation (H319)",
+    synonyms: ["E202", "INS 202", "Sorbic acid potassium salt", "Potassium (E,E)-hexa-2,4-dienoate"],
+    altIdentifiers: [{ propertyID: "EC Number", value: "246-376-1" }],
     applications: ["Food & Beverage Preservation", "Bakery & Dairy", "Wine & Beverages", "Cosmetics & Personal Care"],
-    keywords: ["potassium sorbate", "e202", "sorbate", "preservative", "mould inhibitor", "potassium sorbate supplier india"],
+    keywords: ["potassium sorbate", "e202", "sorbate", "preservative", "mould inhibitor", "potassium sorbate supplier india", "potassium sorbate granules", "potassium sorbate powder", "ins 202"],
     forms: ["Granules", "Powder"],
     faqs: [
       {
@@ -88,13 +91,18 @@ export const foodPharmaIngredients: Product[] = [
         answer:
           "Both forms are traded. Granules are the more common choice in food manufacturing because they flow well and make less dust. State the form and grade you need in your enquiry.",
       },
+      {
+        question: "Which specification applies to potassium sorbate for the EU?",
+        answer:
+          "Regulation (EU) No 231/2012 sets the purity criteria for E202. Regulation (EU) 2024/2597 tightened its limits for lead, arsenic and mercury and added one for zinc, applying from 27 April 2025. Tell us if the goods are for the EU, so the grade can be confirmed against the current text.",
+      },
     ],
     technicalNote:
       "General information: sorbates remain effective up to a higher pH than benzoates (roughly pH 6.5), which is why they are common in bakery and dairy. Permitted uses and limits are set by each market's food regulations. This is general context about the substance, not a statement about a specific grade supplied by Sheetal Aromatics.",
     seo: {
-      title: "Potassium Sorbate (E202) CAS 24634-61-5 Exporter, India",
+      title: "Potassium Sorbate (E202) CAS 24634-61-5 Supplier, India",
       description:
-        "Potassium sorbate (E202, CAS 24634-61-5), a mould and yeast inhibitor for bakery, dairy, beverages and cosmetics. Ahmedabad, India — request a quote.",
+        "Potassium sorbate (E202, CAS 24634-61-5) granules or powder for bakery, dairy, beverages and cosmetics. Supplier and exporter, India. Request a quote.",
     },
   },
   {

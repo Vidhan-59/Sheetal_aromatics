@@ -320,7 +320,7 @@ export const industrialContent: ProductContentMap = {
       {
         question: "What is the CAS number of benzhydryl thioacetamide?",
         answer:
-          "Benzhydryl thioacetamide, 2-[(diphenylmethyl)thio]acetamide, has CAS 68524-30-1, formula C15H15NOS and molecular weight 257.35 g/mol. It also appears as 2-(benzhydrylthio)acetamide and, with a common misspelling, benhydryl thioacetamide. Structurally it is (C6H5)2CH-S-CH2-CONH2: a benzhydryl group, a thioether sulphur and a primary amide.",
+          "Benzhydryl thioacetamide, 2-[(diphenylmethyl)thio]acetamide, has CAS 68524-30-1, formula C15H15NOS and molecular weight 257.35 g/mol. It also appears as 2-(benzhydrylthio)acetamide and, with common misspellings, benzyldryl or benhydryl thioacetamide. Structurally it is (C6H5)2CH-S-CH2-CONH2: a benzhydryl group, a thioether sulphur and a primary amide.",
       },
       {
         question: "Is benzhydryl thioacetamide the same as thioacetamide?",
@@ -330,7 +330,7 @@ export const industrialContent: ProductContentMap = {
       {
         question: "What is benzhydryl thioacetamide used for?",
         answer:
-          "It is used as a building block in pharmaceutical synthesis and fine chemical manufacturing, where it is carried through further steps rather than used as an end product. Because impurities can carry over in multi-step routes, state the assay, related-substance limits and moisture limit your next step needs. It is typically offered at 98%+ as a solid, with the final specification confirmed against your requirement on enquiry.",
+          "Benzhydryl thioacetamide is documented in the patent literature as an intermediate for modafinil, a prescription medicine that is a controlled substance in some countries. Buyers are normally licensed manufacturers and laboratories. Because impurities can carry over in multi-step routes, state the assay, related-substance limits and moisture limit your next step needs. It is typically offered at 98%+ as a solid, with the final specification confirmed against your requirement on enquiry.",
       },
       {
         question: "Are there conditions on the supply of benzhydryl thioacetamide?",

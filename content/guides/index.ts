@@ -28,6 +28,8 @@ import guide_methyl_anthranilate_uses from "./methyl-anthranilate-uses"
 import guide_denatonium_benzoate_uses from "./denatonium-benzoate-uses"
 import guide_tebac_supplier_india from "./tebac-supplier-india"
 import guide_sorbitol_70_crystallising_vs_non_crystallising from "./sorbitol-70-crystallising-vs-non-crystallising"
+import guide_potassium_sorbate_e202_specification from "./potassium-sorbate-e202-specification"
+import guide_benzhydryl_thioacetamide_supplier_india from "./benzhydryl-thioacetamide-supplier-india"
 
 export const publishedGuides: Guide[] = [
   guide_chemical_quotation_checklist,
@@ -56,4 +58,6 @@ export const publishedGuides: Guide[] = [
   guide_denatonium_benzoate_uses,
   guide_tebac_supplier_india,
   guide_sorbitol_70_crystallising_vs_non_crystallising,
+  guide_potassium_sorbate_e202_specification,
+  guide_benzhydryl_thioacetamide_supplier_india,
 ]
