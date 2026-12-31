@@ -34,7 +34,7 @@ product data and all company facts are unchanged.
 - **A new header** works with mouse, touch and keyboard, and has product search on every page and screen size.
 - **Phones answer at once.** On a processor slowed to phone speed, a tap on the menu is answered in 40 ms instead of 536 ms.
 - **Desktop pages are 30 to 37 % smaller** to download.
-- **Speed scores:** desktop 100 to 100, phone 89 to 96 (before: 100 to 100 and 83 to 97).
+- **Speed scores:** desktop 100, phone 89 to 96 (before: 100 and 83 to 97).
 - **Accessibility:** the automatic scan finds nothing on 44 scans. Before, three rules were broken.
 - **All 160 function checks pass** in Chrome, Edge and Firefox. In Safari's engine 146 pass, and the other 14 are explained in section G.
 
@@ -494,7 +494,7 @@ Safari). See [Testing](#g-testing-report) for versions and limits.
 - **Cause:** When the page scrolls to an item, it kept space free for the header but not for the quote bar (`app/globals.css:225`).
 - **Affected files:** `app/globals.css`
 - **Recommended and implemented fix:** The same space is now kept free above the bar.
-- **Testing:** 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark
+- **Testing:** 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark.
 - **Status:** Fixed and tested
 
 ### BUG-031: Motion that never stops and cannot be paused
@@ -700,11 +700,11 @@ slowed down 4 times. Middle value of 3 tries. Google's limit for a good value is
 
 | Target | Result |
 | --- | --- |
-| Performance 90 or more | Phone 89 to 96, desktop 100 to 100 |
-| Accessibility, best practices and SEO 95 or more | 100, 100 and 100 |
-| Main content visible (LCP) within 2.5 s | 1.25 s at most |
-| Movement (CLS) at most 0.1 | 0.001 at most on these pages; 0.041 at most on all 22 page types and 11 widths |
-| Answer to a tap or key (INP) within 200 ms | 40 to 120 ms, measured here. The real value comes from visitors after publishing |
+| Performance 90 or more | Desktop: 100, reached on every page. Phone: 89 to 96, reached on 3 of 6 pages (old version: 2 of 6) |
+| Accessibility, best practices and SEO 95 or more | Reached: 100, 100 and 100 |
+| Main content visible (LCP) within 2.5 s | Reached: 1.25 s at most, on phones |
+| Movement (CLS) at most 0.1 | Reached: 0.001 at most on these pages; 0.041 at most on all 22 page types and 11 widths |
+| Answer to a tap or key (INP) within 200 ms | Reached in the test: 40 to 120 ms. The real value comes from visitors after publishing |
 
 ## G. Testing report
 
@@ -800,7 +800,7 @@ missing. Repeated at all 11 widths, that page was complete.
 **First**
 
 1. Right after publishing, send one enquiry through the live form and check that both emails arrive.
-2. Keep a copy of every enquiry outside email (risk R1). One lost export enquiry costs more than this work.
+2. Keep a copy of every enquiry outside email (risk R1).
 3. Make the GitHub repository private (risk R4).
 4. Replace the illustrative pictures with photographs of the firm's own premises, packing and materials. Nothing else would do more for a buyer's trust.
 
