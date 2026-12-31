@@ -17,7 +17,7 @@ export function CategoryGrid({
   id,
   noun = "product",
   label = "Filter products in this category",
-  placeholder = "Filter by name or CAS number",
+  placeholder = "Name or CAS number",
   groups,
   total,
   children,

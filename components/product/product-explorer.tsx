@@ -74,7 +74,7 @@ export function ProductExplorer({
         <FilterInput
           id="catalogue-search"
           label="Search products"
-          placeholder="Name, CAS or application"
+          placeholder="Name, CAS or use"
           value={query}
           onChange={setQuery}
         />

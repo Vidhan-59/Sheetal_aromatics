@@ -129,7 +129,7 @@ export function HeaderSearch({ popular }: { popular?: NavSection }) {
                 setActive(-1)
               }}
               onKeyDown={onKeyDown}
-              placeholder="Product name, synonym or CAS number"
+              placeholder="Name or CAS number"
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}

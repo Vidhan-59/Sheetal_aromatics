@@ -288,7 +288,7 @@ export function QuoteFormClient({
         </select>
       </FormField>
       <FormField {...wrap("destination", "Destination port or city")}>
-        <input {...bind("destination")} maxLength={160} placeholder="e.g. Jebel Ali, Rotterdam, Houston" />
+        <input {...bind("destination")} maxLength={160} placeholder="e.g. Rotterdam" />
       </FormField>
     </>
   )
@@ -358,7 +358,7 @@ export function QuoteFormClient({
           )}
         </FormField>
         <FormField {...wrap("product", privateLabel ? "Product requirement" : "Product")}>
-          <input {...bind("product")} list={`${uid}-products`} placeholder="Start typing, or describe what you need" />
+          <input {...bind("product")} list={`${uid}-products`} placeholder="Name or CAS number" />
           {/* datalist takes flat options — optgroup is not supported inside it. The category goes in
               `label` rather than as text, so the page text doesn't repeat category names 87 times. */}
           <datalist id={`${uid}-products`}>
@@ -382,7 +382,7 @@ export function QuoteFormClient({
         </FormField>
         {privateLabel ? (
           <FormField {...wrap("packaging", "Packaging preference")}>
-            <input {...bind("packaging")} placeholder="e.g. 1 kg jars, 25 kg bags, 200 L drums" />
+            <input {...bind("packaging")} placeholder="e.g. 25 kg bags, drums" />
           </FormField>
         ) : (
           !compact && specification
