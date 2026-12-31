@@ -71,8 +71,9 @@ under the tag `checkpoint/pre-redesign-2026-12-30`.
 | 4 | `d5ad5dc` | Quicker answer to taps on slow phones | The same, plus tap times on a slowed processor |
 | 5 | `99be47a` | Small product pictures for phones | Screen sizes in three browsers, download size |
 | 6 | `408fae3` | Shorter hints in fields | Hints measured at 8 widths, function tests in four browsers |
-| 7 | `738266c` | Keyboard after a jump, motion that ends, error page, contrast themes, print | Full test of the finished build in four browsers |
-| 8 | this file | Audit report and changelog | |
+| 7 | `738266c` | Keyboard after a jump, motion that ends, error page, contrast themes, print | Function tests in four browsers, whole pages with the Tab key, typing under load |
+| 8 | `4651cd6` | Search button with wide text spacing, two unused lines removed | Full test of the finished build in four browsers |
+| 9 | this file | Audit report and changelog | |
 
 ### Going back
 

@@ -32,11 +32,11 @@ product data and all company facts are unchanged.
 
 - **33 bugs were confirmed and fixed.** Three were serious: the enquiry forms could lose what a buyer had typed, pressing Send too early emptied the form, and the Resources menu ran off the screen.
 - **A new header** works with mouse, touch and keyboard, and has product search on every page and screen size.
-- **Phones answer at once.** On a processor slowed to phone speed, a tap on the menu is answered in 40 ms instead of 536 ms.
-- **Desktop pages are 30 to 37 % smaller** to download.
-- **Speed scores:** desktop 100, phone 89 to 96 (before: 100 and 83 to 97).
+- **Phones answer at once.** On a processor slowed to phone speed, a tap on the menu is answered in 40 ms instead of 304 ms.
+- **Desktop pages are 32 to 44 % smaller** to download.
+- **Speed scores:** desktop 100 and phone 98 to 100, the same as before. On weaker phones 88 to 94, before 80 to 93.
 - **Accessibility:** the automatic scan finds nothing on 44 scans. Before, three rules were broken.
-- **All 160 function checks pass** in Chrome, Edge and Firefox. In Safari's engine 146 pass, and the other 14 are explained in section G.
+- **All 160 function checks pass** in Chrome, Edge and Firefox. In Safari's engine 149 pass, and the other 11 are explained in section G.
 
 Still open: a try on real phones, and one enquiry through the live form after
 publishing. See [Pending](#h-pending-issues).
@@ -48,7 +48,7 @@ publishing. See [Pending](#h-pending-issues).
 | Header menus | A click closed them, the longest ran off the screen, some pages marked the wrong item | Open by hover, click, touch or keyboard, always fit the screen, mark one item |
 | Product search | Only from 1280 px wide, silent when nothing matched | On every page and screen size, with a message and an enquiry button |
 | Phone menu | Covered the whole screen, 16 px close button | Leaves a strip to tap beside it, 44 px buttons, call and WhatsApp |
-| Home page on a phone | 13,784 px long, large photos missing in Chrome and Edge | 11,041 px long, every photo shown, product panel at the top |
+| Home page on a phone | 13,784 px long, large photos missing in Chrome and Edge | 11,174 px long, every photo shown, product panel at the top |
 | Enquiry forms | Could lose early typing, one browser bubble for all errors | Keep what is typed, a message under each field |
 | End of each page on a phone | Quote bar over the last footer links | Footer fully readable |
 | Buttons, type, spacing, cards | Set page by page | One set, explained in the design guide |
@@ -57,9 +57,9 @@ publishing. See [Pending](#h-pending-issues).
 | Keyboard use | "Skip to content" left the keyboard at the top; items could hide behind the quote bar | The keyboard moves with the page, and its place can always be seen |
 | Motion | Never stopped | Comes to rest within five seconds; the video has a pause button |
 | When a page's script fails | "Application error" on a white page | An own page with "Try again" and contact details |
-| Pages that move while loading | 15 of 242 loads, up to 0.106 | 3 of 242, up to 0.041 |
-| Tap on the phone menu, slow phone | Answered after 536 ms | After 40 ms |
-| Size of the catalogue page's HTML | 741 KB | 555 KB |
+| Pages that move while loading | 10 to 15 of 242 loads, up to 0.156 | 0 to 3 of 242, up to 0.041 |
+| Tap on the phone menu, slow phone | Answered after 304 ms | After 40 ms |
+| Size of the catalogue page's HTML | 724 KB | 552 KB |
 
 ## C. Bug report
 
@@ -362,12 +362,12 @@ Safari). See [Testing](#g-testing-report) for versions and limits.
 - **Severity:** Medium
 - **Steps to reproduce:** Open a page with an empty browser cache and watch the text while the fonts arrive.
 - **Expected:** Nothing moves.
-- **Actual:** 15 of 242 page loads moved by more than 0.02 (Google's layout-shift score), at worst 0.106.
+- **Actual:** 10 to 15 of 242 page loads, depending on the run, moved by more than 0.02 (Google's layout-shift score), at worst 0.156.
 - **Cause:** The stand-in font is slightly wider or narrower than the real one, so the logo, the menu and some lines changed size.
 - **Affected files:** `components/brand/logo.tsx`, `components/forms/enquiry-reference.tsx`, `app/thank-you`, `app/about`, `app/privacy-policy`, `app/chemical-supplier-ahmedabad-gujarat`, `app/globals.css`
 - **Recommended and implemented fix:** The logo keeps a fixed width, paragraphs are written as one piece of text, and the space for the enquiry reference is kept free.
-- **Testing:** Same 242 loads: 3 above 0.02, the highest 0.041 (404 page at 375 px, Ayurvedic list at 320 px, thank-you page at 430 px). Google's limit is 0.1.
-- **Status:** Fixed; three small movements remain, all far below the limit
+- **Testing:** The same 242 loads, three times. None was above 0.02 in the final run, 3 in each of the two runs before it, the highest 0.041 (404 page at 375 px). Google's limit is 0.1.
+- **Status:** Fixed; small movements can remain on a slow computer, all far below the limit
 
 ### BUG-021: An empty form shows only the browser's own bubble
 
@@ -494,7 +494,7 @@ Safari). See [Testing](#g-testing-report) for versions and limits.
 - **Cause:** When the page scrolls to an item, it kept space free for the header but not for the quote bar (`app/globals.css:225`).
 - **Affected files:** `app/globals.css`
 - **Recommended and implemented fix:** The same space is now kept free above the bar.
-- **Testing:** 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark.
+- **Testing:** 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark (commit `738266c`).
 - **Status:** Fixed and tested
 
 ### BUG-031: Motion that never stops and cannot be paused
@@ -549,7 +549,7 @@ Safari). See [Testing](#g-testing-report) for versions and limits.
 - The new rule for phone numbers refused numbers typed in Arabic or Hindi digits.
 - With the wide text spacing some readers need, the header was 73 px too wide at 1280 px.
 - A second error page inside the page frame could disturb the start of a page when someone typed at once. It was taken out again.
-- Phone lists showed more products at once and so downloaded more: 778 KB instead of 582 KB on the Ayurvedic page. With small pictures it is 607 KB, for ten pictures instead of four.
+- Phone lists showed more products at once and so downloaded more: 778 KB instead of 582 KB on the Ayurvedic page. With small pictures it is 613 KB, for ten pictures instead of four.
 
 ### Potential risks (not bugs, nothing was changed)
 
@@ -575,7 +575,7 @@ sent it.
 
 ## D. Files changed
 
-183 files: 60 changed, 120 new (98 of them small pictures) and 3 removed. No page
+185 files: 62 changed, 120 new (98 of them small pictures) and 3 removed. No page
 address, API address or environment variable was added, renamed or removed.
 
 | File | What changed and why |
@@ -609,6 +609,7 @@ address, API address or environment variable was added, renamed or removed.
 | **Project files** | |
 | `package.json`, `package-lock.json` | `next-themes` removed, because nothing used it any more |
 | `lib/catalogue/images.ts` | Only the note on how to add a picture; no picture or credit changed |
+| `lib/seo/index.ts`, `lib/site-config.ts` | One line that nothing used removed from each; no company fact, title or description changed |
 | `scripts/add-product-images.mts` | Also makes the new small picture size |
 | `README.md`, `docs/HANDOVER.md` | How to add a photo, with the new size |
 | `AGENTS.md`, `.claude/skills/sheetal-growth-plan/` (2 files) | File paths updated after the move |
@@ -646,28 +647,46 @@ address, API address or environment variable was added, renamed or removed.
 
 ## F. Performance report
 
-All figures were measured with Lighthouse 13.9 on the same laptop, on production
-builds of both versions, with the tracking scripts blocked. They are good for
-comparing old and new. Speed for real visitors has to be watched after
-publishing.
+All figures were measured with Lighthouse 13.9 on the same laptop, on mains power,
+on production builds of both versions, with the tracking scripts blocked and
+nothing else running. Old and new took turns. The figures are good for comparing
+the two. Speed for real visitors has to be watched after publishing.
 
-**Preliminary figures.** Phones: middle value of 3 runs on commit `99be47a`, laptop on battery. Desktop and taps: an earlier build of the same day. All of them will be measured again on the finished build.
+In short: both versions are fast. On a normal phone and on desktop they score the
+same. The new one is quicker in the catalogue on weak phones, answers taps sooner
+and downloads 32 to 44 % less on desktop.
 
 ### Phones
 
-Lighthouse's standard phone: slow 4G and a processor slowed down 4 times. One
-run at a time, old and new taking turns; the middle value of 5 runs.
+Lighthouse's standard phone: slow 4G and a processor slowed down 4 times. Middle
+value of 5 runs.
 
 | Page | Score | Main content visible (LCP) | Blocked time (TBT) | Movement (CLS) | Download |
 | --- | --- | --- | --- | --- | --- |
-| Home | 90 → **95** | 1.15 → 1.13 s | 401 → 272 ms | 0.033 → 0.000 | 626 → 563 KB |
-| Catalogue | 83 → **89** | 1.24 → 1.25 s | 703 → 441 ms | 0.000 → 0.000 | 740 → 658 KB |
-| Category (Metals) | 97 → **96** | 1.09 → 1.11 s | 184 → 221 ms | 0.000 → 0.000 | 473 → 473 KB |
-| Product (Benzyl Alcohol) | 85 → **89** | 1.08 → 1.12 s | 602 → 454 ms | 0.020 → 0.000 | 450 → 440 KB |
-| Request a Quote | 88 → **91** | 1.05 → 1.07 s | 476 → 385 ms | 0.000 → 0.000 | 330 → 329 KB |
-| Buyer guide | 86 → **89** | 1.28 → 1.16 s | 560 → 455 ms | 0.000 → 0.000 | 395 → 402 KB |
+| Home | 100 → **99** | 0.95 → 0.96 s | 38 → 127 ms | 0.033 → 0.000 | 626 → 567 KB |
+| Catalogue | 98 → **98** | 1.13 → 1.12 s | 176 → 162 ms | 0.000 → 0.000 | 740 → 663 KB |
+| Category (Metals) | 100 → **100** | 0.91 → 0.91 s | 66 → 81 ms | 0.000 → 0.000 | 473 → 478 KB |
+| Product (Benzyl Alcohol) | 99 → **99** | 0.95 → 0.95 s | 102 → 108 ms | 0.020 → 0.000 | 450 → 446 KB |
+| Request a Quote | 100 → **100** | 0.91 → 0.91 s | 46 → 45 ms | 0.000 → 0.000 | 330 → 334 KB |
+| Buyer guide | 99 → **100** | 1.10 → 0.97 s | 115 → 75 ms | 0.000 → 0.000 | 395 → 408 KB |
 
-Single runs were between 83 and 98, so a difference of up to about 5 points between old and new means nothing. Accessibility, best practices and SEO score 100 on all six pages, in both versions, on phone and desktop.
+Single runs were between 94 and 100, so a difference of up to about 5 points between old and new means nothing. Accessibility, best practices and SEO score 100 on all six pages, in both versions, on phone and desktop.
+
+### Weaker phones
+
+The same connection, with the processor slowed down 8 times. Middle value of 5
+runs.
+
+| Page | Score | Blocked time (TBT) |
+| --- | --- | --- |
+| Home | 90 → **90** | 407 → 398 ms |
+| Catalogue | 80 → **90** | 873 → 409 ms |
+| Category (Metals) | 88 → **94** | 493 → 293 ms |
+| Product (Benzyl Alcohol) | 89 → **88** | 428 → 481 ms |
+| Request a Quote | 89 → **89** | 453 → 442 ms |
+| Buyer guide | 93 → **92** | 309 → 353 ms |
+
+Single runs were between 78 and 99. Only the catalogue and the category page show a real difference.
 
 ### Desktop
 
@@ -675,12 +694,12 @@ Middle value of 3 runs.
 
 | Page | Score | Main content visible (LCP) | Movement (CLS) | Download |
 | --- | --- | --- | --- | --- |
-| Home | 100 → **100** | 0.69 → 0.31 s | 0.002 → 0.001 | 2,021 → 1,413 KB |
-| Catalogue | 100 → **100** | 0.34 → 0.33 s | 0.001 → 0.000 | 2,244 → 1,418 KB |
-| Category (Metals) | 100 → **100** | 0.28 → 0.28 s | 0.001 → 0.000 | 1,753 → 1,203 KB |
-| Product (Benzyl Alcohol) | 100 → **100** | 0.29 → 0.29 s | 0.001 → 0.000 | 1,660 → 1,063 KB |
-| Request a Quote | 100 → **100** | 0.25 → 0.27 s | 0.001 → 0.000 | 1,592 → 1,046 KB |
-| Buyer guide | 100 → **100** | 0.31 → 0.28 s | 0.001 → 0.000 | 1,597 → 1,048 KB |
+| Home | 100 → **100** | 0.69 → 0.31 s | 0.002 → 0.001 | 2,021 → 1,323 KB |
+| Catalogue | 100 → **100** | 0.32 → 0.31 s | 0.001 → 0.000 | 2,244 → 1,268 KB |
+| Category (Metals) | 100 → **100** | 0.27 → 0.26 s | 0.001 → 0.000 | 1,753 → 1,192 KB |
+| Product (Benzyl Alcohol) | 100 → **100** | 0.31 → 0.31 s | 0.001 → 0.000 | 1,667 → 1,075 KB |
+| Request a Quote | 100 → **100** | 0.25 → 0.25 s | 0.000 → 0.000 | 1,592 → 1,059 KB |
+| Buyer guide | 100 → **100** | 0.30 → 0.26 s | 0.000 → 0.000 | 1,597 → 1,061 KB |
 
 ### Answer to a tap or key
 
@@ -690,26 +709,28 @@ slowed down 4 times. Middle value of 3 tries. Google's limit for a good value is
 
 | Action | Before | After |
 | --- | --- | --- |
-| Open the phone menu | 536 ms | 40 ms |
-| Filter the catalogue by category | 248 ms | 104 ms |
-| Type in the catalogue search | 272 ms | 120 ms |
-| Open a question | 56 ms | 40 ms |
-| Type in the quote form | 48 ms | 48 ms |
+| Open the phone menu | 304 ms | 40 ms |
+| Filter the catalogue by category | 120 ms | 104 ms |
+| Type in the catalogue search | 216 ms | 104 ms |
+| Open a question | 40 ms | 40 ms |
+| Type in the quote form | 56 ms | 40 ms |
 
 ### Against the targets in the brief
 
 | Target | Result |
 | --- | --- |
-| Performance 90 or more | Desktop: 100, reached on every page. Phone: 89 to 96, reached on 3 of 6 pages (old version: 2 of 6) |
+| Performance 90 or more | Desktop: 100, reached on every page. Phone: 98 to 100, reached on 6 of 6 pages (old version: 6 of 6) |
 | Accessibility, best practices and SEO 95 or more | Reached: 100, 100 and 100 |
-| Main content visible (LCP) within 2.5 s | Reached: 1.25 s at most, on phones |
+| Main content visible (LCP) within 2.5 s | Reached: 1.12 s at most, on phones |
 | Movement (CLS) at most 0.1 | Reached: 0.001 at most on these pages; 0.041 at most on all 22 page types and 11 widths |
-| Answer to a tap or key (INP) within 200 ms | Reached in the test: 40 to 120 ms. The real value comes from visitors after publishing |
+| Answer to a tap or key (INP) within 200 ms | Reached in the test: 40 to 104 ms. The real value comes from visitors after publishing |
 
 ## G. Testing report
 
-Everything below ran on a production build of the finished code (commit
-`738266c`) on a Windows 11 laptop. Test enquiries went to a mail catcher on the
+Unless a row says otherwise, everything below ran on a production build of the
+finished code (commit `4651cd6`) on a Windows 11 laptop. Commit `738266c`, named
+in some rows, differs only in the look of the search button with very wide text
+spacing and in two unused lines. Test enquiries went to a mail catcher on the
 same computer, so no real email was sent. Google, Clarity and Meta were blocked.
 
 ### Functions, by browser
@@ -723,12 +744,12 @@ theme and paper (5).
 | Chrome 159 | 160 of 160 | |
 | Edge 159 | 160 of 160 | |
 | Firefox 162 | 160 of 160 | |
-| WebKit 27.2 (engine of Safari) | 146 of 160 | The other 14 are explained below; none is a fault of the site |
+| WebKit 27.2 (engine of Safari) | 149 of 160 | The other 11 are explained below; none is a fault of the site |
 
 - **WebKit, 6 checks:** Safari writes a note in its console because the security policy only reports. The live version does the same (risk R3).
 - **WebKit, 2 checks:** in Safari the Tab key skips links unless a setting is switched on. Same on the live version.
-- **WebKit, 4 checks:** the test looked too early. Timed on their own, the filtered list shows after 0.6 to 1.3 seconds, the pre-filled product after 0.7 seconds, and no page section stays hidden.
-- **WebKit, 2 checks:** limits of the test. Safari has no contrast themes to switch on, and the photo was read just before its 4.5-second motion ended. Read again a second later, it stands still.
+- **WebKit, 2 checks:** the test looked too early. Timed on their own, the filtered list shows after 0.6 to 1.3 seconds and the pre-filled product after 0.7 seconds.
+- **WebKit, 1 check:** Safari has no contrast themes to switch on.
 - **Earlier rounds:** many checks allow only half a second to one second. With several browsers open at once, a few ran out of time, in different places on each run. In this final series the browsers ran one after the other, and nothing had to be repeated in Chrome, Edge and Firefox.
 
 ### What the 160 checks cover
@@ -756,20 +777,17 @@ theme and paper (5).
 | Firefox, 320, 820, 1440 px | 66 | 0 | 0 | 0 | 0 | 0 |
 | WebKit, 320, 390, 820, 1440 px | 88 | 0 | 0 | 0 | 0 | 0 |
 
-During one load in Chrome the laptop switched networks and some pictures were
-missing. Repeated at all 11 widths, that page was complete.
-
 ### Other checks
 
 | Check | Result |
 | --- | --- |
 | Content, old against new | All 148 public addresses are the same. Titles, descriptions, main headings, canonical addresses and structured data are identical on every page. No sentence of the old pages is missing, apart from form hints and counters that were reworded |
 | Links and files | 151 pages, 714 different links, 420 pictures and files: none broken |
-| Links to other websites | 263 checked, no missing page. Three gave no answer from here (see [Pending](#h-pending-issues)) |
+| Links to other websites | 263 checked on an earlier build, no missing page. The links are still the same. Three gave no answer from here (see [Pending](#h-pending-issues)) |
 | Accessibility scan (axe, WCAG 2.2 AA and good practice) | 44 scans, 0 findings. Before: 3 rules broken |
-| Whole pages with the Tab key, forwards and backwards | 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark |
-| Wide text spacing (WCAG 1.4.12) | 22 page types at 5 widths: nothing cut off. At 1024 px the header needs 86 px of sideways scrolling (old version: 126 px) |
-| Typing while the page loads, with random delays | 360 loads of form pages, no text lost |
+| Whole pages with the Tab key, forwards and backwards | 14 pages at 390, 820 and 1440 px, 7,652 Tab stops: none hidden or covered, every one with a visible mark (commit `738266c`) |
+| Wide text spacing (WCAG 1.4.12) | 22 page types at 5 widths: nothing cut off; from 1280 px the search button then shows only its icon. At 1024 px the header needs 86 px of sideways scrolling (old version: 126 px) |
+| Typing while the page loads, with random delays | 360 loads of form pages with random delays: no text lost. 336 loads under heavy load: no script errors (commit `738266c`) |
 | Hints inside fields | 176 at 8 widths, none cut off |
 | Page titles, descriptions, canonical addresses, structured data | Complete on every page in the sitemap |
 | Developer mode, 26 pages | No warnings from React |
@@ -802,7 +820,7 @@ missing. Repeated at all 11 widths, that page was complete.
 1. Right after publishing, send one enquiry through the live form and check that both emails arrive.
 2. Keep a copy of every enquiry outside email (risk R1).
 3. Make the GitHub repository private (risk R4).
-4. Replace the illustrative pictures with photographs of the firm's own premises, packing and materials. Nothing else would do more for a buyer's trust.
+4. Replace the illustrative pictures with photographs of the firm's own premises, packing and materials.
 
 **Next**
 
