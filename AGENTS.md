@@ -20,7 +20,7 @@ npm run blog:check    # validates guides in content/guides/
 | --- | --- |
 | Add / edit a product | `lib/catalogue/products/<section>.ts` (field rules: `lib/catalogue/types.ts`) |
 | Long-form product copy | `lib/catalogue/content/<section>.ts`, keyed by slug |
-| Product image or credit | `lib/catalogue/images.ts` (+ files in `public/images/products/`) |
+| Product image or credit | `lib/catalogue/images.ts` (+ files in `public/images/products/`; then run `scripts/product-thumbs.mts`) |
 | Add a category | `lib/catalogue/categories.ts`, new `products/<section>.ts` listed in `lib/catalogue/index.ts`, palette in `components/product/product-visual.tsx`; then make its menu picture with `scripts/category-thumbs.mts` |
 | Company facts (address, phone, GST, IEC) | `lib/site-config.ts` — the only place they live |
 | Header / footer menus | `lib/navigation.ts` (entries), `components/layout/header/` (header, menus, search, phone bar) |

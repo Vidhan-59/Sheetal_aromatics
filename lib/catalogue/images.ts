@@ -16,9 +16,10 @@
  * can show it alongside a photo or generated image.
  *
  * Products without an entry fall back to the drawn <ProductVisual />.
- * To add an image: save 1200×900 and 600×450 WebP renditions to
- * public/images/products/ (<slug>.webp, <slug>-600.webp), a 600×450 JPEG at
- * public/images/products/og/<slug>.jpg for share cards, and add an entry here.
+ * To add an image: save 1200×900, 800×600 and 600×450 WebP renditions to
+ * public/images/products/ (<slug>.webp, <slug>-800.webp, <slug>-600.webp), a
+ * 600×450 JPEG at public/images/products/og/<slug>.jpg for share cards, and add
+ * an entry here. Then run scripts/product-thumbs.mts for the 400×300 size.
  * Pending generations are listed in scripts/product-image-queue.json.
  */
 
@@ -55,7 +56,7 @@ export type ProductImage =
   /** The company's own photograph of material it supplies (supplied by the owner). */
   | (RasterImage & { kind: "own"; more?: OwnPhoto[] })
 
-/** A further own photograph of the same material: 1200×900 WebP plus `-800` / `-600` renditions. */
+/** A further own photograph of the same material: 1200×900 WebP plus `-800` / `-600` / `-400` renditions. */
 export interface OwnPhoto {
   src: string
   alt: string

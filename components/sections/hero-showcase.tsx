@@ -103,9 +103,9 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
             className="aspect-[4/3] overflow-hidden rounded-md border-2 border-transparent opacity-70 transition-[opacity,border-color] duration-200 hover:opacity-100 aria-pressed:border-brass-400 aria-pressed:opacity-100"
           >
             <img
-              src={entry.image}
-              width={600}
-              height={450}
+              src={entry.image.replace(/-600\.webp$/, "-400.webp")}
+              width={400}
+              height={300}
               alt=""
               loading="lazy"
               decoding="async"

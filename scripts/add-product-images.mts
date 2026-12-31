@@ -10,9 +10,10 @@
  *   - generator: e.g. "Figma AI" or "Canva AI"
  *
  * For each entry it writes public/images/products/<slug>.webp (1200×900),
- * <slug>-800.webp (800×600), <slug>-600.webp (600×450) and og/<slug>.jpg (600×450), then replaces the
- * product's entry in lib/catalogue/images.ts with a "generated" image. The
- * chemical structure stays available through `productStructures`.
+ * <slug>-800.webp (800×600), <slug>-600.webp (600×450), <slug>-400.webp (400×300) and
+ * og/<slug>.jpg (600×450), then replaces the product's entry in
+ * lib/catalogue/images.ts with a "generated" image. The chemical structure
+ * stays available through `productStructures`.
  * Finally it removes the product from scripts/product-image-queue.json.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
@@ -48,6 +49,7 @@ for (const e of entries) {
   await img.clone().resize(1200, 900, crop).webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `${e.slug}.webp`))
   await img.clone().resize(800, 600, crop).webp({ quality: 72, effort: 6 }).toFile(path.join(OUT, `${e.slug}-800.webp`))
   await img.clone().resize(600, 450, crop).webp({ quality: 78, effort: 6 }).toFile(path.join(OUT, `${e.slug}-600.webp`))
+  await img.clone().resize(400, 300, crop).webp({ quality: 76, effort: 6 }).toFile(path.join(OUT, `${e.slug}-400.webp`))
   await img.clone().resize(600, 450, crop).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(OUT, "og", `${e.slug}.jpg`))
 
   const block = [

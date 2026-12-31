@@ -153,9 +153,12 @@ It checks the CAS number against PubChem, writes the SVG and prints the line to
 add to `lib/catalogue/images.ts`.
 
 **Adding a photo:** save a 4:3 crop as `public/images/products/<slug>.webp`
-(1200×900) and `<slug>-600.webp` (600×450), plus a 600×450 JPEG at
-`public/images/products/og/<slug>.jpg` for the share card, then add an entry
-with the author, licence and source link to `lib/catalogue/images.ts`. Only use
+(1200×900), `<slug>-800.webp` (800×600) and `<slug>-600.webp` (600×450), plus a
+600×450 JPEG at `public/images/products/og/<slug>.jpg` for the share card, then
+add an entry with the author, licence and source link to
+`lib/catalogue/images.ts`. Last, run
+`node scripts/blog/run-ts.mjs scripts/product-thumbs.mts`: it makes the 400×300
+picture that phones load in lists. Only use
 photos you own or that carry a licence allowing commercial use (CC0, public
 domain, CC BY, CC BY-SA).
 

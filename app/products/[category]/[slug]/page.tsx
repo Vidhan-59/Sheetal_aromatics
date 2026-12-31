@@ -112,7 +112,7 @@ function MorePhotos({ product }: { product: Product }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- static WebP renditions, sized by srcSet */}
           <img
             src={photo.src.replace(/\.webp$/, "-600.webp")}
-            srcSet={`${photo.src.replace(/\.webp$/, "-600.webp")} 600w, ${photo.src.replace(/\.webp$/, "-800.webp")} 800w`}
+            srcSet={[400, 600, 800].map((w) => `${photo.src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`).join(", ")}
             sizes="200px"
             alt={photo.alt}
             width={600}

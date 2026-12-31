@@ -121,7 +121,7 @@ From `docs/reports/REPORT.md` §5:
 
 **Images**
 - **sharp:** `resize()` always runs before `extend()` whatever the call order. Extend into a buffer first, then resize in a second pipeline.
-- **Renditions:** each product image needs `<slug>.webp` (1200×900), `<slug>-800.webp`, `<slug>-600.webp` and `og/<slug>.jpg` (600×450), kept under about 120 KB.
+- **Renditions:** each product image needs `<slug>.webp` (1200×900), `<slug>-800.webp`, `<slug>-600.webp`, `<slug>-400.webp` (made by `scripts/product-thumbs.mts`) and `og/<slug>.jpg` (600×450), kept under about 120 KB.
 
 **Lighthouse on Node 20**
 - Lighthouse 13 needs Node 22 (`URL.parse`); its SEO score comes back null. Use `lighthouse@12` from a temporary folder (not the repo).

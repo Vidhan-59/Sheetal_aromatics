@@ -18,7 +18,14 @@ export function CategoryTile({
   return (
     <article className="tile flex h-full flex-col">
       <div className="tile-media aspect-[4/3] overflow-hidden rounded-t-[0.5625rem] bg-muted sm:aspect-[3/2]">
-        {cover && <ProductImage product={cover} sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 48vw" />}
+        {/* On phones the tile is 48vw wide. The smaller figure lets very sharp (3x) screens take the 400 px
+            picture too: half the download, with no difference the eye can see. */}
+        {cover && (
+          <ProductImage
+            product={cover}
+            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 31vw"
+          />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         <h3 className="tile-title text-body font-semibold leading-snug sm:text-item">

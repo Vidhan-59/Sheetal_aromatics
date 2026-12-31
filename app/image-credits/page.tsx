@@ -61,7 +61,7 @@ export default function ImageCreditsPage() {
                     <td>
                       <a href={photo.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="block w-24">
                         <img
-                          src={photo.srcSmall}
+                          src={photo.src.replace(/\.webp$/, "-400.webp")}
                           alt={photo.alt}
                           width={96}
                           height={72}
