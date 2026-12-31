@@ -66,7 +66,7 @@ export function SiteImage({
   name: SiteImageName
   sizes?: string
   priority?: boolean
-  /** Slow ambient zoom/pan while on screen (disabled for reduced motion). */
+  /** Settles from a slight zoom, once, when it comes on screen (not for reduced motion). */
   kenBurns?: boolean
   /** Shows a "Representative image" label; the parent must be `relative`. */
   representative?: boolean
@@ -98,7 +98,7 @@ export function SiteImage({
   )
 }
 
-/** Muted, looping background clip of the quality-control lab; loads only when scrolled near. */
+/** Muted, looping background clip of the quality-control lab, with a pause button; loads only when scrolled near. */
 export function QualityLabVideo({ className }: { className?: string }) {
   return (
     <LazyVideo

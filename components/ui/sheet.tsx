@@ -15,7 +15,6 @@ const Sheet = SheetPrimitive.Root
 const SheetTrigger = SheetPrimitive.Trigger
 const SheetClose = SheetPrimitive.Close
 const SheetTitle = SheetPrimitive.Title
-const SheetDescription = SheetPrimitive.Description
 
 const sides = {
   right:
@@ -46,4 +45,4 @@ function SheetContent({
   )
 }
 
-export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetTitle, SheetDescription }
+export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetTitle }

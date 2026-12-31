@@ -209,7 +209,7 @@ export function SiteHeader({ entries }: { entries: NavEntry[] }) {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-1 lg:ml-1 lg:gap-2.5">
+          <div className="ml-auto flex min-w-0 items-center gap-1 lg:ml-1 lg:gap-2.5">
             <HeaderSearch popular={popular} />
             <Button asChild className="hidden lg:inline-flex">
               <Link href="/request-a-quote">Request a Quote</Link>

@@ -93,7 +93,9 @@ export function HeaderSearch({ popular }: { popular?: NavSection }) {
         aria-label="Search products"
         onPointerEnter={loadCatalogue}
         onFocus={loadCatalogue}
-        className="btn btn-ghost btn-icon xl:w-32 xl:justify-start xl:border-line-strong xl:bg-card xl:px-3.5 xl:text-sm xl:font-normal xl:text-muted-foreground"
+        // From 1280 px a field-like button. It may shrink back to its icon, so the bar still fits when a
+        // visitor sets wider text spacing (WCAG 1.4.12).
+        className="btn btn-ghost btn-icon xl:w-32 xl:min-w-11 xl:shrink xl:justify-start xl:overflow-hidden xl:border-line-strong xl:bg-card xl:px-3.5 xl:text-sm xl:font-normal xl:text-muted-foreground"
       >
         <Search aria-hidden="true" className="xl:size-4" />
         <span aria-hidden="true" className="hidden xl:inline">

@@ -116,6 +116,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Analytics />
         <SmoothScroll />
         <SiteHeader entries={navEntries} />
+        {/* On paper only: header and footer are left out there (globals.css), so say who to contact. */}
+        <p className="hidden border-b border-border px-4 pb-3 text-sm sm:px-6 lg:px-8 print:block">
+          {`${siteConfig.name} · ${siteConfig.contact.phonePrimary.display} · ${siteConfig.contact.email} · ${siteConfig.domain}`}
+        </p>
         <main id="main">{children}</main>
         <SiteFooter />
         <MobileQuoteBar />

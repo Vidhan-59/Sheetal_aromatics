@@ -50,6 +50,8 @@ export function ProductExplorer({
     if (!ready) return
     return afterPaint(() => {
       if (listRef.current) setShown(applyListFilter(listRef.current, { query, attr: "category", value: category }))
+      // This runs a moment after the tap; the visitor may have opened another page by then.
+      if (window.location.pathname !== "/products") return
       // Start from the current query string so campaign parameters (utm_*, gclid) survive for GA's page_location.
       const params = new URLSearchParams(window.location.search)
       if (query.trim()) params.set("q", query.trim())

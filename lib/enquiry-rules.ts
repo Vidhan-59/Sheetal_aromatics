@@ -8,7 +8,8 @@ export const PHONE_MESSAGE = "Please enter a full phone number with country code
 
 export function isUsablePhone(value: string): boolean {
   const text = value.trim()
-  return text === "" || text.replace(/\D/g, "").length >= 6
+  // \p{Nd} is a digit in any script: buyers in the Gulf may type ٠١٢ instead of 012.
+  return text === "" || (text.match(/\p{Nd}/gu)?.length ?? 0) >= 6
 }
 
 /** Catches typing slips before sending; the server applies the strict check. */

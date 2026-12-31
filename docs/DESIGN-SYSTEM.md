@@ -66,6 +66,8 @@ Sizes scale between phone and desktop by themselves; do not add breakpoint sizes
 - Motion: 150 ms colour, 200 ms controls, 300 ms panels, 600 ms section
   entrances. Move only `transform` and `opacity`. Everything stops for visitors
   who prefer reduced motion.
+- Nothing moves by itself for more than five seconds (WCAG 2.2.2). The one
+  exception is the looping video on the home page, which has a pause button.
 - `Reveal` fades a block in on scroll. Add `reveal-image` to wipe a photo in: the
   picture inside is clipped, never the frame (a frame clipped to nothing is never
   "on screen", so it would never appear).
@@ -126,7 +128,8 @@ Everything is in `components/layout/header/`; the entries come from
 ## Checks before shipping a visual change
 
 1. 320, 375, 768, 1024, 1440 and 1920 px: nothing leaves the screen sideways.
-2. The keyboard alone: every control is reachable and its focus ring is visible.
+2. The keyboard alone: every control is reachable, its focus ring is visible, and
+   on small screens it is never behind the quote bar.
 3. Reduced motion on, and JavaScript off: all content is still there.
 4. On phones, the quote bar covers nothing at the end of the page.
 5. `npm run typecheck`, `npm run lint`, `npm run build`.

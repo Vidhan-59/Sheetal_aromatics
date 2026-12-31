@@ -281,6 +281,12 @@
     /* Lets the FAQ accordion animate to its natural height where the browser supports it. */
     interpolate-size: allow-keywords;
   }
+  /* Below 1024 px the quote bar lies over the bottom edge: what the keyboard reaches stops above it. */
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
 
   body {
     @apply bg-background text-foreground;
@@ -319,6 +325,10 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
     border-radius: 3px;
+  }
+  /* The target of a jump link only takes over the keyboard position: no ring around a whole section. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
   }
 
   ::selection {
@@ -782,7 +792,8 @@
   }
   .field:focus-visible {
     @apply border-forest-600 rounded-md;
-    outline: none;
+    /* Drawn by the shadow below; Windows high-contrast themes drop shadows but show this outline. */
+    outline: 2px solid transparent;
     box-shadow: 0 0 0 3px rgb(38 116 83 / 0.28);
   }
   .field[aria-invalid="true"] {
@@ -864,14 +875,8 @@
     opacity: 1;
   }
 
-  /* --- Dark sections -------------------------------------------------------------------- */
-  .grid-texture {
-    background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
-  /* Long-form text: buyer guides, policies and product notes. */
+  /* --- Long-form text --------------------------------------------------------------------
+     Buyer guides, policies and product notes. */
   .prose-site {
     @apply text-base leading-[1.75] text-ink-700;
   }
@@ -942,21 +947,21 @@
     clip-path: inset(0 0 0 0 round 0.875rem);
   }
 
-  /* Slow drift on large photographs. Runs only inside an on-screen <InViewMotion>. */
+  /* Large photographs settle into place, once, when they come on screen (inside <InViewMotion>).
+     Under five seconds: nothing keeps moving beside text that is being read (WCAG 2.2.2). */
   .ken-burns {
     transform-origin: 62% 42%;
-    animation: ken-burns 28s ease-in-out infinite alternate;
-    will-change: transform;
+    animation: ken-burns 4.5s var(--ease-out) both;
   }
   [data-motion="paused"] .ken-burns {
     animation-play-state: paused;
   }
   @keyframes ken-burns {
     from {
-      transform: scale(1.02);
+      transform: scale(1.07);
     }
     to {
-      transform: scale(1.1) translate3d(-1.4%, -1%, 0);
+      transform: none;
     }
   }
 
@@ -1016,8 +1021,8 @@
    Buyers print product pages for their files: keep the facts, drop the furniture. */
 
 @media print {
-  header,
-  footer,
+  body > header,
+  body > footer,
   aside[data-quote-bar],
   [data-consent-banner],
   [data-no-print],

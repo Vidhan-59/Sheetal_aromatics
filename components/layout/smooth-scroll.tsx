@@ -10,10 +10,24 @@ import { cn } from "@/lib/utils"
 /** The active Lenis instance, so other components can scroll through it. */
 let lenis: Lenis | null = null
 
+/**
+ * Moves the keyboard along with the page, as the browser's own jump to an anchor
+ * does. Without it the next press of Tab returns to where the visitor came from.
+ */
+function moveKeyboardTo(target: HTMLElement) {
+  target.focus({ preventScroll: true })
+  if (document.activeElement === target) return
+  // Headings and sections cannot take focus, so allow it just for this moment.
+  target.tabIndex = -1
+  target.focus({ preventScroll: true })
+  target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true })
+}
+
 /** Smoothly scrolls to the top, through Lenis when it is running. */
 export function scrollToTop() {
   if (lenis) lenis.scrollTo(0)
   else window.scrollTo({ top: 0, behavior: "smooth" })
+  moveKeyboardTo(document.body)
 }
 
 /**
@@ -52,6 +66,7 @@ export function SmoothScroll() {
       lenis?.resize()
       // The header offset comes from the CSS scroll-padding-top on <html>, which Lenis honours.
       lenis?.scrollTo(target)
+      moveKeyboardTo(target)
       history.pushState(null, "", url.hash)
     }
 

@@ -295,7 +295,7 @@ export default function HomePage() {
 
           <Reveal className="reveal-image mt-14">
             <figure className="overflow-hidden rounded-xl bg-forest-900 sm:relative sm:aspect-video lg:aspect-[21/9]">
-              <div className="aspect-video sm:absolute sm:inset-0 sm:aspect-auto">
+              <div className="relative aspect-video sm:absolute sm:inset-0 sm:aspect-auto">
                 <QualityLabVideo />
               </div>
               <div

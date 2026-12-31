@@ -17,7 +17,9 @@ import { siteConfig, whatsappLink } from "@/lib/site-config"
  * from a product-specific enquiry.
  *
  * It moves out of the way while an enquiry form is on screen: the button would
- * only point at the form already in view, and would cover part of it.
+ * only point at the form already in view, and would cover part of it. On very low
+ * screens (a phone held sideways) it is left out, because the header and the bar
+ * together would take more than a third of the view; the menu has the same buttons.
  */
 export function MobileQuoteBar() {
   const pathname = usePathname()
@@ -48,7 +50,7 @@ export function MobileQuoteBar() {
       data-quote-bar=""
       inert={formInView}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md transition-transform duration-300 lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md transition-transform duration-300 lg:hidden [@media(max-height:25rem)]:hidden",
         formInView && "translate-y-full",
       )}
     >

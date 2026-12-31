@@ -11,7 +11,14 @@ import { cn } from "@/lib/utils"
  * Cheap by design: one canvas, capped device-pixel ratio, molecule count scaled
  * to the area, paused when off-screen or the tab is hidden, and a single static
  * frame for visitors who prefer reduced motion.
+ *
+ * It drifts when it comes on screen, slows down and rests within five seconds:
+ * nothing keeps moving beside text that is being read (WCAG 2.2.2).
  */
+
+/** Milliseconds at full speed, then to come to rest. A pulse takes 1.4 s, so the last one ends in time. */
+const DRIFT_MS = 3000
+const SETTLE_MS = 1800
 
 interface Ring {
   x: number
@@ -70,6 +77,9 @@ export function MolecularField({
     let last = 0
     let nextPulse = 0
     let visible = true
+    let onScreen = true
+    /** When the current drift began. */
+    let began = 0
     // Animation starts once the browser is idle, so it never competes with the first render.
     let ready = false
     let idleHandle = 0
@@ -199,17 +209,24 @@ export function MolecularField({
       if (last && time - last < FRAME_MS) return
       const dt = Math.min(0.05, last ? (time - last) / 1000 : 0)
       last = time
+      began ||= time
+      const age = time - began
+      const speed = Math.max(0, Math.min(1, 1 - (age - DRIFT_MS) / SETTLE_MS))
+      if (speed === 0) {
+        stop()
+        pulses = []
+      }
       for (const ring of rings) {
-        ring.x += ring.vx * dt
-        ring.y += ring.vy * dt
-        ring.angle += ring.spin * dt
+        ring.x += ring.vx * dt * speed
+        ring.y += ring.vy * dt * speed
+        ring.angle += ring.spin * dt * speed
         const m = ring.r * 3
         if (ring.x < -m) ring.x = width + m
         if (ring.x > width + m) ring.x = -m
         if (ring.y < -m) ring.y = height + m
         if (ring.y > height + m) ring.y = -m
       }
-      if (time > nextPulse) {
+      if (time > nextPulse && speed === 1) {
         nextPulse = time + rand(900, 1900)
         const a = Math.floor(rand(0, rings.length))
         let best = -1
@@ -230,6 +247,7 @@ export function MolecularField({
     function start() {
       if (!frame && visible && ready && !still) {
         last = 0
+        began = 0
         frame = requestAnimationFrame(step)
       }
     }
@@ -256,17 +274,16 @@ export function MolecularField({
       if (!frame) draw(0)
     })
     ro.observe(canvas)
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && document.visibilityState === "visible"
-      if (visible) start()
-      else stop()
-    })
-    io.observe(canvas)
     const onVisibility = () => {
-      visible = document.visibilityState === "visible"
+      visible = onScreen && document.visibilityState === "visible"
       if (visible) start()
       else stop()
     }
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      onVisibility()
+    })
+    io.observe(canvas)
     document.addEventListener("visibilitychange", onVisibility)
 
     return () => {
