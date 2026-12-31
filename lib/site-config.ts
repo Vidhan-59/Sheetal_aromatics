@@ -161,8 +161,6 @@ export const directionsLink = `https://www.google.com/maps/dir/?api=1&destinatio
 /** Embedded map frame on the contact page. */
 export const mapsEmbed = `https://www.google.com/maps?q=${geoPair}&z=16&hl=en&output=embed`
 
-export const mapsQuery = encodeURIComponent(`${siteConfig.name}, ${addressSingleLine}`)
-
 export function whatsappLink(message: string) {
   return `https://wa.me/${siteConfig.contact.phonePrimary.digits}?text=${encodeURIComponent(message)}`
 }

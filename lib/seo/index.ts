@@ -4,7 +4,6 @@ import {
   streetAddress,
   geo,
   mapsShortLink,
-  yearsOfExperience,
 } from "@/lib/site-config"
 import {
   productCategories,
@@ -603,5 +602,3 @@ export function webPageSchema(type: "AboutPage" | "ContactPage", page: { name: s
     mainEntity: { "@id": `${BASE_URL}/#organization` },
   }
 }
-
-export const experienceLine = `${yearsOfExperience}+ years`
